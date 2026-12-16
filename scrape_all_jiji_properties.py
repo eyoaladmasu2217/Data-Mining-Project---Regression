@@ -102,6 +102,7 @@ def scrape_resume():
                             "price_period": ad.get("price_obj", {}).get("period"),
                             "region": ad.get("region_name"),
                             "parent_region": ad.get("region_parent_name"),
+                            "photo_count": len(ad.get("images", [])),
                             "details_text": ad.get("details"),
                             "url": f"https://jiji.com.et{ad.get('url', '')}",
                         }

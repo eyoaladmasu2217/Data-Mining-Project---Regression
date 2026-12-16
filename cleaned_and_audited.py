@@ -128,6 +128,21 @@ df["log_price"] = np.log(df["price_etb"])
 
 print(f"4. After full sanitization & deduplication (All Regions): {len(df)}")
 
+# Generate Before vs. After Outlier Boxplots to visually validate data cleaning
+fig, axes = plt.subplots(2, 2, figsize=(10, 6))
+axes[0, 0].boxplot(pre_clean_price[pre_clean_price < 1e9])
+axes[0, 0].set_title("Price (Before Outlier Bounds)")
+axes[0, 1].boxplot(df["price_etb"])
+axes[0, 1].set_title("Price (After Sanitization)")
+axes[1, 0].boxplot(pre_clean_area[pre_clean_area < 2000])
+axes[1, 0].set_title("Area sqm (Before Bounds)")
+axes[1, 1].boxplot(df["area_sqm"])
+axes[1, 1].set_title("Area sqm (After Sanitization)")
+plt.tight_layout()
+plt.savefig("before_vs_after_boxplots.png", dpi=150)
+plt.close(fig)
+print("Saved before_vs_after_boxplots.png!")
+
 # ==============================================================================
 # STEP 8: REGION SAMPLE-SIZE AUDIT & BOLE VS. YEKA SPLIT
 # ==============================================================================
