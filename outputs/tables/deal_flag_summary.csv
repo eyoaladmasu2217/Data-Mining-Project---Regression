@@ -1,0 +1,11 @@
+region,combined_flag,count,median_actual_etb,median_fair_etb,median_pct_diff,pct_of_region
+Bole,Fairly Priced,740,17500071.5,17941901.205946818,-2.455,49.5
+Bole,Moderately Overpriced,265,25000000.0,19417413.402775843,26.73,17.7
+Bole,Moderately Undervalued,339,14175000.0,18499488.521372464,-23.47,22.7
+Bole,Strong Overpriced,80,28717500.0,17801889.302198246,55.72,5.4
+Bole,Strong Undervalued Deal,70,9974999.5,17524210.843290318,-41.2,4.7
+Yeka,Fairly Priced,226,15000000.0,14734667.83631188,0.435,55.1
+Yeka,Moderately Overpriced,79,20500000.0,15868897.201950828,28.12,19.3
+Yeka,Moderately Undervalued,74,10000000.0,13810679.906825867,-23.265,18.0
+Yeka,Strong Overpriced,9,28000000.0,18601220.492645524,54.36,2.2
+Yeka,Strong Undervalued Deal,22,8750000.0,17507625.065870482,-47.7,5.4

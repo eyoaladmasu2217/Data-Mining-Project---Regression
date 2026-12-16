@@ -1,0 +1,37 @@
+region,model,feature,label,vif
+Bole,Core,log_area,"Floor Area (+10% sqm, elasticity)",1.8185335750490388
+Bole,Core,bedrooms,Bedrooms (per room),1.8452489965842005
+Bole,Core,furnishing_furnished,Furnished (vs. Unfurnished),1.347432552458864
+Bole,Core,furnishing_semi,Semi-Furnished (vs. Unfurnished),1.3419026334264856
+Bole,Core,is_new_build,New Build Category,1.108213838908066
+Bole,Core,photo_count,Photo Count (per photo),1.0889849098570388
+Bole,Full,log_area,"Floor Area (+10% sqm, elasticity)",2.1793620198396186
+Bole,Full,bedrooms,Bedrooms (per room),2.2074458505070274
+Bole,Full,bathrooms,Bathrooms (per room),2.1189177198906926
+Bole,Full,furnishing_furnished,Furnished (vs. Unfurnished),1.384508590143082
+Bole,Full,furnishing_semi,Semi-Furnished (vs. Unfurnished),1.4973826644890003
+Bole,Full,is_new_build,New Build Category,1.1292493832987651
+Bole,Full,has_generator_or_lift,Generator / Lift Mentioned,1.0407075838778717
+Bole,Full,has_digital_map,Digital Title Map Mentioned,1.0518262809280956
+Bole,Full,seller_agent,Listed by Agent (vs. Unspecified),1.2081739836387655
+Bole,Full,seller_developer,Listed by Developer (vs. Unspecified),1.3312308925075729
+Bole,Full,seller_owner,Listed by Owner (vs. Unspecified),1.104347596363774
+Bole,Full,photo_count,Photo Count (per photo),1.123971133784552
+Yeka,Core,log_area,"Floor Area (+10% sqm, elasticity)",2.224190101984147
+Yeka,Core,bedrooms,Bedrooms (per room),2.3387221380213927
+Yeka,Core,furnishing_furnished,Furnished (vs. Unfurnished),1.4724781372621234
+Yeka,Core,furnishing_semi,Semi-Furnished (vs. Unfurnished),1.4010426370125157
+Yeka,Core,is_new_build,New Build Category,1.0836005285706438
+Yeka,Core,photo_count,Photo Count (per photo),1.0819492989087407
+Yeka,Full,log_area,"Floor Area (+10% sqm, elasticity)",2.5993965484407915
+Yeka,Full,bedrooms,Bedrooms (per room),2.6467911388017726
+Yeka,Full,bathrooms,Bathrooms (per room),2.0029516336393027
+Yeka,Full,furnishing_furnished,Furnished (vs. Unfurnished),1.5545030867391656
+Yeka,Full,furnishing_semi,Semi-Furnished (vs. Unfurnished),1.4995599750329123
+Yeka,Full,is_new_build,New Build Category,1.1226180732251405
+Yeka,Full,has_generator_or_lift,Generator / Lift Mentioned,1.0395308470120612
+Yeka,Full,has_digital_map,Digital Title Map Mentioned,1.0632522986185133
+Yeka,Full,seller_agent,Listed by Agent (vs. Unspecified),1.3623015899586552
+Yeka,Full,seller_developer,Listed by Developer (vs. Unspecified),1.3419794371368223
+Yeka,Full,seller_owner,Listed by Owner (vs. Unspecified),1.3026136968953537
+Yeka,Full,photo_count,Photo Count (per photo),1.1418314952025166
