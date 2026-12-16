@@ -110,3 +110,93 @@ pre_clean_area = df["area_sqm"].dropna()
 df = df[(df["price_etb"] >= 1_500_000) & (df["price_etb"] <= 500_000_000)].copy()
 df = df[(df["area_sqm"] >= 25) & (df["area_sqm"] <= 600)].copy()
 
+# ==============================================================================
+# STEP 5: CLEAN & IMPUTE ROOM COUNTS (BEDROOMS & BATHROOMS)
+# ==============================================================================
+# Parse integer counts from strings like "3 bedrooms" or "2 bathrooms".
+for col in ["Bedrooms", "Bathrooms"]:
+    if col in df.columns:
+        df[col.lower()] = pd.to_numeric(
+            df[col].astype(str).str.extract(r"(\d+)")[0], errors="coerce"
+        )
+    else:
+        df[col.lower()] = np.nan
+
+# Aligns with BITS Imputation Slides: use MEDIAN imputation rather than mean
+# because real estate room counts are skewed and contain high-end outliers.
+df["bedrooms"] = df["bedrooms"].fillna(df["bedrooms"].median())
+df["bathrooms"] = df["bathrooms"].fillna(df["bathrooms"].median())
+
+# Keep realistic residential apartment bedroom counts (1 to 8 bedrooms).
+df = df[(df["bedrooms"] >= 1) & (df["bedrooms"] <= 8)].copy()
+
+# ==============================================================================
+# STEP 6: FEATURE ENGINEERING & BINARY ENCODING (0 / 1)
+# ==============================================================================
+# Linear regression requires numeric inputs. Encode categorical/text indicators
+# into binary (0/1) dummy features to test Research Question 2 (Turnkey & Amenities).
+
+# 1 if explicitly listed as Furnished, 0 if Unfurnished/Semi-furnished/Unspecified
+df["is_furnished"] = (
+    df["Furnishing"].fillna("").str.lower().eq("furnished").astype(int)
+    if "Furnishing" in df.columns
+    else 0
+)
+
+# 1 if description highlights backup generator or elevator/lift (key Addis Ababa value drivers)
+df["has_generator_or_lift"] = (
+    df["text_blob"]
+    .str.contains(r"generator|lift|elevator|ጄኔሬተር|ሊፍት", regex=True)
+    .astype(int)
+)
+
+# 1 if listing advertises a digital title map/deed (ዲጂታል ካርታ)
+df["has_digital_map"] = (
+    df["text_blob"]
+    .str.contains(r"digital|ዲጂታል ካርታ|ካርታ", regex=True)
+    .astype(int)
+)
+
+# ==============================================================================
+# STEP 7: DEDUPLICATION, OUTLIER TRIMMING & LOG TRANSFORMATION
+# ==============================================================================
+# Remove duplicate broker reposts: real estate agents frequently re-upload the
+# exact same unit multiple times to stay at the top of search results.
+df = df.drop_duplicates(subset=["region", "area_sqm", "bedrooms", "price_etb"]).copy()
+
+# Engineer price_per_sqm (similar to a standardized price index) to detect subtle
+# data-entry errors (e.g., a 150 sqm unit accidentally priced at 2M ETB).
+df["price_per_sqm"] = df["price_etb"] / df["area_sqm"]
+
+# Trim extreme bottom 2% and top 2% of price_per_sqm to remove entry errors
+# while preserving genuine market variance across neighborhoods.
+q_low, q_high = df["price_per_sqm"].quantile([0.02, 0.98])
+df = df[(df["price_per_sqm"] >= q_low) & (df["price_per_sqm"] <= q_high)].copy()
+
+# Apply natural log transformation to price_etb:
+# Real estate prices are right-skewed; log(price) improves residual normality,
+# stabilizes error variance, and lets OLS slopes be interpreted as % price changes.
+df["log_price"] = np.log(df["price_etb"])
+
+print(f"4. After full sanitization & deduplication (All Regions): {len(df)}")
+
+# Generate Before vs. After Outlier Boxplots to visually validate data cleaning
+fig, axes = plt.subplots(2, 2, figsize=(10, 6))
+axes[0, 0].boxplot(pre_clean_price[pre_clean_price < 1e9])
+axes[0, 0].set_title("Price (Before Outlier Bounds)")
+axes[0, 1].boxplot(df["price_etb"])
+axes[0, 1].set_title("Price (After Sanitization)")
+axes[1, 0].boxplot(pre_clean_area[pre_clean_area < 2000])
+axes[1, 0].set_title("Area sqm (Before Bounds)")
+axes[1, 1].boxplot(df["area_sqm"])
+axes[1, 1].set_title("Area sqm (After Sanitization)")
+plt.tight_layout()
+plt.savefig("before_vs_after_boxplots.png", dpi=150)
+print("Saved before_vs_after_boxplots.png!")
+
+# ==============================================================================
+# STEP 8: REGION SAMPLE-SIZE AUDIT & BOLE VS. YEKA SPLIT
+# ==============================================================================
+# Print the top 8 sub-cities by clean listing count to empirically verify
+# that Bole and Yeka provide the largest sample sizes for separate regressions.
+print("\n--- Top 8 Sub-Cities in Clean Apartment Sales ---")
