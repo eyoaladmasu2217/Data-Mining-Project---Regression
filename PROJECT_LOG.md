@@ -108,9 +108,21 @@ This log becomes the full project documentation at the end.
 - New rule **4.6**: drop listings whose description states a total contradicting the price field by >20% (2 rows).
 - **Final model-ready data: Bole 1,620, Yeka 428 (2,048 rows × 18 columns).** VIF all < 2.9.
 
+### 2026-12-20: Step 2d, final pre-analysis audit + class-slide check (DONE)
+- Checked the pipeline against the course's *Data Preprocessing* slides (data dictionary, integration, cleaning, standardisation, missing data, discretisation) and the ethics slide. Full table: `DATA_CLEANING_REPORT.md` Section 6.5.
+- **Houses posted as apartments:** 32 listings typed Apartment/Duplex/Penthouse are really villas or G+1–G+3 private houses (one is a bare plot, one is in Legetafo outside Addis). They made up most of the 250–600 m², 5–6-bedroom extremes. New **rule 4.7** (villa / service quarter / G+0–G+3 wording AND no apartment word in the description); all 32 checked by hand.
+- **Near-identical re-posts:** new duplicate rule 3 (same specs, descriptions ≥ 90% similar) removed 30 more. Duplicates now total 530 (20.7%).
+- **New control `is_penthouse_duplex`** (Bole 37, Yeka 10 units).
+- **Data dictionary** added to the notebook (Section 10.2), plus documented reasons for **not** standardising (OLS doesn't change with scaling; % readability) or binning.
+- Extreme but genuine luxury prices (Bole Atlas, Edna Mall, Rwanda area) are **kept**; their influence will be checked with Cook's distance in the modelling step instead of deleting them beforehand.
+- **Final model-ready data: Bole 1,577, Yeka 412 (1,989 rows × 19 columns).** VIF all < 2.8.
+- **Sample-size audit (Bole 1,577 vs Yeka 412):** no bias because the models are separate; Yeka has ~30 rows per predictor; its CIs will be ~2× wider (√(1577/412) ≈ 2); small Yeka subgroups treated as controls; 5-fold CV added alongside 80/20 because the Yeka test set is only ~82 rows; no downsampling of Bole. Recorded in notebook Section 10.3 and the report (Section 9).
+- **Open issue (team decision):** the GitHub repo is public and the raw scrape `jiji_ethiopia_all_24k.csv` is committed; ~680 descriptions contain phone numbers.
+
 ## 5. Next steps
 - [x] Finish photo backfill and merge into clean CSVs
 - [x] Step 2: cleaning fixes (furnishing dummies, drop missing, listing_by encoding, sanity rules, VIF)
+- [x] Step 2d: final audit (houses, near-duplicates, data dictionary)
 - [ ] Step 3: EDA per region
 - [ ] Step 4: OLS models for Bole and Yeka
 - [ ] Step 5: diagnostics + test-set accuracy
@@ -122,7 +134,7 @@ This log becomes the full project documentation at the end.
 ---
 
 ## Where we left off (2026-12-20)
-- Cleaning is **complete** and pushed on branch **`cleaning-notebook`** (not merged into `main`).
+- Cleaning is **complete** (final audit Step 2d done) on branch **`cleaning-notebook`** (not merged into `main`).
 - Teammates have parallel branches:
   - `data-cleaning` (Asha): her cleaning scripts + a manual exclusion list. All 10 of her hand-checked listings are already excluded by our rules; she corrected 3 extra-zero price typos that our rules drop instead.
   - `estif'sbranch` (estifwonde1): a full OLS regression engine (`src/`, `outputs/`), built on the **old** clean CSVs.
