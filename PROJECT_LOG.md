@@ -116,14 +116,25 @@ This log becomes the full project documentation at the end.
 - **Data dictionary** added to the notebook (Section 10.2), plus documented reasons for **not** standardising (OLS doesn't change with scaling; % readability) or binning.
 - Extreme but genuine luxury prices (Bole Atlas, Edna Mall, Rwanda area) are **kept**; their influence will be checked with Cook's distance in the modelling step instead of deleting them beforehand.
 - **Final model-ready data: Bole 1,577, Yeka 412 (1,989 rows × 19 columns).** VIF all < 2.8.
-- **Sample-size audit (Bole 1,577 vs Yeka 412):** no bias because the models are separate; Yeka has ~30 rows per predictor; its CIs will be ~2× wider (√(1577/412) ≈ 2); small Yeka subgroups treated as controls; 5-fold CV added alongside 80/20 because the Yeka test set is only ~82 rows; no downsampling of Bole. Recorded in notebook Section 10.3 and the report (Section 9).
+- **Sample-size audit (Bole 1,577 vs Yeka 412):** no bias because the models are separate; Yeka has ~30 rows per predictor; its CIs will be ~2× wider (√(1577/412) ≈ 2); small Yeka subgroups (10 penthouse/duplex, 9 with 5–6 bedrooms) treated as controls; 5-fold CV added alongside 80/20 because the Yeka test set is only ~82 rows; no downsampling of Bole. Recorded in notebook Section 10.3 and the report (Section 9).
 - **Open issue (team decision):** the GitHub repo is public and the raw scrape `jiji_ethiopia_all_24k.csv` is committed; ~680 descriptions contain phone numbers.
+
+### 2026-12-20: Step 3, exploratory data analysis (DONE)
+- New notebook **`02_exploratory_data_analysis.ipynb`** (12 sections, markdown interpretation after every chart, question mappings to RQ1–RQ3).
+- **Target:** price skew 2.8 (Bole) / 3.1 (Yeka) → log(price) skew ≈ 0.1. Use `log_price`.
+- **Floor area:** `log(area)` is straighter and fits better than raw area (R² 0.674 vs 0.646 Bole; 0.670 vs 0.589 Yeka). **Decision: use log(area)** → coefficient is an elasticity (slope ≈ 1.08 Bole, 0.99 Yeka alone).
+- **Furnishing surprise:** raw price per m² is *not* higher for furnished units, and semi-furnished is the cheapest (Bole 137k / 119k / 132k for unfurnished / semi / furnished). Confounded by lister type: ~1/3 of semi-furnished listings are from developers (vs 4–10% otherwise), and developer units are cheaper per m². Only the controlled regression can answer RQ1/RQ2. Caveat: sellers may use the field for *finishing* rather than furniture; descriptions rarely say.
+- **Photos:** price per m² rises from 125k (5 photos) to 150k (13+) in Bole, 111k → 137k in Yeka (Spearman 0.15 / 0.22). But agents post more photos and price higher; developers post the fewest and price lowest → `lister_type` must be controlled; report RQ3 as association.
+- **Controls:** off-plan 10–17% cheaper per m²; penthouse/duplex 13–28% more.
+- **Regions:** Bole ~13% more per m² (130k vs 115k, Mann-Whitney p ≈ 7e-18); furnishing mix differs (chi-square p ≈ 3e-8) → separate models; Chow test in Step 4.
+- Checked possible cross-agent duplicates (same size/bedrooms, price within 1%): 141 pairs, mostly different projects → no new rule; recorded as limitation; Cook's distance will check influence.
+- **Model for Step 4 (per region):** log(price) ~ log(area) + bedrooms + bathrooms + furnished + semi_furnished + photo_count + offplan + penthouse_duplex + title_deed + amenity + lister_type dummies.
 
 ## 5. Next steps
 - [x] Finish photo backfill and merge into clean CSVs
 - [x] Step 2: cleaning fixes (furnishing dummies, drop missing, listing_by encoding, sanity rules, VIF)
 - [x] Step 2d: final audit (houses, near-duplicates, data dictionary)
-- [ ] Step 3: EDA per region
+- [x] Step 3: EDA per region (`02_exploratory_data_analysis.ipynb`)
 - [ ] Step 4: OLS models for Bole and Yeka
 - [ ] Step 5: diagnostics + test-set accuracy
 - [ ] Step 6: RQ2 z-test + Chow test
@@ -139,4 +150,4 @@ This log becomes the full project documentation at the end.
   - `data-cleaning` (Asha): her cleaning scripts + a manual exclusion list. All 10 of her hand-checked listings are already excluded by our rules; she corrected 3 extra-zero price typos that our rules drop instead.
   - `estif'sbranch` (estifwonde1): a full OLS regression engine (`src/`, `outputs/`), built on the **old** clean CSVs.
 - **Decision:** we build **our own complete pipeline** (EDA → modelling → platform outputs) on `model_ready_bole_yeka.csv`, independently of the two teammate branches.
-- **Next step when we resume:** Step 3, `02_exploratory_data_analysis.ipynb`.
+- **Next step when we resume:** Step 4, `03_regression_modelling.ipynb` (EDA done).

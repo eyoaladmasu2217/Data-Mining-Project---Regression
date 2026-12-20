@@ -402,7 +402,7 @@ Bole has almost four times as many listings as Yeka. Checked before the analysis
 - **No bias:** each region has its own regression, so Bole's size has no influence on the Yeka model.
 - **Enough data:** Yeka has ~30 rows per predictor (rule of thumb: 10–20).
 - **Less precision:** √(1,577 / 412) ≈ 2, so Yeka's confidence intervals will be about twice as wide. A non-significant Yeka result means *"not detectable with this sample"*, not *"no effect"*.
-- **Small groups in Yeka** (10 penthouses/duplexes, 59 owner listings, 20 units with 5–6 bedrooms) are used as controls, not headline findings.
+- **Small groups in Yeka** (10 penthouses/duplexes, 59 owner listings, 9 units with 5–6 bedrooms) are used as controls, not headline findings.
 - **Noisy test score:** an 80/20 split leaves ~82 Yeka test rows, so 5-fold cross-validation is reported as well.
 - **RQ2:** the z-test uses each region's own standard error; the Chow test assumes similar error variance and is replaced by a robust version if diagnostics show otherwise. R² is not compared between regions.
 - **No downsampling of Bole:** it would discard information without helping Yeka.
@@ -419,10 +419,11 @@ Bole has almost four times as many listings as Yeka. Checked before the analysis
 6. **Condominiums excluded** as a separate market; the findings apply to private apartments, penthouses and duplexes only.
 7. **Price-field reliability:** only listings that state a total in their description can be cross-checked (rule 4.6); a down payment entered as the price without any such statement would not be caught. Off-plan pricing is handled as a feature, not removed.
 8. **Duplicate detection is rule-based.** A re-post that rewrote its description substantially *and* changed its price would not be caught.
-9. **The house filter (rule 4.7) relies on the description.** A house whose seller chose the Apartment type and wrote nothing about the building would stay in the data.
-10. **Privacy:** the raw scrape (`jiji_ethiopia_all_24k.csv`) keeps sellers' free-text descriptions, and about 680 of them include a phone number. The model-ready file contains no descriptions, names or phone numbers.
-11. **Unequal sample sizes:** Yeka (412) has about a quarter of Bole's listings (1,577), so its estimates are less precise.
-12. **Findings apply to Bole and Yeka only** and should not be extrapolated to other sub-cities.
+9. **The same flat posted by different agents** with different descriptions cannot be reliably detected. Checking pairs with the same size and bedrooms and prices within 1% found 141 pairs; a few look like the same unit (e.g. CMC Michael, 83 m², 11,999,000 vs 12,000,000 ETB), but most are different projects that share a common unit size and a round price. A price-tolerance rule would remove real apartments, so none was added; the influence of any remaining duplicates is checked with Cook's distance in modelling.
+10. **The house filter (rule 4.7) relies on the description.** A house whose seller chose the Apartment type and wrote nothing about the building would stay in the data.
+11. **Privacy:** the raw scrape (`jiji_ethiopia_all_24k.csv`) keeps sellers' free-text descriptions, and about 680 of them include a phone number. The model-ready file contains no descriptions, names or phone numbers.
+12. **Unequal sample sizes:** Yeka (412) has about a quarter of Bole's listings (1,577), so its estimates are less precise.
+13. **Findings apply to Bole and Yeka only** and should not be extrapolated to other sub-cities.
 
 ---
 
