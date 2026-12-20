@@ -126,7 +126,5 @@ This log becomes the full project documentation at the end.
 - Teammates have parallel branches:
   - `data-cleaning` (Asha): her cleaning scripts + a manual exclusion list. All 10 of her hand-checked listings are already excluded by our rules; she corrected 3 extra-zero price typos that our rules drop instead.
   - `estif'sbranch` (estifwonde1): a full OLS regression engine (`src/`, `outputs/`), built on the **old** clean CSVs.
-- **Decisions needed from the team before Step 3:**
-  1. Which cleaned dataset is official (suggestion: `model_ready_bole_yeka.csv`, plus Asha's 3 price corrections).
-  2. Reuse Estif's regression engine on the new data, or build the EDA and modelling notebooks as planned and compare.
-- Next technical step after that: Step 3, `02_exploratory_data_analysis.ipynb`.
+- **Decision:** we build **our own complete pipeline** (EDA → modelling → platform outputs) on `model_ready_bole_yeka.csv`, independently of the two teammate branches.
+- **Next step when we resume:** Step 3, `02_exploratory_data_analysis.ipynb`.
