@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Class lab notebooks: a separate git repository, kept only as local reference
+kddm_lab/
+
+# Temporary list written by the cleaning notebook for backfill_photos.py
+photo_candidates.csv
