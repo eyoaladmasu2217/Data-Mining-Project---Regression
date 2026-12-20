@@ -1,0 +1,120 @@
+# Project Log: Bole vs. Yeka Apartment Pricing (Jiji Ethiopia)
+
+Running record of the project: idea, decisions, every step, and results.
+This log becomes the full project documentation at the end.
+
+---
+
+## 0. The idea
+
+- **Problem:** Addis Ababa's online property market has no price transparency. Buyers and sellers can't tell whether an asking price is fair.
+- **Goal:** use multiple linear regression as an **explanatory pricing engine** (not just a price predictor) for a real estate marketplace platform under development.
+- **Data:** live Jiji Ethiopia property listings scraped in December 2026. This is a single snapshot with no history, so there is no time/forecasting component.
+
+## 1. Scope (advisor guidance → decisions)
+
+| Advisor advice | Decision |
+|---|---|
+| Test scrape first; data will be messy | Scraped ~24k listings (`jiji_ethiopia_all_24k.csv`), built a cleaning pipeline |
+| Filter property types | Sale only (no rentals), residential only (no offices/shops), apartments only (no villas/houses) |
+| Photo count could be a predictor | Added `photo_count` (see Step 4) |
+| Don't encode many regions; use one region or two separate regressions | Two separate regressions: **Bole** and **Yeka** |
+| Check sample size | Bole **1,494** rows, Yeka **411** rows after cleaning |
+
+**Why Bole and Yeka:** they have the most clean apartment listings, and they are different markets. Bole is a commercial/expat/diaspora hub; Yeka (Ayat, CMC, Summit) is a growing residential/family corridor. Median price per sqm: Bole ~126k ETB, Yeka ~115k ETB.
+
+## 2. Research questions (final wording)
+
+| RQ | Question | How regression answers it | Platform use |
+|---|---|---|---|
+| RQ1 | What is the marginal % value of floor area, bedrooms, bathrooms and furnishing? | Coefficients of a log(price) model per region | "Suggested fair price" calculator |
+| RQ2 | Does the furnishing premium differ between Bole and Yeka? | Compare coefficients + z-test for the difference; Chow test for "do the regions need separate models?" | Area-specific seller advice; justifies per-area models |
+| RQ3 | Is photo count **associated** with asking price, holding size and features constant? | photo_count coefficient + p-value, controlling for lister type | Listing-quality nudges and ranking |
+| Bonus | Which listings are priced well above/below the model's prediction? | Residuals (actual − predicted) | "Good deal" / "overpriced" / typo flags |
+
+## 3. Method decisions
+
+- **Target = log(price):** coefficients read as percentages; reduces skew.
+- **statsmodels OLS** for p-values and confidence intervals (sklearn doesn't provide them); **sklearn 80/20 split** for R² / MAE / RMSE, matching the course format.
+- **Furnishing as 2 dummies** (furnished, semi-furnished; baseline = unfurnished).
+- **Leakage safeguards:** no price-derived inputs (`price_per_sqm`, `log_price`); deduplicate before splitting; drop missing values rather than impute with full-data statistics.
+
+
+## 4. Progress log
+
+### 2026-12-13 to 12-16: Scraping and first cleaning pass (done before this log)
+- `scrape_all_jiji_properties.py`, `scrape_remaining.py` → `jiji_ethiopia_all_24k.csv`
+- `cleaned_and_audited.py`: purchase/residential/apartment filters, sqm extraction, price & area bounds, dedup, 2–98% price-per-sqm trim → Bole 1,494 / Yeka 411.
+
+### 2026-12-20: Data audit findings
+- `photo_count` was broken: the search-page scrape only captured the thumbnail (≈1 for every listing), and the old backfill called `/api_web/v1/advert/<id>`, which returns 404.
+- "Semi-Furnished" (568 rows) was being counted as unfurnished.
+- `has_generator_or_lift` is only ~5% "yes" (text-based, weak signal).
+- area / bedrooms / bathrooms correlate at r ≈ 0.62–0.65 → check VIF.
+
+### 2026-12-20: Step 1, photo count backfill (in progress)
+- Rewrote `backfill_photos.py` to read `count_images` from each listing page's embedded Nuxt data (`__NUXT_DATA__`), matched on the listing's own ID.
+- Resumable cache: `photo_counts_cache.csv`. Polite 1–2 s delay between requests.
+- Test on 6 listings: 5, 7, 8, 10, 11, 12 photos ✅
+- Partial result (850/1,905): mean 7.6, median 7, range 1–21; 1 ad removed since scraping.
+
+### 2026-12-20: Step 1, photo count backfill (DONE)
+- Final: **1,861 / 1,905** listings have a real photo count (97.7%).
+  - Bole: 1,467 rows, mean 7.5, median 7, range 1–20
+  - Yeka: 394 rows, mean 7.2, median 6, range 1–21
+- 44 listings (27 Bole, 17 Yeka) were delisted after the December scrape (Jiji now returns HTTP 410 "Gone"), so they can't be recovered. They will be excluded. Limitation note: *"44 listings (2.3%) were delisted before photo counts could be collected and were excluded."*
+- Counts merged into all three clean CSVs; per-listing results in `photo_counts_cache.csv`.
+
+### 2026-12-20: Decision: no data warehouse / star schema
+- The project uses **one source table and one snapshot**, so a star schema (built in class for the 5-table Olist dataset) would add nothing to the regression. Agreed to skip it.
+
+### 2026-12-20: Step 2, cleaning & preprocessing notebook (DONE)
+- New notebook **`01_data_cleaning_preprocessing.ipynb`** rebuilds the whole pipeline from the raw 24k scrape, with a markdown explanation and row count for every step. Installed `statsmodels`, `ipykernel`, `nbformat`, `nbconvert`.
+- Changes vs. the old `cleaned_and_audited.py`:
+  - Missing core fields are **dropped, not median-imputed** (avoids invented rows and leakage).
+  - The 2%/98% price-per-m² percentile trim is replaced by **fixed bounds (40k–350k ETB/m²)** plus new sanity rules: 1–6 bedrooms, bathrooms ≤ bedrooms + 2, 15–150 m² per bedroom.
+  - Furnishing → **two dummies** (`is_furnished`, `is_semi_furnished`; baseline Unfurnished).
+  - `lister_type` added (Agent / Developer / Owner / Unknown).
+  - Renamed honestly: `mentions_amenity`, `has_title_deed`.
+  - Leakage guard: asserts no price-derived inputs, no missing values, no duplicates.
+- Discovered: the raw scrape has **no Property Type column**, so this version's apartment filter was keyword-based (fixed in Step 2b).
+- 28 listings kept by the new rules had never been fetched for photos; all 28 fetched successfully.
+- **Cleaning funnel:** 22,968 raw → 16,505 Bole/Yeka → 9,454 sale → 2,532 apartments → 2,419 core fields → 2,301 after sanity rules → 1,899 after removing **402 duplicate re-posts (17.5%)** → **1,856 with photo count**.
+- Result of this version: Bole 1,466, Yeka 390 (superseded by the audit below).
+- **VIF:** all predictors < 2.8 in both regions → multicollinearity is acceptable; area, bedrooms and bathrooms all stay.
+- **Photo finding:** every clean listing has **≥ 5 photos** and ~32% have exactly 5, so Jiji appears to require about 5. RQ3 is therefore really "does going beyond the minimum go with higher asking prices?"
+
+### 2026-12-20: Step 2b, audit of the cleaned output → fixes (DONE)
+- **Apartment filter fixed.** Jiji's auto-generated title contains the property type ("3bdrm **Apartment** in…"). The keyword filter had **wrongly removed 422 real apartments** (315 because the text said "G+12" etc.) and wrongly kept 12 houses, 5 condos, 3 blocks of flats, 1 townhouse and 1 mini flat. Now: keep title type Apartment / Penthouse / Duplex; condos excluded as a separate market.
+- **Duplicate rule extended:** same region + area + bedrooms + identical description catches re-posts with a changed price (15 more).
+- **One output file** (`model_ready_bole_yeka.csv`, split by `region`); per-region files removed.
+- `backfill_photos.py` restructured: the notebook writes `photo_candidates.csv`; the script fetches only those into the cache. 273 newly included listings fetched, all `ok`.
+- **Final funnel:** 22,968 → 16,505 → 9,454 → 9,422 → 9,171 → **2,805 apartments** → 2,774 core fields → 2,597 sanity rules → 2,096 after **501 duplicates (19.3%)** → **2,050 with photo count**.
+- Result after Step 2b: Bole 1,621, Yeka 429 (final numbers in Step 2c).
+
+| | Bole | Yeka |
+|---|---|---|
+| Median price | 18.0M ETB | 15.0M ETB |
+| Median area | 144 m² | 130 m² |
+| Median ETB/m² | 130,000 | 114,833 |
+| Furnished / Semi / Unfurnished | 32.7% / 30.4% / 36.9% | 47.8% / 21.2% / 31.0% |
+| Median photos | 7 | 6 |
+
+- Full step-by-step explanation of every iteration: **`DATA_CLEANING_REPORT.md`**.
+
+### 2026-12-20: Step 2c, final audit: down payments and off-plan prices (DONE)
+- 84 listings mention a down payment; they are ~16% cheaper per m². Reading them showed they are mostly **genuine off-plan developer prices** (full price, unfinished building), not down payments in the price field.
+- New feature **`mentions_offplan`** (6.5% of rows; median 107.6k vs 127.5k ETB/m²) so the model compares them fairly.
+- New rule **4.6**: drop listings whose description states a total contradicting the price field by >20% (2 rows).
+- **Final model-ready data: Bole 1,620, Yeka 428 (2,048 rows × 18 columns).** VIF all < 2.9.
+
+## 5. Next steps
+- [x] Finish photo backfill and merge into clean CSVs
+- [x] Step 2: cleaning fixes (furnishing dummies, drop missing, listing_by encoding, sanity rules, VIF)
+- [ ] Step 3: EDA per region
+- [ ] Step 4: OLS models for Bole and Yeka
+- [ ] Step 5: diagnostics + test-set accuracy
+- [ ] Step 6: RQ2 z-test + Chow test
+- [ ] Step 7: platform outputs (JSON coefficients, deal/overpriced flags)
+- [x] Star schema / data warehouse: not needed (single table, single snapshot)
+- [ ] Final write-up (full documentation from this log)

@@ -1,60 +1,122 @@
-import time
-import random
-import requests
-import pandas as pd
+"""
+Look up the true photo count of Jiji listings.
 
-CLEAN_FILE = "jiji_bole_yeka_clean.csv"
-df = pd.read_csv(CLEAN_FILE)
+Why: the search-results scrape only captured the thumbnail (photo_count = 1 for
+almost every row), and the /api_web/v1/advert/<id> endpoint returns 404.
+Each listing's HTML page embeds Nuxt state (<script id="__NUXT_DATA__">) that
+contains the advert object with `count_images`; that is what we read here.
+
+Input : a CSV with `id` and `url` columns (default: photo_candidates.csv, which
+        01_data_cleaning_preprocessing.ipynb writes for listings not looked up yet)
+Output: photo_counts_cache.csv -> id, photo_count, status   (appended, resumable)
+        status = ok | removed (404/410, ad taken down) | not_found_in_page | http_<code> | failed
+The cleaning notebook merges the cache into the dataset.
+
+Usage:
+  python backfill_photos.py                          # uses photo_candidates.csv
+  python backfill_photos.py some_listings.csv
+  python backfill_photos.py some_listings.csv --test 5   # print 5 lookups, save nothing
+"""
+import json
+import os
+import random
+import re
+import sys
+import time
+
+import pandas as pd
+import requests
+
+CACHE_FILE = "photo_counts_cache.csv"
+NUXT_RE = re.compile(r'<script[^>]*id="__NUXT_DATA__"[^>]*>(.*?)</script>', re.S)
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-    "Accept": "application/json, text/plain, */*",
-    "Referer": "https://jiji.com.et",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept-Language": "en-US,en;q=0.9",
 }
 
-session = requests.Session()
-session.headers.update(HEADERS)
 
-missing_mask = df["photo_count"].isna()
-total_missing = missing_mask.sum()
-print(f"Fetching photo_count for {total_missing} out of {len(df)} clean Bole/Yeka apartments...")
+def extract_photo_count(html: str, ad_id: int):
+    """Return count_images for the advert whose id == ad_id, or None."""
+    m = NUXT_RE.search(html)
+    if not m:
+        return None
+    arr = json.loads(m.group(1))  # Nuxt "devalue" format: flat array, dicts hold indices
+    for obj in arr:
+        if isinstance(obj, dict) and "count_images" in obj and "id" in obj:
+            if arr[obj["id"]] == ad_id:
+                count = arr[obj["count_images"]]
+                if isinstance(count, int):
+                    return count
+                images = arr[obj["images"]] if "images" in obj else None
+                return len(images) if isinstance(images, list) else None
+    return None
 
-checked = 0
-updated = 0
 
-for idx, row in df[missing_mask].iterrows():
-    ad_id = int(row["id"])
-    url = "/".join(["https://jiji.com.et", "api_web", "v1", "advert", str(ad_id)])
-    try:
-        resp = session.get(url, timeout=15)
-        if resp.status_code == 200:
-            advert_data = resp.json().get("advert", {})
-            images = advert_data.get("images", [])
-            df.at[idx, "photo_count"] = len(images)
-            updated += 1
-        elif resp.status_code == 429:
-            print("Rate limited (429) — sleeping 30 seconds...")
-            time.sleep(30)
-            continue
-        elif resp.status_code == 404:
-            # Mark deleted/expired ads as -1 so we don't re-query them on resume
-            df.at[idx, "photo_count"] = -1
+def load_cache() -> dict:
+    if os.path.exists(CACHE_FILE):
+        c = pd.read_csv(CACHE_FILE)
+        return {int(r.id): (r.photo_count, r.status) for r in c.itertuples()}
+    return {}
 
-        checked += 1
-        if checked % 100 == 0:
-            print(f"Checked {checked}/{total_missing} | Populated: {updated} | Saving checkpoint...")
-            df.to_csv(CLEAN_FILE, index=False, encoding="utf-8-sig")
 
-        time.sleep(random.uniform(0.35, 0.65))
+def save_cache(cache: dict):
+    pd.DataFrame(
+        [(k, v[0], v[1]) for k, v in cache.items()], columns=["id", "photo_count", "status"]
+    ).to_csv(CACHE_FILE, index=False)
 
-    except Exception as e:
-        print(f"Error on ID {ad_id}: {e} — sleeping 5s...")
-        time.sleep(5)
 
-# Convert any -1 (expired ads) back to NaN before final save
-df["photo_count"] = df["photo_count"].replace(-1, pd.NA)
+def lookup(session, ad_id: int, url: str):
+    for attempt in range(3):
+        try:
+            resp = session.get(url.split("?")[0], timeout=20)
+            if resp.status_code == 429:
+                print("  429 rate-limited, sleeping 60s")
+                time.sleep(60)
+                continue
+            if resp.status_code in (404, 410):
+                return None, "removed"
+            if resp.status_code == 200:
+                pc = extract_photo_count(resp.text, ad_id)
+                return pc, ("ok" if pc is not None else "not_found_in_page")
+            return None, f"http_{resp.status_code}"
+        except Exception as e:
+            print(f"  error on {ad_id}: {e} (retry {attempt + 1}/3)")
+            time.sleep(5)
+    return None, "failed"
 
-df.to_csv(CLEAN_FILE, index=False, encoding="utf-8-sig")
-df[df["region"] == "Bole"].to_csv("jiji_bole_clean.csv", index=False, encoding="utf-8-sig")
-df[df["region"] == "Yeka"].to_csv("jiji_yeka_clean.csv", index=False, encoding="utf-8-sig")
-print(f"\nDone! Populated photo_count for {df['photo_count'].notna().sum()} / {len(df)} clean rows.")
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    input_file = args[0] if args and not args[0].isdigit() else "photo_candidates.csv"
+    test_n = int(sys.argv[sys.argv.index("--test") + 1]) if "--test" in sys.argv else None
+
+    listings = pd.read_csv(input_file)
+    cache = load_cache()
+    todo = listings.head(test_n) if test_n else listings[~listings["id"].isin(cache.keys())]
+    print(f"{len(listings)} listings in {input_file} | {len(cache)} already cached | fetching {len(todo)}")
+
+    session = requests.Session()
+    session.headers.update(HEADERS)
+
+    for n, row in enumerate(todo.itertuples(), 1):
+        result = lookup(session, int(row.id), row.url)
+        if test_n:
+            print(f"  id={row.id} -> {result}")
+        else:
+            cache[int(row.id)] = result
+            if n % 50 == 0:
+                ok = sum(1 for v in cache.values() if v[1] == "ok")
+                print(f"  {n}/{len(todo)} done | ok in cache: {ok} | checkpoint saved", flush=True)
+                save_cache(cache)
+        time.sleep(random.uniform(1.0, 2.0))  # be polite to the site
+
+    if not test_n:
+        save_cache(cache)
+        status = pd.read_csv(CACHE_FILE)["status"].value_counts()
+        print("\nCache status summary:\n", status.to_string())
+
+
+if __name__ == "__main__":
+    main()
