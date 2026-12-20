@@ -66,7 +66,7 @@ This log becomes the full project documentation at the end.
 - Counts merged into all three clean CSVs; per-listing results in `photo_counts_cache.csv`.
 
 ### 2026-12-20: Decision: no data warehouse / star schema
-- The project uses **one source table and one snapshot**, so a star schema (built in class for the 5-table Olist dataset) would add nothing to the regression. Agreed to skip it.
+- The project uses **one source table and one snapshot**, so a star schema  would add nothing to the regression. Agreed to skip it.
 
 ### 2026-12-20: Step 2, cleaning & preprocessing notebook (DONE)
 - New notebook **`01_data_cleaning_preprocessing.ipynb`** rebuilds the whole pipeline from the raw 24k scrape, with a markdown explanation and row count for every step. Installed `statsmodels`, `ipykernel`, `nbformat`, `nbconvert`.
@@ -147,6 +147,37 @@ This log becomes the full project documentation at the end.
 - **Controls:** developers −18% / −8%, owners −15% / −13% vs agents; off-plan −12% / −8%; penthouse/duplex +11% / +22%.
 - **Sample prediction:** 150 m², 3 bed, 2 bath, furnished, 8 photos, agent → Bole 20.9M (80% PI 15.1–29.0M), Yeka 17.2M (12.4–23.9M).
 
+### 2026-12-20: Step 4b, third audit triggered by the platform's price flags (DONE)
+- Reading the listings that the platform prototype flagged as "price far from the model" found **12 villas** from one seller who writes Amharic in Latin letters ("250km **vilaa** … garamey bet"), all in Yeka. Rule 4.7 now matches *vila / vilaa*. One "for sale/**rent**" ad also removed (rule 2.3).
+- 3 listings that became the kept copy of a duplicate got their photo counts via `backfill_photos.py` (all ok).
+- **Final model-ready data: Bole 1,540, Yeka 392 (1,932 rows).** All three notebooks re-run; every number quoted in their text re-checked. Report Section 6.7.
+- **Effect on Yeka (big):** CV R² 0.65 → **0.74**; Breusch-Pagan p 0.0003 → 0.08; furnished −5.7% (p 0.07) → **−1.3% (n.s.)**; bathrooms now significant (+6.3%); photo +1.7% → **+1.1%** (p ≈ 0.02); penthouse/duplex +22% → +11%; region gap 13.2% → **11.3%**; slopes-only robust Chow p 0.21 → 0.64.
+- **Updated headline results:** RQ1 area +10% → +10.2% / +10.0%; bedroom −7.8% / −5.3%; bathroom +8.5% / +6.3%; furnished −1.6% / −1.3% (both n.s.); semi-furnished −8.2% / −11.0%. RQ2: no difference in furnishing effects (z p 0.92 / 0.43); Yeka 11.3% cheaper for an identical apartment. RQ3: +0.98% / +1.10% per photo (5 → 10 photos ≈ +5% in both). Accuracy (5-fold CV): R² 0.72 / 0.74; median abs. error 16% / 13%.
+
+### 2026-12-20: Step 7, platform application (DONE)
+- New notebook **`04_platform_application.ipynb`**, using the same model formula as notebook 03 (a check confirms the coefficients match).
+- **Fair-price calculator:** suggested price `exp(ŷ)` plus an **80% prediction interval**. Inputs outside the training range (25–600 m², 1–6 bedrooms, …) are refused. Example: 150 m², 3 bed, 2 bath, furnished, agent → Bole 20.9M (15.1–29.0M), Yeka 18.8M (14.0–25.1M).
+- **Explanation chart:** shows the % effect of each feature compared with the typical listing in the region. Worded as associations ("listings like this are typically priced X% higher").
+- **Sensitivity table:** "what if" scenarios (+15 m², +1 bathroom, +1 bedroom in the same space, furnishing, photos, owner vs agent).
+- **Price flags:**
+  - Based on **out-of-fold** predictions (5-fold CV) to avoid leakage: z = residual ÷ OOF residual SD (Bole 0.257, Yeka 0.230).
+  - Rules: |z| ≤ 1.28 fair; above → priced high or priced low; |z| > 3 → "check: possible error".
+  - Results are calibrated: fair 81.0% Bole and 80.9% Yeka (target 80%); priced high 189; priced low 165; check 14.
+  - Most check listings are developer or off-plan promotions quoting a down payment or discount. Reading these flags led to the Step 4b audit (the vila listings).
+- **Exported model:** `results/pricing_model.json` (18 KB) holds coefficients, covariance matrix, s², t value, flag thresholds and validation ranges. A pure standard-library predictor reproduces statsmodels' predictions and 80% ranges for all 1,932 listings, with a maximum relative difference of about 1e-14.
+- **`results/listing_price_flags.csv`:** every listing with its OOF prediction, ratio, z and flag.
+- **Repository hygiene (user request):** commit only project files. `kddm_lab/` (class reference material) is gitignored and was never committed; scratch build scripts stay outside the repo.
+
+### 2026-12-20: Step 7b, interactive price checker (React app) (DONE)
+- `app/` is a Vite + React app. Run it with `cd app && npm install && npm run dev`.
+  - The user picks Bole or Yeka, enters the details and the asking price, and gets a verdict: **Fair price / Priced high / Bargain? / Check this price**.
+  - It also shows the typical price, the fair range, a gauge, and "what moves the price" bars. Inputs are remembered in the browser.
+- `npm run dev` and `npm run build` first copy `results/pricing_model.json` into the app (`scripts/sync-model.mjs`), so a refit in notebook 04 updates the app automatically.
+- `src/pricing.js` uses the same flag rule as notebook 04 (z within ±1.28 is fair; beyond ±3 is check). Inputs outside the training range are refused.
+- **Verified:** the app's prediction code reproduces the Python model for all 1,932 listings (maximum difference 5e-11 in log price). `npm run build` passes and the dev server serves the page.
+- Four one-click examples are real listings, one for each verdict: Bole 144 m² at 18M → fair; Bole 150 m² furnished at 34M → priced high; Yeka 187 m² at 17M → bargain; Yeka 215 m² at 10M → check.
+- `node_modules/`, `dist/` and the copied model file are gitignored.
+
 ## 5. Next steps
 - [x] Finish photo backfill and merge into clean CSVs
 - [x] Step 2: cleaning fixes (furnishing dummies, drop missing, listing_by encoding, sanity rules, VIF)
@@ -156,16 +187,16 @@ This log becomes the full project documentation at the end.
 - [x] Step 4: OLS models for Bole and Yeka
 - [x] Step 5: diagnostics + test-set accuracy (in notebook 03)
 - [x] Step 6: RQ2 z-test + Chow test (in notebook 03)
-- [ ] Step 7: platform outputs (JSON coefficients, deal/overpriced flags)
+- [x] Step 7: platform outputs (`04_platform_application.ipynb`: calculator, flags, JSON model)
 - [x] Star schema / data warehouse: not needed (single table, single snapshot)
 - [ ] Final write-up (full documentation from this log)
 
 ---
 
-## Where we left off (2026-12-20)
+## (2026-12-20)
 - Cleaning is **complete** (final audit Step 2d done) on branch **`cleaning-notebook`** (not merged into `main`).
 - Teammates have parallel branches:
   - `data-cleaning` (Asha): her cleaning scripts + a manual exclusion list. All 10 of her hand-checked listings are already excluded by our rules; she corrected 3 extra-zero price typos that our rules drop instead.
   - `estif'sbranch` (estifwonde1): a full OLS regression engine (`src/`, `outputs/`), built on the **old** clean CSVs.
 - **Decision:** we build **our own complete pipeline** (EDA → modelling → platform outputs) on `model_ready_bole_yeka.csv`, independently of the two teammate branches.
-- **Next step when we resume:** Step 7, `04_platform_application.ipynb` (regression done).
+- **Next step when we resume:** final write-up (full documentation from this log). Still open as a team decision: the raw CSV in the public repo contains sellers' phone numbers.

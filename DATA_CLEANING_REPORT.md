@@ -6,7 +6,7 @@ This document explains **how the raw Jiji scrape became the model-ready dataset*
 | | |
 |---|---|
 | **Input** | `jiji_ethiopia_all_24k.csv`: 22,968 raw listings from all of Ethiopia |
-| **Output** | `model_ready_bole_yeka.csv`: **1,942** apartments for sale (**Bole 1,538**, **Yeka 404**), 19 columns |
+| **Output** | `model_ready_bole_yeka.csv`: **1,932** apartments for sale (**Bole 1,540**, **Yeka 392**), 19 columns |
 | **Where the cleaning runs** | `01_data_cleaning_preprocessing.ipynb` (one notebook, raw data → final CSV) |
 | **Helper script** | `backfill_photos.py`: collects real photo counts from Jiji into `photo_counts_cache.csv` |
 
@@ -18,7 +18,7 @@ This document explains **how the raw Jiji scrape became the model-ready dataset*
 3. [Iteration 1: the first cleaning script](#3-iteration-1-the-first-cleaning-script)
 4. [Iteration 2: fixing the photo counts](#4-iteration-2-fixing-the-photo-counts)
 5. [Iteration 3: the cleaning notebook](#5-iteration-3-the-cleaning-notebook)
-6. [Iteration 4: auditing the output and fixing what it found](#6-iteration-4-auditing-the-output-and-fixing-what-it-found) (includes Iterations 5–7, the final audits)
+6. [Iteration 4: auditing the output and fixing what it found](#6-iteration-4-auditing-the-output-and-fixing-what-it-found) (includes Iterations 5–8, the final audits)
 7. [The final pipeline, step by step](#7-the-final-pipeline-step-by-step)
 8. [How data leakage was prevented](#8-how-data-leakage-was-prevented)
 9. [The final dataset](#9-the-final-dataset)
@@ -250,7 +250,16 @@ A second pass over the cleaning **and** the EDA, before modelling, read the text
 
 **Finding 3 (EDA): a mislabelled axis.** The photo-count chart put numeric tick labels on a category axis, so labels could sit under the wrong bars. It is now a discrete histogram. All numbers quoted in the EDA text were recomputed after the cleaning changes.
 
-**Result of Iteration 7 (final):** **Bole 1,538, Yeka 404** (1,942 rows × 19 columns). VIF below 2.9 for every feature.
+**Result of Iteration 7:** Bole 1,538, Yeka 404 (1,942 rows).
+
+### 6.7 Iteration 8: villas in Latin-script Amharic, found by the platform's price flags
+While building the platform notebook, the listings flagged as *"check: price far from the model"* were read one by one. Three were Yeka listings from one seller who writes Amharic in Latin letters: *"140km vilaa fesheng yem qar garamey bet"*, *"250km vilaa baxam xinqiq bilo yehalaqe garamey vila"* ("garamey bet" = a wonderful house). The house rule only knew the English spelling "villa", so **all 12** of this seller's listings (every one a villa, all in Yeka) had stayed in the data. Rule 4.7 now also matches *vila* / *vilaa*. One ad offering an apartment *"for sale/rent"* was also found; it is unclear which price it states, so rule 2.3 now drops "sale/rent" wording.
+
+The removal made three listings that had been the second copy of a duplicate become the kept copy; their photo counts were fetched with `backfill_photos.py` (all successful).
+
+**Effect on the analysis:** these 12 villas, 3% of Yeka's data, had distorted the Yeka model. Without them Yeka's cross-validated R² rose from 0.65 to 0.74, its uneven-error problem largely disappeared (Breusch-Pagan p from 0.0003 to 0.08), and its furnished coefficient moved from −5.7% (p ≈ 0.07) to −1.3% (clearly not significant). This is the strongest example in the project of why each audit was worth doing.
+
+**Result of Iteration 8 (final):** **Bole 1,540, Yeka 392** (1,932 rows × 19 columns). VIF below 2.9 for every feature.
 
 ---
 
@@ -267,9 +276,9 @@ Load `jiji_ethiopia_all_24k.csv`; convert "NO DATA", "N/A", "None" and empty str
 | 0 | Raw scrape | — | 22,968 | 12,499 | 4,006 |
 | 2.1 | Region is Bole or Yeka | Advisor: two separate regressions instead of encoding many regions; the two highest-volume sub-cities | 16,505 | 12,499 | 4,006 |
 | 2.2 | Category is *Houses & Apartments for Sale* or *New Builds* | Purchases only; rentals are priced per month | 9,454 | 7,143 | 2,311 |
-| 2.3 | No rental wording in the text | Rentals mis-posted in the sale category | 9,422 | 7,120 | 2,302 |
-| 2.4 | No commercial wording | Offices and shops are not homes | 9,171 | 6,926 | 2,245 |
-| 2.5 | Title type is Apartment / Penthouse / Duplex | Compare like with like (Section 6.1) | 2,805 | 2,255 | 550 |
+| 2.3 | No rental wording in the text (incl. "sale/rent") | Rentals mis-posted in the sale category | 9,421 | 7,119 | 2,302 |
+| 2.4 | No commercial wording | Offices and shops are not homes | 9,170 | 6,925 | 2,245 |
+| 2.5 | Title type is Apartment / Penthouse / Duplex | Compare like with like (Section 6.1) | 2,804 | 2,254 | 550 |
 
 ### Step 3: Core fields
 | Field | How it is extracted |
@@ -279,19 +288,19 @@ Load `jiji_ethiopia_all_24k.csv`; convert "NO DATA", "N/A", "None" and empty str
 | `bedrooms`, `bathrooms` | First number in the field |
 | `furnishing` | Furnished / Semi-Furnished / Unfurnished |
 
-Rows missing any of these are **dropped** (31 rows) → **2,774** remain.
+Rows missing any of these are **dropped** (31 rows) → **2,773** remain.
 
 ### Step 4: Sanity rules (fixed thresholds)
 | Rule | Catches | Removed | Rows after |
 |---|---|---|---|
-| 4.1 Price 1.5M–500M ETB | Placeholders (1, 12 ETB), rentals that slipped through, extra zeros | 34 | 2,740 |
-| 4.2 Area 25–600 m² | "1 m²", plot sizes typed as floor area | 32 | 2,708 |
-| 4.3 1–6 bedrooms, ≥ 1 bathroom, bathrooms ≤ bedrooms + 2 | Whole buildings, swapped or mistyped fields | 58 | 2,650 |
-| 4.4 15–150 m² per bedroom | "3 bedrooms in 31 m²", "1 bedroom in 600 m²" | 6 | 2,644 |
-| 4.5 40,000–350,000 ETB per m² | Price or area typos that pass the individual checks | 47 | 2,597 |
-| 4.6 A total price stated in the description agrees with the price field (within 20%) | Price field holding a down payment or another unit's price | 2 | 2,595 |
-| 4.7 Text describes a villa or low-rise private house (G+0 to G+3) and never uses an apartment word | Houses posted under the Apartment / Duplex / Penthouse type | 32 | 2,563 |
-| 4.8 Text describes a government condominium (40/60, 20/80), not just as a price comparison or landmark | Condominium units posted under the Apartment type | 52 | **2,511** |
+| 4.1 Price 1.5M–500M ETB | Placeholders (1, 12 ETB), rentals that slipped through, extra zeros | 34 | 2,739 |
+| 4.2 Area 25–600 m² | "1 m²", plot sizes typed as floor area | 32 | 2,707 |
+| 4.3 1–6 bedrooms, ≥ 1 bathroom, bathrooms ≤ bedrooms + 2 | Whole buildings, swapped or mistyped fields | 58 | 2,649 |
+| 4.4 15–150 m² per bedroom | "3 bedrooms in 31 m²", "1 bedroom in 600 m²" | 6 | 2,643 |
+| 4.5 40,000–350,000 ETB per m² | Price or area typos that pass the individual checks | 47 | 2,596 |
+| 4.6 A total price stated in the description agrees with the price field (within 20%) | Price field holding a down payment or another unit's price | 2 | 2,594 |
+| 4.7 Text describes a villa (villa / vila / vilaa / ቪላ) or low-rise private house (G+0 to G+3) and never uses an apartment word | Houses posted under the Apartment / Duplex / Penthouse type | 44 | 2,550 |
+| 4.8 Text describes a government condominium (40/60, 20/80), not just as a price comparison or landmark | Condominium units posted under the Apartment type | 52 | **2,498** |
 
 Price per m² is used **only** to spot impossible rows. It is never a model input, because it is calculated from the target.
 
@@ -301,7 +310,7 @@ Price per m² is used **only** to spot impossible rows. It is never a model inpu
 | Exact re-post: same region, area, bedrooms, price | 480 |
 | Re-post with changed price: same region, area, bedrooms, identical description | 14 |
 | Near-identical re-post: same region, area, bedrooms, bathrooms, descriptions ≥ 90% similar | 29 |
-| **Total** | **523 (20.8%)** → **1,988** remain (Bole 1,567, Yeka 421) |
+| **Total** | **523 (20.9%)** → **1,975** remain (Bole 1,566, Yeka 409) |
 
 About **one in five** listings was a re-post, which shows how much this step matters on Jiji.
 
@@ -313,13 +322,13 @@ About **one in five** listings was a re-post, which shows how much this step mat
 | `is_semi_furnished` | 0/1 | Furnishing = Semi-Furnished | RQ1, RQ2 |
 | *(baseline)* | — | Furnishing = Unfurnished | Both dummies are compared with this |
 | `lister_type` | Category | `Listing by`, missing → "Unknown" | Control for RQ3 |
-| `mentions_amenity` | 0/1 | Text mentions a generator / lift / elevator, English or Amharic spellings (5.9% yes) | Control |
-| `has_title_deed` | 0/1 | Text mentions ካርታ or a digital map / title / document (12.3% yes) | Control (legal documentation) |
-| `mentions_offplan` | 0/1 | Text mentions construction progress, a down payment or a payment plan, and not "100% finished" (6.6% yes) | Control (off-plan units are cheaper per m²: ~107k vs ~128k ETB) |
+| `mentions_amenity` | 0/1 | Text mentions a generator / lift / elevator, English or Amharic spellings (5.8% yes) | Control |
+| `has_title_deed` | 0/1 | Text mentions ካርታ or a digital map / title / document (12.6% yes) | Control (legal documentation) |
+| `mentions_offplan` | 0/1 | Text mentions construction progress, a down payment or a payment plan, and not "100% finished" (6.8% yes) | Control (off-plan units are cheaper per m²: ~107k vs ~129k ETB) |
 | `is_penthouse_duplex` | 0/1 | Property type is Penthouse or Duplex (2.4% yes) | Control (premium unit types) |
 
 ### Step 7: Photo counts
-Merge `photo_counts_cache.csv` on `id`; drop the 46 listings whose ads were deleted → **1,942** remain (Bole 1,538, Yeka 404).
+Merge `photo_counts_cache.csv` on `id`; drop the 43 listings whose ads were deleted → **1,932** remain (Bole 1,540, Yeka 392).
 
 ### Step 8: Target transformation
 `log_price = ln(price_etb)`:
@@ -330,16 +339,16 @@ Merge `photo_counts_cache.csv` on `id`; drop the 46 listings whose ads were dele
 ### Step 9: Multicollinearity check (VIF)
 | Feature | Bole | Yeka |
 |---|---|---|
-| area_sqm | 2.86 | 2.57 |
-| bedrooms | 2.08 | 2.66 |
-| bathrooms | 2.39 | 2.36 |
+| area_sqm | 2.86 | 2.58 |
+| bedrooms | 2.08 | 2.59 |
+| bathrooms | 2.39 | 2.35 |
 | is_furnished | 1.31 | 1.44 |
-| is_semi_furnished | 1.35 | 1.43 |
-| photo_count | 1.08 | 1.15 |
+| is_semi_furnished | 1.35 | 1.42 |
+| photo_count | 1.08 | 1.16 |
 | mentions_amenity | 1.05 | 1.02 |
-| has_title_deed | 1.07 | 1.05 |
+| has_title_deed | 1.07 | 1.06 |
 | mentions_offplan | 1.09 | 1.11 |
-| is_penthouse_duplex | 1.33 | 1.18 |
+| is_penthouse_duplex | 1.33 | 1.21 |
 
 All values are **below 5**, so the overlap between predictors is acceptable and all features stay. Because area and rooms are correlated, the bedroom coefficient in RQ1 must be read as *"an extra bedroom in the same floor area"*.
 
@@ -356,15 +365,15 @@ Then it saves `model_ready_bole_yeka.csv`.
 22,968  raw listings (all Ethiopia)
 16,505  Bole & Yeka only
  9,454  sale categories only
- 9,422  no rental wording
- 9,171  residential only
- 2,805  apartments only (title-based property type)
- 2,774  core fields present
- 2,595  after sanity rules 4.1–4.6 (incl. price-consistency check)
- 2,563  after removing 32 houses posted as apartments (rule 4.7)
- 2,511  after removing 52 condominiums posted as apartments (rule 4.8)
- 1,988  after removing 523 duplicate re-posts
- 1,942  with a recoverable photo count   →  Bole 1,538 · Yeka 404
+ 9,421  no rental wording
+ 9,170  residential only
+ 2,804  apartments only (title-based property type)
+ 2,773  core fields present
+ 2,594  after sanity rules 4.1–4.6 (incl. price-consistency check)
+ 2,550  after removing 44 houses posted as apartments (rule 4.7)
+ 2,498  after removing 52 condominiums posted as apartments (rule 4.8)
+ 1,975  after removing 523 duplicate re-posts
+ 1,932  with a recoverable photo count   →  Bole 1,540 · Yeka 392
 ```
 
 ---
@@ -384,7 +393,7 @@ Then it saves `model_ready_bole_yeka.csv`.
 
 ## 9. The final dataset
 
-**File:** `model_ready_bole_yeka.csv` (1,942 rows × 19 columns). A full data dictionary is in Section 10.2 of the notebook.
+**File:** `model_ready_bole_yeka.csv` (1,932 rows × 19 columns). A full data dictionary is in Section 10.2 of the notebook.
 
 | Column | Description |
 |---|---|
@@ -403,24 +412,24 @@ Then it saves `model_ready_bole_yeka.csv`.
 ### Bole vs. Yeka at a glance
 | | Bole | Yeka |
 |---|---|---|
-| Listings | 1,538 | 404 |
-| Apartment / Duplex / Penthouse | 1,501 / 19 / 18 | 394 / 6 / 4 |
+| Listings | 1,540 | 392 |
+| Apartment / Duplex / Penthouse | 1,503 / 19 / 18 | 382 / 6 / 4 |
 | Median price | 18.0M ETB | 15.0M ETB |
 | Price range | 3.2M – 150M ETB | 2.7M – 85M ETB |
-| Median floor area | 145 m² | 128.5 m² |
-| Median price per m² | 130,415 ETB | 115,026 ETB |
-| Furnished / Semi / Unfurnished | 31.9% / 31.5% / 36.7% | 47.0% / 21.5% / 31.4% |
-| Mentions off-plan / payment plan | 6.5% | 6.9% |
+| Median floor area | 145 m² | 126.5 m² |
+| Median price per m² | 130,415 ETB | 116,931 ETB |
+| Furnished / Semi / Unfurnished | 31.9% / 31.4% / 36.7% | 45.4% / 22.2% / 32.4% |
+| Mentions off-plan / payment plan | 6.5% | 7.1% |
 | Median photos | 7 | 6 |
 
 Both regions are well above the ~100–200 rows needed for a regression with about 13 predictors.
 
-### Sample-size audit: Bole 1,538 vs. Yeka 404
+### Sample-size audit: Bole 1,540 vs. Yeka 392
 Bole has almost four times as many listings as Yeka. Checked before the analysis:
 - **No bias:** each region has its own regression, so Bole's size has no influence on the Yeka model.
 - **Enough data:** Yeka has ~30 rows per predictor (rule of thumb: 10–20).
-- **Less precision:** √(1,538 / 404) ≈ 2, so Yeka's confidence intervals will be about twice as wide. A non-significant Yeka result means *"not detectable with this sample"*, not *"no effect"*.
-- **Small groups in Yeka** (10 penthouses/duplexes, 59 owner listings, 9 units with 5–6 bedrooms) are used as controls, not headline findings.
+- **Less precision:** √(1,540 / 392) ≈ 2, so Yeka's confidence intervals will be about twice as wide. A non-significant Yeka result means *"not detectable with this sample"*, not *"no effect"*.
+- **Small groups in Yeka** (10 penthouses/duplexes, 53 owner listings, 8 units with 5–6 bedrooms) are used as controls, not headline findings.
 - **Noisy test score:** an 80/20 split leaves ~82 Yeka test rows, so 5-fold cross-validation is reported as well.
 - **RQ2:** the z-test uses each region's own standard error; the Chow test assumes similar error variance and is replaced by a robust version if diagnostics show otherwise. R² is not compared between regions.
 - **No downsampling of Bole:** it would discard information without helping Yeka.
@@ -433,14 +442,14 @@ Bole has almost four times as many listings as Yeka. Checked before the analysis
 2. **Single snapshot (December 2026).** No time dimension, so no trends or forecasting.
 3. **Property type comes from Jiji's generated title**, which relies on the seller choosing the right type.
 4. **Text-derived flags** (`mentions_amenity`, `has_title_deed`, `mentions_offplan`) only record what sellers chose to write; a missing mention is not proof of absence.
-5. **46 listings (2.3%) were delisted** before their photo counts could be collected and were excluded. They are spread across both regions (29 Bole, 17 Yeka).
+5. **43 listings (2.2%) were delisted** before their photo counts could be collected and were excluded. They are spread across both regions (26 Bole, 17 Yeka).
 6. **Condominiums excluded** as a separate market; the findings apply to private apartments, penthouses and duplexes only.
 7. **Price-field reliability:** only listings that state a total in their description can be cross-checked (rule 4.6); a down payment entered as the price without any such statement would not be caught. Off-plan pricing is handled as a feature, not removed.
 8. **Duplicate detection is rule-based.** A re-post that rewrote its description substantially *and* changed its price would not be caught.
 9. **The same flat posted by different agents** with different descriptions cannot be reliably detected. Checking pairs with the same size and bedrooms and prices within 1% found 141 pairs; a few look like the same unit (e.g. CMC Michael, 83 m², 11,999,000 vs 12,000,000 ETB), but most are different projects that share a common unit size and a round price. A price-tolerance rule would remove real apartments, so none was added; the influence of any remaining duplicates is checked with Cook's distance in modelling.
 10. **The house and condominium filters (rules 4.7, 4.8) rely on the description.** A house whose seller chose the Apartment type and wrote nothing about the building would stay in the data.
 11. **Privacy:** the raw scrape (`jiji_ethiopia_all_24k.csv`) keeps sellers' free-text descriptions, and about 680 of them include a phone number. The model-ready file contains no descriptions, names or phone numbers.
-12. **Unequal sample sizes:** Yeka (404) has about a quarter of Bole's listings (1,538), so its estimates are less precise.
+12. **Unequal sample sizes:** Yeka (392) has about a quarter of Bole's listings (1,540), so its estimates are less precise.
 13. **Findings apply to Bole and Yeka only** and should not be extrapolated to other sub-cities.
 
 ---
