@@ -93,18 +93,45 @@ for col in ["Bedrooms", "Bathrooms"]:
     else:
         df[col.lower()] = np.nan
 
+print("\n--- Missing Room Counts Before Imputation ---")
+
+print("Missing bedrooms:", df["bedrooms"].isnull().sum())
+print("Missing bathrooms:", df["bathrooms"].isnull().sum())
+
+print("\n--- Room Count Distributions ---")
+
+print("Bedrooms:")
+print(df["bedrooms"].value_counts(dropna=False).sort_index())
+
+print("\nBathrooms:")
+print(df["bathrooms"].value_counts(dropna=False).sort_index())
+
+# Remove invalid bedroom and bathroom counts
+df = df[
+    (df["bedrooms"].isna() | df["bedrooms"].between(1, 8)) &
+    (df["bathrooms"].isna() | df["bathrooms"].between(1, 8))
+].copy()
+
+# Impute remaining missing values using the median
 df["bedrooms"] = df["bedrooms"].fillna(df["bedrooms"].median())
 df["bathrooms"] = df["bathrooms"].fillna(df["bathrooms"].median())
-df = df[(df["bedrooms"] >= 1) & (df["bedrooms"] <= 8)].copy()
 
 # ==============================================================================
 # STEP 6: FEATURE ENGINEERING & BINARY ENCODING (0 / 1)
 # ==============================================================================
-df["is_furnished"] = (
-    df["Furnishing"].fillna("").str.lower().eq("furnished").astype(int)
-    if "Furnishing" in df.columns
-    else 0
+# Clean furnishing information
+df["furnishing_status"] = (
+    df["Furnishing"]
+    .astype("string")
+    .str.strip()
+    .str.lower()
+    .map({
+        "furnished": "Furnished",
+        "unfurnished": "Unfurnished",
+        "semi-furnished": "Semi-Furnished"
+    })
 )
+
 df["has_generator_or_lift"] = (
     df["text_blob"]
     .str.contains(r"generator|lift|elevator|ጄኔሬተር|ሊፍት", regex=True)
@@ -119,12 +146,99 @@ df["has_digital_map"] = (
 # ==============================================================================
 # STEP 7: DEDUPLICATION, OUTLIER TRIMMING & LOG TRANSFORMATION
 # ==============================================================================
+# ==============================================================================
+
+# ==============================================================================
+# MANUAL DATA QUALITY CORRECTIONS AND EXCLUSIONS
+# ==============================================================================
+
+# 1. Correct verified listing prices
+
+price_corrections = {
+    "4017167": 8085000,
+    "4123882": 28000000,
+    "3775006": 11500000
+}
+
+correction_audit = []
+
+for listing_id, correct_price in price_corrections.items():
+
+    mask = df["id"].astype(str) == listing_id
+
+    if mask.any():
+
+        old_price = df.loc[mask, "price_etb"].iloc[0]
+
+        df.loc[mask, "price_etb"] = correct_price
+
+        correction_audit.append({
+            "id": listing_id,
+            "old_price_etb": old_price,
+            "corrected_price_etb": correct_price,
+            "reason": "Full price explicitly stated in listing description."
+        })
+
+        print(
+            f"Corrected listing {listing_id}: "
+            f"{old_price} -> {correct_price}"
+        )
+
+    else:
+        print(f"WARNING: Listing {listing_id} was not found.")
+
+
+# Save price correction audit
+
+pd.DataFrame(correction_audit).to_csv(
+    "price_corrections_audit.csv",
+    index=False,
+    encoding="utf-8-sig"
+)
+
+
+# 2. Exclude confirmed out-of-scope listing
+
+
+exclusion_reasons = {
+    "3965680": "Entire G+5 building for sale, not an individual apartment.",
+    "3369258": "Listed price appears to be a 10% advance payment, not the full apartment price.",
+    "3901417": "Listing price appears to represent a 30% down payment.",
+    "712190": "Listing price appears to represent a 15% down payment.",
+    "1072175": "Description explicitly identifies the property as a house.",
+    "702100": "Advertises multiple apartments with different prices and sizes.",
+    "4049029": "Description appears to describe a large residential house, not an individual apartment."
+}
+
+
+exclude_mask = df["id"].astype(str).isin(exclusion_reasons.keys())
+
+excluded_df = df.loc[exclude_mask].copy()
+
+if not excluded_df.empty:
+
+    excluded_df["exclusion_reason"] = (
+        excluded_df["id"].astype(str).map(exclusion_reasons)
+    )
+
+    excluded_df.to_csv(
+        "excluded_listings_audit.csv",
+        index=False,
+        encoding="utf-8-sig"
+    )
+
+    df = df.loc[~exclude_mask].copy()
+
+print(f"Manually excluded listings: {len(excluded_df)}")
+print(f"Rows remaining: {len(df)}")
+
+
 df = df.drop_duplicates(subset=["region", "area_sqm", "bedrooms", "price_etb"]).copy()
 df["price_per_sqm"] = df["price_etb"] / df["area_sqm"]
 
-q_low, q_high = df["price_per_sqm"].quantile([0.02, 0.98])
-df = df[(df["price_per_sqm"] >= q_low) & (df["price_per_sqm"] <= q_high)].copy()
-df["log_price"] = np.log(df["price_etb"])
+#q_low, q_high = df["price_per_sqm"].quantile([0.02, 0.98])
+#df = df[(df["price_per_sqm"] >= q_low) & (df["price_per_sqm"] <= q_high)].copy()
+#df["log_price"] = np.log(df["price_etb"])
 
 print(f"4. After full sanitization & deduplication (All Regions): {len(df)}")
 
@@ -143,7 +257,21 @@ print(f"  Bole Clean Apartments: {len(df_bole)} rows")
 print(f"  Yeka Clean Apartments: {len(df_yeka)} rows")
 print(f"==========================================")
 
-export_cols = [c for c in df.columns if c != "text_blob"]
+export_cols = [
+    "id",
+    "title",
+    "region",
+    "price_etb",
+    "area_sqm",
+    "bedrooms",
+    "bathrooms",
+    "furnishing_status",
+    "has_generator_or_lift",
+    "has_digital_map",
+    "photo_count",
+    "price_per_sqm",
+    "url"
+]
 df[df["region"].isin(["Bole", "Yeka"])][export_cols].to_csv(
     "jiji_bole_yeka_clean.csv", index=False, encoding="utf-8-sig"
 )
