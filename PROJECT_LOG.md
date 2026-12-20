@@ -66,7 +66,7 @@ This log becomes the full project documentation at the end.
 - Counts merged into all three clean CSVs; per-listing results in `photo_counts_cache.csv`.
 
 ### 2026-12-20: Decision: no data warehouse / star schema
-- The project uses **one source table and one snapshot**, so a star schema (built in class for the 5-table Olist dataset) would add nothing to the regression. Agreed to skip it.
+- The project uses **one source table and one snapshot**, so a star schema  would add nothing to the regression. Agreed to skip it.
 
 ### 2026-12-20: Step 2, cleaning & preprocessing notebook (DONE)
 - New notebook **`01_data_cleaning_preprocessing.ipynb`** rebuilds the whole pipeline from the raw 24k scrape, with a markdown explanation and row count for every step. Installed `statsmodels`, `ipykernel`, `nbformat`, `nbconvert`.
@@ -147,6 +147,13 @@ This log becomes the full project documentation at the end.
 - **Controls:** developers −18% / −8%, owners −15% / −13% vs agents; off-plan −12% / −8%; penthouse/duplex +11% / +22%.
 - **Sample prediction:** 150 m², 3 bed, 2 bath, furnished, 8 photos, agent → Bole 20.9M (80% PI 15.1–29.0M), Yeka 17.2M (12.4–23.9M).
 
+### 2026-12-20: Step 4b, third audit triggered by the platform's price flags (DONE)
+- Reading the listings that the platform prototype flagged as "price far from the model" found **12 villas** from one seller who writes Amharic in Latin letters ("250km **vilaa** … garamey bet"), all in Yeka. Rule 4.7 now matches *vila / vilaa*. One "for sale/**rent**" ad also removed (rule 2.3).
+- 3 listings that became the kept copy of a duplicate got their photo counts via `backfill_photos.py` (all ok).
+- **Final model-ready data: Bole 1,540, Yeka 392 (1,932 rows).** All three notebooks re-run; every number quoted in their text re-checked. Report Section 6.7.
+- **Effect on Yeka (big):** CV R² 0.65 → **0.74**; Breusch-Pagan p 0.0003 → 0.08; furnished −5.7% (p 0.07) → **−1.3% (n.s.)**; bathrooms now significant (+6.3%); photo +1.7% → **+1.1%** (p ≈ 0.02); penthouse/duplex +22% → +11%; region gap 13.2% → **11.3%**; slopes-only robust Chow p 0.21 → 0.64.
+- **Updated headline results:** RQ1 area +10% → +10.2% / +10.0%; bedroom −7.8% / −5.3%; bathroom +8.5% / +6.3%; furnished −1.6% / −1.3% (both n.s.); semi-furnished −8.2% / −11.0%. RQ2: no difference in furnishing effects (z p 0.92 / 0.43); Yeka 11.3% cheaper for an identical apartment. RQ3: +0.98% / +1.10% per photo (5 → 10 photos ≈ +5% in both). Accuracy (5-fold CV): R² 0.72 / 0.74; median abs. error 16% / 13%.
+
 ## 5. Next steps
 - [x] Finish photo backfill and merge into clean CSVs
 - [x] Step 2: cleaning fixes (furnishing dummies, drop missing, listing_by encoding, sanity rules, VIF)
@@ -162,7 +169,7 @@ This log becomes the full project documentation at the end.
 
 ---
 
-## Where we left off (2026-12-20)
+## (2026-12-20)
 - Cleaning is **complete** (final audit Step 2d done) on branch **`cleaning-notebook`** (not merged into `main`).
 - Teammates have parallel branches:
   - `data-cleaning` (Asha): her cleaning scripts + a manual exclusion list. All 10 of her hand-checked listings are already excluded by our rules; she corrected 3 extra-zero price typos that our rules drop instead.
