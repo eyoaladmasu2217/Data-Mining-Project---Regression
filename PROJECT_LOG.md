@@ -17,7 +17,7 @@ This log becomes the full project documentation at the end.
 |---|---|
 | Test scrape first; data will be messy | Scraped ~24k listings (`jiji_ethiopia_all_24k.csv`), built a cleaning pipeline |
 | Filter property types | Sale only (no rentals), residential only (no offices/shops), apartments only (no villas/houses) |
-| Photo count could be a predictor | Added `photo_count` (see Step 4) |
+| Photo count could be a predictor | Added `photo_count` (see Step 1, photo backfill) |
 | Don't encode many regions; use one region or two separate regressions | Two separate regressions: **Bole** and **Yeka** |
 | Check sample size | Bole **1,494** rows, Yeka **411** rows after cleaning |
 
