@@ -136,15 +136,26 @@ This log becomes the full project documentation at the end.
 - **EDA fix:** photo-count chart had category tick labels that could be misaligned → discrete histogram. All EDA numbers recomputed (e.g. log(area) R² 0.66 vs 0.64 Bole, 0.65 vs 0.58 Yeka; slope 1.07 / 0.97; Spearman photos 0.16 / 0.23; Bole/Yeka per-m² medians 130k / 115k, p ≈ 3e-18). Conclusions unchanged.
 - **Final model-ready data: Bole 1,538, Yeka 404 (1,942 rows × 19 columns).** VIF < 2.9. Report Section 6.6 documents this iteration.
 
+### 2026-12-20: Step 4, regression modelling (DONE)
+- New notebook **`03_regression_modelling.ipynb`**: question mappings, decision motivations, equation, diagnostics, % effect table + coefficient chart, accuracy, RQ1–RQ3 answers, resulting equations, sample prediction. Outputs saved in `results/` (coefficients, performance, Chow test, region z-tests).
+- Model per region: log(price) ~ log(area) + bedrooms + bathrooms + furnished + semi_furnished + photo_count + offplan + penthouse_duplex + title_deed + amenity + lister type (baseline Agent). statsmodels OLS with **HC3 robust SEs** (Breusch-Pagan rejects equal variance in both regions, p < 0.001).
+- **Fit:** R² 0.72 (Bole) / 0.70 (Yeka) on all rows. **Unseen listings:** 5-fold CV R² 0.71 / 0.65; median abs. error ≈ 14–16% of price. Yeka's single 80/20 split gives 0.50, but 200 random splits range 0.54–0.77 (median 0.67) → CV is the honest figure. Train vs CV gap: Bole 0.73/0.71, Yeka 0.73/0.65 (moderate, small sample).
+- **Influence:** 85 (Bole) / 22 (Yeka) listings above 4/n, max Cook's D 0.018 / 0.103; refit without them keeps all directions; only Yeka bathrooms changes verdict (p 0.07 → 0.03). Keep all listings.
+- **RQ1:** +10% area → +10.2% (Bole) / +9.5% (Yeka). +1 bedroom at same area −7.6% / −7.1%. +1 bathroom +8.5% / +6.1% (Yeka p ≈ 0.07). Furnished −1.5% (n.s.) / −5.7% (p ≈ 0.07): **no furnished premium**. Semi-furnished **−8.3% / −11.3%** (likely = unfinished interior).
+- **RQ2:** furnishing coefficients do not differ between regions (z-test p 0.22 / 0.40). Classical Chow F = 7.8 (p < 0.001); robust Wald on slopes only p = 0.21 → regions differ in **price level**, not in feature valuations. Same apartment is **13.2% cheaper in Yeka** (95% CI −15.7% to −10.7%).
+- **RQ3:** +1 photo → +1.0% (Bole) / +1.7% (Yeka), both p ≤ 0.001; shrinks slightly when lister type is controlled (1.16% → 0.99% in Bole). 5 → 10 photos ≈ +5% / +9%. Association, not causation.
+- **Controls:** developers −18% / −8%, owners −15% / −13% vs agents; off-plan −12% / −8%; penthouse/duplex +11% / +22%.
+- **Sample prediction:** 150 m², 3 bed, 2 bath, furnished, 8 photos, agent → Bole 20.9M (80% PI 15.1–29.0M), Yeka 17.2M (12.4–23.9M).
+
 ## 5. Next steps
 - [x] Finish photo backfill and merge into clean CSVs
 - [x] Step 2: cleaning fixes (furnishing dummies, drop missing, listing_by encoding, sanity rules, VIF)
 - [x] Step 2d: final audit (houses, near-duplicates, data dictionary)
 - [x] Step 3: EDA per region (`02_exploratory_data_analysis.ipynb`)
 - [x] Step 3b: second audit (condominium rule 4.8, text-flag fixes, EDA chart fix)
-- [ ] Step 4: OLS models for Bole and Yeka
-- [ ] Step 5: diagnostics + test-set accuracy
-- [ ] Step 6: RQ2 z-test + Chow test
+- [x] Step 4: OLS models for Bole and Yeka
+- [x] Step 5: diagnostics + test-set accuracy (in notebook 03)
+- [x] Step 6: RQ2 z-test + Chow test (in notebook 03)
 - [ ] Step 7: platform outputs (JSON coefficients, deal/overpriced flags)
 - [x] Star schema / data warehouse: not needed (single table, single snapshot)
 - [ ] Final write-up (full documentation from this log)
@@ -157,4 +168,4 @@ This log becomes the full project documentation at the end.
   - `data-cleaning` (Asha): her cleaning scripts + a manual exclusion list. All 10 of her hand-checked listings are already excluded by our rules; she corrected 3 extra-zero price typos that our rules drop instead.
   - `estif'sbranch` (estifwonde1): a full OLS regression engine (`src/`, `outputs/`), built on the **old** clean CSVs.
 - **Decision:** we build **our own complete pipeline** (EDA → modelling → platform outputs) on `model_ready_bole_yeka.csv`, independently of the two teammate branches.
-- **Next step when we resume:** Step 4, `03_regression_modelling.ipynb` (EDA done).
+- **Next step when we resume:** Step 7, `04_platform_application.ipynb` (regression done).
