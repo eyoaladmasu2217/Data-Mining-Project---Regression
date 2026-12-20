@@ -168,6 +168,16 @@ This log becomes the full project documentation at the end.
 - **`results/listing_price_flags.csv`:** every listing with its OOF prediction, ratio, z and flag.
 - **Repository hygiene (user request):** commit only project files. `kddm_lab/` (class reference material) is gitignored and was never committed; scratch build scripts stay outside the repo.
 
+### 2026-12-20: Step 7b, interactive price checker (React app) (DONE)
+- `app/` is a Vite + React app. Run it with `cd app && npm install && npm run dev`.
+  - The user picks Bole or Yeka, enters the details and the asking price, and gets a verdict: **Fair price / Priced high / Bargain? / Check this price**.
+  - It also shows the typical price, the fair range, a gauge, and "what moves the price" bars. Inputs are remembered in the browser.
+- `npm run dev` and `npm run build` first copy `results/pricing_model.json` into the app (`scripts/sync-model.mjs`), so a refit in notebook 04 updates the app automatically.
+- `src/pricing.js` uses the same flag rule as notebook 04 (z within ±1.28 is fair; beyond ±3 is check). Inputs outside the training range are refused.
+- **Verified:** the app's prediction code reproduces the Python model for all 1,932 listings (maximum difference 5e-11 in log price). `npm run build` passes and the dev server serves the page.
+- Four one-click examples are real listings, one for each verdict: Bole 144 m² at 18M → fair; Bole 150 m² furnished at 34M → priced high; Yeka 187 m² at 17M → bargain; Yeka 215 m² at 10M → check.
+- `node_modules/`, `dist/` and the copied model file are gitignored.
+
 ## 5. Next steps
 - [x] Finish photo backfill and merge into clean CSVs
 - [x] Step 2: cleaning fixes (furnishing dummies, drop missing, listing_by encoding, sanity rules, VIF)

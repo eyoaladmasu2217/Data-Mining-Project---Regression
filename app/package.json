@@ -1,0 +1,23 @@
+{
+  "name": "apartment-price-checker",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Interactive fair-price checker for Bole and Yeka apartments (regression model from notebook 04)",
+  "scripts": {
+    "sync-model": "node scripts/sync-model.mjs",
+    "predev": "npm run sync-model",
+    "prebuild": "npm run sync-model",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "4.3.4",
+    "vite": "5.4.11"
+  }
+}
