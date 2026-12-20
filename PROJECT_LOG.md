@@ -117,7 +117,7 @@ This log becomes the full project documentation at the end.
 - Extreme but genuine luxury prices (Bole Atlas, Edna Mall, Rwanda area) are **kept**; their influence will be checked with Cook's distance in the modelling step instead of deleting them beforehand.
 - **Final model-ready data: Bole 1,577, Yeka 412 (1,989 rows × 19 columns).** VIF all < 2.8.
 - **Sample-size audit (Bole 1,577 vs Yeka 412):** no bias because the models are separate; Yeka has ~30 rows per predictor; its CIs will be ~2× wider (√(1577/412) ≈ 2); small Yeka subgroups (10 penthouse/duplex, 9 with 5–6 bedrooms) treated as controls; 5-fold CV added alongside 80/20 because the Yeka test set is only ~82 rows; no downsampling of Bole. Recorded in notebook Section 10.3 and the report (Section 9).
-- **Open issue (team decision):** the GitHub repo is public and the raw scrape `jiji_ethiopia_all_24k.csv` is committed; ~680 descriptions contain phone numbers.
+- **Open issue (team decision):** the GitHub repo is public and the raw scrape `jiji_ethiopia_all_24k.csv` is committed; ~680 descriptions contain phone numbers. *(Resolved for current files in Step 7c.)*
 
 ### 2026-12-20: Step 3, exploratory data analysis (DONE)
 - New notebook **`02_exploratory_data_analysis.ipynb`** (12 sections, markdown interpretation after every chart, question mappings to RQ1–RQ3).
@@ -178,6 +178,17 @@ This log becomes the full project documentation at the end.
 - Four one-click examples are real listings, one for each verdict: Bole 144 m² at 18M → fair; Bole 150 m² furnished at 34M → priced high; Yeka 187 m² at 17M → bargain; Yeka 215 m² at 10M → check.
 - `node_modules/`, `dist/` and the copied model file are gitignored.
 
+### 2026-12-20: Step 7c, privacy fix: phone numbers removed from the repository (DONE)
+- **User request:** sensitive information must not be in the repository.
+- **Scan of every tracked file:** sellers' phone numbers were found in the raw scrape (755 cells) and the three Iteration 1 clean CSVs (59 / 44 / 15 cells). The model-ready data, results, notebooks and app have none.
+- **`redact_contacts.py`** (new) masks Ethiopian mobiles and landlines (starting 0, 251 or +251) as `[phone removed]`. Prices and areas are never matched.
+- **Files redacted:** all four CSVs, in place; only the affected cells changed.
+- **Safety nets:** notebook 01 masks phone numbers right after loading and asserts none are left (Section 1.0); both scrapers redact before saving.
+- **Local backup:** the unredacted originals are kept in `private/`, which is gitignored.
+- **Verified:** after re-running notebooks 01–04, the model-ready data, coefficients and listing flags are byte-for-byte identical.
+- **Documentation:** report Section 6.8, slide-check table, limitation 11 and reproduction steps updated.
+- **Still open (team decision):** old commits in the Git history (on `main` and every branch) still contain the unredacted files. A full purge needs a history rewrite and force-push of all branches.
+
 ## 5. Next steps
 - [x] Finish photo backfill and merge into clean CSVs
 - [x] Step 2: cleaning fixes (furnishing dummies, drop missing, listing_by encoding, sanity rules, VIF)
@@ -189,6 +200,7 @@ This log becomes the full project documentation at the end.
 - [x] Step 6: RQ2 z-test + Chow test (in notebook 03)
 - [x] Step 7: platform outputs (`04_platform_application.ipynb`: calculator, flags, JSON model)
 - [x] Star schema / data warehouse: not needed (single table, single snapshot)
+- [x] Privacy: phone numbers removed from all current files (history purge = team decision)
 - [ ] Final write-up (full documentation from this log)
 
 ---
@@ -199,4 +211,4 @@ This log becomes the full project documentation at the end.
   - `data-cleaning` (Asha): her cleaning scripts + a manual exclusion list. All 10 of her hand-checked listings are already excluded by our rules; she corrected 3 extra-zero price typos that our rules drop instead.
   - `estif'sbranch` (estifwonde1): a full OLS regression engine (`src/`, `outputs/`), built on the **old** clean CSVs.
 - **Decision:** we build **our own complete pipeline** (EDA → modelling → platform outputs) on `model_ready_bole_yeka.csv`, independently of the two teammate branches.
-- **Next step when we resume:** final write-up (full documentation from this log). Still open as a team decision: the raw CSV in the public repo contains sellers' phone numbers.
+- **Next step when we resume:** final write-up (full documentation from this log). Phone numbers are removed from all current files (Step 7c); still open as a team decision: whether to rewrite Git history to purge the old unredacted commits.

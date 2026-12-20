@@ -18,7 +18,7 @@ This document explains **how the raw Jiji scrape became the model-ready dataset*
 3. [Iteration 1: the first cleaning script](#3-iteration-1-the-first-cleaning-script)
 4. [Iteration 2: fixing the photo counts](#4-iteration-2-fixing-the-photo-counts)
 5. [Iteration 3: the cleaning notebook](#5-iteration-3-the-cleaning-notebook)
-6. [Iteration 4: auditing the output and fixing what it found](#6-iteration-4-auditing-the-output-and-fixing-what-it-found) (includes Iterations 5–8, the final audits)
+6. [Iteration 4: auditing the output and fixing what it found](#6-iteration-4-auditing-the-output-and-fixing-what-it-found) (includes Iterations 5–8, the final audits, and 6.8 privacy)
 7. [The final pipeline, step by step](#7-the-final-pipeline-step-by-step)
 8. [How data leakage was prevented](#8-how-data-leakage-was-prevented)
 9. [The final dataset](#9-the-final-dataset)
@@ -232,7 +232,7 @@ New **rule 4.7** removes a listing when the text mentions a *villa*, a *service 
 | **Standardisation** (min-max, z-score) | Deliberately **not** applied: OLS fit, R² and p-values do not change with scaling, and original units keep each coefficient readable as a % effect. Standardised coefficients can be reported in modelling to rank features |
 | **Handling missing data** (drop vs. impute) | 31 rows with a missing core field **dropped**, not imputed: so few rows that dropping costs little, and mean/median imputation would invent apartments using statistics from the whole dataset |
 | Groups & hierarchies (discretisation) | Not applied: binning floor area would discard information the regression uses as a continuous number |
-| Ethics & privacy (challenges slides) | The model-ready file contains no seller names or phone numbers. The raw scrape's free-text descriptions do contain some phone numbers (see Limitations) |
+| Ethics & privacy (challenges slides) | Sellers' phone numbers are removed from every file in the repository, and the pipeline masks them on load (Section 6.8). The model-ready file contains no names, descriptions or phone numbers |
 
 **Result of Iteration 6:** Bole 1,577, Yeka 412 (1,989 rows).
 
@@ -260,6 +260,26 @@ The removal made three listings that had been the second copy of a duplicate bec
 **Effect on the analysis:** these 12 villas, 3% of Yeka's data, had distorted the Yeka model. Without them Yeka's cross-validated R² rose from 0.65 to 0.74, its uneven-error problem largely disappeared (Breusch-Pagan p from 0.0003 to 0.08), and its furnished coefficient moved from −5.7% (p ≈ 0.07) to −1.3% (clearly not significant). This is the strongest example in the project of why each audit was worth doing.
 
 **Result of Iteration 8 (final):** **Bole 1,540, Yeka 392** (1,932 rows × 19 columns). VIF below 2.9 for every feature.
+
+### 6.8 Privacy: sellers' phone numbers removed from the repository
+The class slides on data mining challenges list privacy as a core ethical issue. The repository is public, and the raw scrape kept every seller's free-text description, so personal contact details were being published. A scan of every tracked file found:
+
+| File | Cells with a phone number |
+|---|---|
+| `jiji_ethiopia_all_24k.csv` (raw scrape) | 755 (753 descriptions, 1 title, 1 URL) |
+| `jiji_bole_yeka_clean.csv` / `jiji_bole_clean.csv` / `jiji_yeka_clean.csv` (Iteration 1 outputs) | 59 / 44 / 15 |
+| Model-ready data, results, notebooks, app | 0 (no descriptions; other hits were false positives such as "Villa @Bole" or package names) |
+
+**What was done:**
+- **`redact_contacts.py`** (new) replaces every Ethiopian phone number with `[phone removed]`: mobiles (09…, 07…, +251 9…) and Addis landlines (011…), with spaces or dashes allowed. A number must start with 0, 251 or +251, so prices and floor areas in the text are never touched. A broader test pattern found no number the strict one missed.
+- **All four CSVs above were redacted in place.** Only the cells containing numbers changed; rows, columns and every other value are untouched. The one listing whose title and URL contained a number is a Kolfe Keranio villa (outside the study), so its broken link affects nothing.
+- **Notebook 01 masks phone numbers again right after loading** (Section 1.0) and asserts that none are left, so even a freshly scraped, unredacted file cannot leak a number into any output.
+- **Both scrapers now redact before saving**, so a re-scrape never writes numbers to disk.
+- The unredacted originals are kept only locally in `private/`, which is gitignored.
+
+**Effect on the analysis: none.** After re-running notebooks 01–04, `model_ready_bole_yeka.csv`, the regression coefficients and the listing flags are byte-for-byte identical to before.
+
+**Still to do (team decision):** redaction cleans the current files, but **earlier commits in the Git history still contain the original files**, on `main` and on every branch made from it. Removing them completely requires rewriting the history of all branches and force-pushing, which affects teammates' branches. Until then, anyone who browses old commits can still find the numbers.
 
 ---
 
@@ -448,14 +468,14 @@ Bole has almost four times as many listings as Yeka. Checked before the analysis
 8. **Duplicate detection is rule-based.** A re-post that rewrote its description substantially *and* changed its price would not be caught.
 9. **The same flat posted by different agents** with different descriptions cannot be reliably detected. Checking pairs with the same size and bedrooms and prices within 1% found 141 pairs; a few look like the same unit (e.g. CMC Michael, 83 m², 11,999,000 vs 12,000,000 ETB), but most are different projects that share a common unit size and a round price. A price-tolerance rule would remove real apartments, so none was added; the influence of any remaining duplicates is checked with Cook's distance in modelling.
 10. **The house and condominium filters (rules 4.7, 4.8) rely on the description.** A house whose seller chose the Apartment type and wrote nothing about the building would stay in the data.
-11. **Privacy:** the raw scrape (`jiji_ethiopia_all_24k.csv`) keeps sellers' free-text descriptions, and about 680 of them include a phone number. The model-ready file contains no descriptions, names or phone numbers.
+11. **Privacy:** sellers' phone numbers have been removed from all current files (Section 6.8). Old commits in the Git history still contain the unredacted raw file until the team decides to rewrite the history. The descriptions still contain other free text such as project and company names, which are public business information.
 12. **Unequal sample sizes:** Yeka (392) has about a quarter of Bole's listings (1,540), so its estimates are less precise.
 13. **Findings apply to Bole and Yeka only** and should not be extrapolated to other sub-cities.
 
 ---
 
 ## 11. How to reproduce
-1. Make sure `jiji_ethiopia_all_24k.csv` and `photo_counts_cache.csv` are in the project folder.
+1. Make sure `jiji_ethiopia_all_24k.csv` and `photo_counts_cache.csv` are in the project folder. If you re-scrape, the scrapers redact phone numbers automatically; for any other new file run `python redact_contacts.py <file>` before committing it.
 2. Open and run all cells of `01_data_cleaning_preprocessing.ipynb`.
 3. If Section 7 reports listings without a photo lookup, run:
    ```
