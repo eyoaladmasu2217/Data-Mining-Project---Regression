@@ -130,11 +130,18 @@ This log becomes the full project documentation at the end.
 - Checked possible cross-agent duplicates (same size/bedrooms, price within 1%): 141 pairs, mostly different projects → no new rule; recorded as limitation; Cook's distance will check influence.
 - **Model for Step 4 (per region):** log(price) ~ log(area) + bedrooms + bathrooms + furnished + semi_furnished + photo_count + offplan + penthouse_duplex + title_deed + amenity + lister_type dummies.
 
+### 2026-12-20: Step 3b, second audit of cleaning + EDA before modelling (DONE)
+- **Condominiums posted as apartments:** 52 listings ("40/60 ኮንዶሚኒየም", "20/80") had the Apartment type. Condos are excluded by scope, so new **rule 4.8** removes them, with exceptions for price comparisons ("below condominium price") and landmarks ("behind Abem condominium", incl. the typo "behide"). All 4 exceptions checked and kept.
+- **Text flags fixed after reading their matches:** `has_title_deed` no longer matches "digital parking"; `mentions_amenity` now catches Amharic spellings (ጀነሬተር, ሊፍቶች); `mentions_offplan` catches "construction more than 90%" and no longer flags "100% finished / immediate handover" or "material installed".
+- **EDA fix:** photo-count chart had category tick labels that could be misaligned → discrete histogram. All EDA numbers recomputed (e.g. log(area) R² 0.66 vs 0.64 Bole, 0.65 vs 0.58 Yeka; slope 1.07 / 0.97; Spearman photos 0.16 / 0.23; Bole/Yeka per-m² medians 130k / 115k, p ≈ 3e-18). Conclusions unchanged.
+- **Final model-ready data: Bole 1,538, Yeka 404 (1,942 rows × 19 columns).** VIF < 2.9. Report Section 6.6 documents this iteration.
+
 ## 5. Next steps
 - [x] Finish photo backfill and merge into clean CSVs
 - [x] Step 2: cleaning fixes (furnishing dummies, drop missing, listing_by encoding, sanity rules, VIF)
 - [x] Step 2d: final audit (houses, near-duplicates, data dictionary)
 - [x] Step 3: EDA per region (`02_exploratory_data_analysis.ipynb`)
+- [x] Step 3b: second audit (condominium rule 4.8, text-flag fixes, EDA chart fix)
 - [ ] Step 4: OLS models for Bole and Yeka
 - [ ] Step 5: diagnostics + test-set accuracy
 - [ ] Step 6: RQ2 z-test + Chow test
