@@ -127,7 +127,7 @@ export default function App() {
               <div className="row">
                 <div>
                   <label htmlFor="area">Floor area (m²)</label>
-                  <input id="area" type="number" min="25" max="600" value={form.area_sqm} onChange={onField("area_sqm")} />
+                  <input id="area" type="number" min={model.valid_ranges.area_sqm[0]} max={model.valid_ranges.area_sqm[1]} value={form.area_sqm} onChange={onField("area_sqm")} />
                 </div>
                 <div>
                   <label htmlFor="bed">Bedrooms</label>
@@ -150,7 +150,8 @@ export default function App() {
               <div className="row">
                 <div>
                   <label htmlFor="photos">Photos on the listing</label>
-                  <input id="photos" type="number" min="1" max="40" value={form.photo_count} onChange={onField("photo_count")} />
+                  <input id="photos" type="number" min={model.valid_ranges.photo_count[0]} max={model.valid_ranges.photo_count[1]}
+                    value={form.photo_count} onChange={onField("photo_count")} />
                 </div>
                 <div>
                   <label htmlFor="lister">Listed by</label>

@@ -2,7 +2,7 @@
   "name": "Bole/Yeka apartment fair-price model",
   "target": "log(asking price in ETB)",
   "data_snapshot": "Jiji Ethiopia listings, December 2026",
-  "created": "2026-12-20",
+  "created": "2026-12-21",
   "inputs": {
     "log_area": "natural log of floor area in m²",
     "bedrooms": "number of bedrooms",
@@ -27,11 +27,11 @@
     ],
     "bathrooms": [
       1,
-      8
+      6
     ],
     "photo_count": [
-      1,
-      40
+      5,
+      21
     ]
   },
   "flags": {
