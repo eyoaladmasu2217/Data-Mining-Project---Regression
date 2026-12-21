@@ -121,9 +121,9 @@ The analysis was not run on this version. It became the baseline that the later 
 | Resumable | Saves every 50 listings; listings already in the cache are skipped |
 
 ### Result
-- 2,206 listings looked up in total (across the original run and the later re-runs for listings added in Iteration 4).
-- **2,158 `ok`**; 48 could not be recovered because the seller took the ad down after the December scrape (Jiji now returns *410 Gone* or a closed page).
-- In the final dataset, **46 listings** (Bole 29, Yeka 17) had no recoverable count and were removed (2.2%).
+- 2,209 listings looked up in total (across the original run and the later re-runs for listings added in Iteration 4).
+- **2,161 `ok`**; 48 could not be recovered because the seller took the ad down after the December scrape (Jiji now returns *410 Gone* or a closed page).
+- In the final dataset, **43 listings** (Bole 26, Yeka 17) had no recoverable count and were removed (2.2%).
 
 ### A finding from the photo counts
 Every clean listing has **at least 5 photos**, and **31.6% have exactly 5**. Jiji appears to require about five photos for a property ad, so 5 is the **minimum effort level**, not a low score. RQ3 therefore becomes: *do listings that go beyond the required minimum ask higher prices than comparable listings?*
@@ -450,7 +450,7 @@ Bole has almost four times as many listings as Yeka. Checked before the analysis
 - **Enough data:** Yeka has ~30 rows per predictor (rule of thumb: 10–20).
 - **Less precision:** √(1,540 / 392) ≈ 2, so Yeka's confidence intervals will be about twice as wide. A non-significant Yeka result means *"not detectable with this sample"*, not *"no effect"*.
 - **Small groups in Yeka** (10 penthouses/duplexes, 53 owner listings, 8 units with 5–6 bedrooms) are used as controls, not headline findings.
-- **Noisy test score:** an 80/20 split leaves ~82 Yeka test rows, so 5-fold cross-validation is reported as well.
+- **Noisy test score:** an 80/20 split leaves ~79 Yeka test rows, so 5-fold cross-validation is reported as well.
 - **RQ2:** the z-test uses each region's own standard error; the Chow test assumes similar error variance and is replaced by a robust version if diagnostics show otherwise. R² is not compared between regions.
 - **No downsampling of Bole:** it would discard information without helping Yeka.
 - A pooled model would be ~80% Bole, which supports modelling the regions separately.
