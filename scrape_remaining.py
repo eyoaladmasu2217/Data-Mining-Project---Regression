@@ -4,6 +4,8 @@ import random
 import requests
 import pandas as pd
 
+from redact_contacts import redact_frame  # never save sellers' phone numbers
+
 API_URL = "https://jiji.com.et" + "/api_web/v1/listing"
 DATA_FILE = "jiji_ethiopia_all_24k.csv"
 
@@ -108,7 +110,7 @@ def scrape_remaining():
                 time.sleep(10)
                 break
 
-        pd.DataFrame(all_rows).to_csv(DATA_FILE, index=False, encoding="utf-8-sig")
+        redact_frame(pd.DataFrame(all_rows)).to_csv(DATA_FILE, index=False, encoding="utf-8-sig")
         print(f"=== Saved checkpoint after {slug}: {len(all_rows)} total unique rows ===")
 
     print(f"\nDone! Final total: {len(all_rows)} rows saved to {DATA_FILE}")

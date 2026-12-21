@@ -4,6 +4,8 @@ import random
 import requests
 import pandas as pd
 
+from redact_contacts import redact_frame  # never save sellers' phone numbers
+
 API_URL = "https://jiji.com.et" + "/api_web/v1/listing"
 OUT_FILE = "jiji_ethiopia_all_24k.csv"
 
@@ -119,7 +121,7 @@ def scrape_resume():
                     time.sleep(10)
                     break
 
-            pd.DataFrame(all_rows).to_csv(OUT_FILE, index=False, encoding="utf-8-sig")
+            redact_frame(pd.DataFrame(all_rows)).to_csv(OUT_FILE, index=False, encoding="utf-8-sig")
 
         print(f"=== Finished {slug} | Total unique rows: {len(all_rows)} ===")
 
