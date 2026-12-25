@@ -56,7 +56,7 @@ All effects are at a fixed floor area and holding the other features constant. F
 | Furnished (vs. unfurnished) | −1.6% (not significant) | −1.3% (not significant) |
 | Semi-furnished (vs. unfurnished) | **−8.2%** | **−11.0%** |
 
-Price rises almost one-for-one with floor area. At the same size, an extra bedroom *lowers* the price: the same space is cut into smaller rooms. Furnishing brings no premium, and "semi-furnished" listings are cheaper, mostly because developers selling new units at lower prices use that label.
+Price rises almost one-for-one with floor area. At the same size, an extra bedroom *lowers* the price: the same space is cut into smaller rooms. Furnishing brings no premium. Semi-furnished listings are cheaper even after accounting for lister type, possibly because some sellers use the label for unfinished units.
 
 ### RQ2: Does the furnishing premium differ between Bole and Yeka?
 
@@ -320,13 +320,15 @@ GitHub renders notebooks with their saved outputs. Click any `0X_*.ipynb` file i
 |---|---|---|
 | **01 Cleaning** | Funnel and before/after tables | Rows dropping from 22,968 to 1,932, with the reason for each drop |
 | | Before/after box plots | Extreme prices and sizes gone after the sanity rules |
-| **02 EDA** | 3. Price or log(price)? | Price is strongly right-skewed; log(price) looks roughly bell-shaped, which is why the model uses log(price) |
-| | 5. Size and price | A curved price-vs-area cloud that becomes a straight line on log-log axes |
-| | 6. Room counts | Price rises with bedrooms overall, but not at a fixed size |
-| | 7. Furnishing | Raw furnishing differences, and how lister type explains them |
-| | 8. Photos and lister type | Developers post differently and price lower than agents |
-| | 10. Bole vs. Yeka | Overlaid distributions: Yeka shifted lower |
-| | 11. Correlation heatmap | No pair of inputs so correlated that it breaks the model |
+| **02 EDA** | 1.2 Data checks | 0 missing values, 0 duplicates and 0 listings breaking the cleaning rules |
+| | 3. Price or log(price)? | Price is strongly right-skewed; log(price) looks roughly bell-shaped, which is why the model uses log(price) |
+| | 3.1 Outliers | The number of high prices by the IQR rule, and the ten most expensive listings |
+| | 5. Size and price | log(price) against floor area bends; against log(floor area) it is closer to a straight line |
+| | 6. Room counts | Price rises with bedrooms overall; 6.1 compares bedrooms at a similar size |
+| | 7. Furnishing | Raw furnishing differences, and how lister type may explain part of them |
+| | 8. Photos and lister type | Developers post fewer photos and price lower than agents |
+| | 10. Bole vs. Yeka | Overlaid histograms: Yeka shifted lower |
+| | 11. Correlation heatmap | log(area) has the strongest link with price; area, bedrooms and bathrooms overlap, so their effects are read carefully |
 | **03 Modelling** | 4.1 Diagnostics | Residuals vs. fitted: a shapeless cloud around 0. Q-Q plot: points close to the line |
 | | 4.2 Cook's distance | Few influential listings, and the results hold without them |
 | | 5. Coefficient bar chart | The % effect of each feature with 95% error bars, Bole and Yeka side by side. Bars whose error bars cross 0 are not significant |
@@ -382,7 +384,7 @@ Key decisions:
 
 ### Exploratory analysis (notebook 02)
 
-EDA chose log(price) as the target and log(area) as the size measure, showed that the raw furnishing and photo effects are confounded by lister type (so lister type must be a control), and asked for 5-fold cross-validation and Cook's distance in the modelling step.
+EDA chose log(price) as the target and log(area) as the size measure, using skew, scatter plots and Pearson correlation. It showed that seller type is linked to both furnishing and photo count, so lister type is included in the model. It also supported separate models for Bole and Yeka, and evaluating them on listings not used for training.
 
 ### Model (notebook 03)
 
