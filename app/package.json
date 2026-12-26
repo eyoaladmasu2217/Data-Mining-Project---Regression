@@ -3,8 +3,10 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Interactive fair-price checker for Bole and Yeka apartments (regression model from notebook 04)",
+  "description": "Asking-price regression demonstration for Bole and Yeka apartments (regression model from notebook 04)",
   "scripts": {
+    "pretest": "node scripts/sync-model.mjs",
+    "test": "node --test",
     "sync-model": "node scripts/sync-model.mjs",
     "predev": "npm run sync-model",
     "prebuild": "npm run sync-model",

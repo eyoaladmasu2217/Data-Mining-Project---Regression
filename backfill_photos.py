@@ -1,13 +1,9 @@
 """
 Look up the true photo count of Jiji listings.
 
-Why: the search-results scrape only captured the thumbnail (photo_count = 1 for
-almost every row), and the /api_web/v1/advert/<id> endpoint returns 404.
-Each listing's HTML page embeds Nuxt state (<script id="__NUXT_DATA__">) that
-contains the advert object with `count_images`; that is what we read here.
-
-Input : a CSV with `id` and `url` columns (default: photo_candidates.csv, which
-        01_data_cleaning_preprocessing.ipynb writes for listings not looked up yet)
+Each saved photo count comes from the matching advertisement in listing-page
+Nuxt state. The December study uses the supplied cache directly.
+Optional input is a CSV containing id and url. Use --retry to refresh outstanding entries.
 Output: photo_counts_cache.csv -> id, photo_count, status   (appended, resumable)
         status = ok | removed (404/410, ad taken down) | not_found_in_page | http_<code> | failed
 The cleaning notebook merges the cache into the dataset.
@@ -64,7 +60,8 @@ def load_cache() -> dict:
 def save_cache(cache: dict):
     pd.DataFrame(
         [(k, v[0], v[1]) for k, v in cache.items()], columns=["id", "photo_count", "status"]
-    ).to_csv(CACHE_FILE, index=False)
+    ).to_csv(CACHE_FILE + ".tmp", index=False)
+    os.replace(CACHE_FILE + ".tmp", CACHE_FILE)
 
 
 def lookup(session, ad_id: int, url: str):
@@ -94,7 +91,8 @@ def main():
 
     listings = pd.read_csv(input_file)
     cache = load_cache()
-    todo = listings.head(test_n) if test_n else listings[~listings["id"].isin(cache.keys())]
+    done = [k for k, (_, status) in cache.items() if status == "ok" or "--retry" not in sys.argv]
+    todo = listings.head(test_n) if test_n else listings[~listings["id"].isin(done)]
     print(f"{len(listings)} listings in {input_file} | {len(cache)} already cached | fetching {len(todo)}")
 
     session = requests.Session()

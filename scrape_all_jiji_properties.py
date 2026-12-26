@@ -7,7 +7,9 @@ import pandas as pd
 from redact_contacts import redact_frame  # never save sellers' phone numbers
 
 API_URL = "https://jiji.com.et" + "/api_web/v1/listing"
-OUT_FILE = "jiji_ethiopia_all_24k.csv"
+from pathlib import Path
+from datetime import datetime, timezone
+import json
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
@@ -37,93 +39,78 @@ PRICE_RANGES = [
     (93000001, None),
 ]
 
-def scrape_resume():
-    if os.path.exists(OUT_FILE):
-        existing_df = pd.read_csv(OUT_FILE)
-        all_rows = existing_df.to_dict(orient="records")
-        seen_ids = set(existing_df["id"].dropna().astype(int))
-        print(f"Resuming with {len(all_rows)} existing rows.")
-    else:
-        all_rows = []
-        seen_ids = set()
 
-    session = requests.Session()
-    session.headers.update(HEADERS)
+def fetch(session, params):
+    for attempt in range(4):
+        try:
+            response = session.get(API_URL, params=params, timeout=25)
+            response.raise_for_status()
+            ads = response.json()["adverts_list"]["adverts"]
+            if not isinstance(ads, list) or any(not ad.get("id") for ad in ads):
+                raise ValueError("Invalid advertisement page")
+            return ads
+        except (requests.RequestException, ValueError, KeyError, TypeError, AttributeError):
+            if attempt == 3:
+                raise
+            time.sleep(30 * (attempt + 1))
 
-    for slug in PROPERTY_SLUGS:
-        for p_min, p_max in PRICE_RANGES:
-            page = 1
-            while True:
-                params = {
-                    "slug": slug,
-                    "page": page,
-                    "filter_attr_price__min": p_min,
-                    "webp": "true",
-                }
-                if p_max is not None:
-                    params["filter_attr_price__max"] = p_max
 
-                try:
-                    resp = session.get(API_URL, params=params, timeout=25)
-
-                    if resp.status_code == 429:
-                        print(f"[{slug}] Rate limited (429). Sleeping 30s...")
-                        time.sleep(30)
-                        continue
-                    if resp.status_code != 200:
-                        print(f"[{slug} | {p_min}-{p_max}] HTTP {resp.status_code} on page {page}")
+def scrape_resume(slugs=PROPERTY_SLUGS):
+    """Optional independent run. Never replace the December source."""
+    root = Path("private") / datetime.now(timezone.utc).strftime("collection_%Y%m%dT%H%M%S%f")
+    root.mkdir(parents=True)
+    rows = {}
+    errors = []
+    with requests.Session() as session, (root/"pages.jsonl").open("w") as log:
+        session.headers.update(HEADERS)
+        for slug in slugs:
+            for lo, hi in PRICE_RANGES:
+                seen = set()
+                page = 1
+                while True:
+                    params = dict(slug=slug, page=page, filter_attr_price__min=lo, webp="true")
+                    if hi is not None:
+                        params["filter_attr_price__max"] = hi
+                    try:
+                        ads = fetch(session, params)
+                        signature = tuple(sorted(ad["id"] for ad in ads))
+                        if signature in seen:
+                            raise ValueError("Repeated page")
+                        seen.add(signature)
+                        now = datetime.now(timezone.utc).isoformat()
+                        for ad in ads:
+                            price = ad.get("price_obj") or {}
+                            attrs = {v.get("name"): v.get("value") for v in ad.get("attrs") or []
+                                     if v.get("name") in {"Bedrooms","Bathrooms","Furnishing","Property size","Listing by","Square meters"}}
+                            rows[ad["id"]] = dict(id=ad["id"], collected_utc=now, slug_category=slug,
+                                category_name=ad.get("category_name"), title=ad.get("title"),
+                                price_etb=price.get("value"), price_period=price.get("period"),
+                                region=ad.get("region_name"), parent_region=ad.get("region_parent_name"),
+                                details_text=ad.get("details"), url="https://jiji.com.et"+(ad.get("url") or "").split("?")[0],
+                                **attrs)
+                        print(json.dumps(dict(**params, count=len(ads), status="ok" if ads else "end")),file=log,flush=True)
+                    except (ValueError, TypeError, AttributeError, KeyError, requests.RequestException) as exc:
+                        errors.append(params)
+                        print(json.dumps(dict(**params, status=type(exc).__name__)),file=log,flush=True)
                         break
-
-                    data = resp.json()
-                    adverts = data.get("adverts_list", {}).get("adverts", [])
-
-                    # Stop only when Jiji actually returns 0 listings
-                    if not adverts:
+                    if not ads:
                         break
-
-                    new_in_page = 0
-                    for ad in adverts:
-                        ad_id = ad.get("id")
-                        if ad_id in seen_ids:
-                            continue
-                        seen_ids.add(ad_id)
-                        new_in_page += 1
-
-                        attrs = {
-                            item.get("name"): item.get("value")
-                            for item in ad.get("attrs", [])
-                            if item.get("name")
-                        }
-
-                        row = {
-                            "id": ad_id,
-                            "slug_category": slug,
-                            "category_name": ad.get("category_name"),
-                            "title": ad.get("title"),
-                            "price_etb": ad.get("price_obj", {}).get("value"),
-                            "price_period": ad.get("price_obj", {}).get("period"),
-                            "region": ad.get("region_name"),
-                            "parent_region": ad.get("region_parent_name"),
-                            "details_text": ad.get("details"),
-                            "url": f"https://jiji.com.et{ad.get('url', '')}",
-                        }
-                        row.update(attrs)
-                        all_rows.append(row)
-
                     if page % 10 == 0:
-                        print(f"[{slug} | {p_min}-{p_max}] Page {page} (+{new_in_page} new) | Total unique: {len(all_rows)}")
-
+                        checkpoint(root, rows)
                     page += 1
                     time.sleep(random.uniform(1.2, 2.2))
+                checkpoint(root, rows)
+    if errors:
+        raise RuntimeError(f"{len(errors)} incomplete brackets. Inspect {root / 'pages.jsonl'}")
+    print(root)
 
-                except Exception as e:
-                    print(f"[{slug}] Error on page {page}: {e} — sleeping 10s...")
-                    time.sleep(10)
-                    break
 
-            redact_frame(pd.DataFrame(all_rows)).to_csv(OUT_FILE, index=False, encoding="utf-8-sig")
+def checkpoint(root, rows):
+    if rows:
+        temp = root / "snapshot.tmp"
+        redact_frame(pd.DataFrame(rows.values())).to_csv(temp,index=False,encoding="utf-8-sig")
+        temp.replace(root/"snapshot.csv")
 
-        print(f"=== Finished {slug} | Total unique rows: {len(all_rows)} ===")
 
 if __name__ == "__main__":
     scrape_resume()

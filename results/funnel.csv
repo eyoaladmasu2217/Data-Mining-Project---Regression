@@ -1,0 +1,18 @@
+step,rows,Bole,Yeka
+0. Raw scrape (all of Ethiopia),22968,12499,4006
+2.1 Bole & Yeka only,16505,12499,4006
+2.2 Sale categories only,9454,7143,2311
+2.3 No rental wording,9421,7119,2302
+2.4 Residential only,9420,7118,2302
+2.5 Apartments only,2930,2345,585
+2.6 Exclude studios,2920,2337,583
+3. Core fields present,2886,2312,574
+4.2 Area 25–600 m²,2851,2289,562
+4.3 Room-count rules,2789,2241,548
+4.4 15–150 m² per bedroom,2783,2236,547
+4.6 Price consistent with description,2780,2234,546
+4.7 Houses posted as apartments removed,2734,2213,521
+4.8 Condominiums posted as apartments removed,2684,2170,514
+5. Price and unit-price bounds,2606,2115,491
+6. Conservative deduplication,2591,2103,488
+7. Complete photo-linked sample,2004,1605,399

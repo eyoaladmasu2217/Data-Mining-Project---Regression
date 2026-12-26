@@ -1,4 +1,4 @@
 test,statistic,df,p-value
-Classical Chow F-test (all coefficients),5.426283477167668,14,2.6573294716689134e-10
-Robust Wald: price level + all feature effects,80.46339003628334,14,2.3213105332067588e-11
-Robust Wald: feature effects only (slopes),10.607175674614021,13,0.6436881985841622
+Classical Chow F-test (all coefficients),5.35289517998559,15,1.0809398479275104e-10
+Robust Wald: price level + all feature effects,84.94087059383857,15,8.62678337773577e-12
+Robust Wald: feature effects only (slopes),11.694249457577616,14,0.6308419509362139

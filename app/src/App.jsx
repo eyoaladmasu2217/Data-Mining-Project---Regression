@@ -1,26 +1,13 @@
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 import model from "./pricing_model.json";
-import { judge, toModelInput, validate, whatIf } from "./pricing.js";
+import { judge, validate, whatIf } from "./pricing.js";
 import { DEFAULT_FORM, PRESETS } from "./presets.js";
 
-const STORAGE_KEY = "price-checker-form";
-const fmtM = (v) => `${(v / 1e6).toFixed(v < 1e7 ? 2 : 1)}M`;
-
+const fmtM = v => (v / 1e6).toFixed(2) + "M";
 const VERDICTS = {
-  fair: ["Fair price", (r) => `Priced like comparable apartments in ${r}.`],
-  high: ["Priced high", (r) => `Asking more than about 9 in 10 comparable listings in ${r}.`],
-  low: ["Bargain?", (r) => `Cheaper than about 9 in 10 comparable listings in ${r}. A real deal, or something the listing doesn't say (condition, floor, location).`],
-  check: ["Check this price", (r) => `Far from anything comparable in ${r}. Often a typo, a down payment entered as the price, or a house or condominium listed as an apartment. Ask the seller to confirm.`],
+  within: "Inside the band", high: "Above the band", low: "Below the band",
+  check: "Large difference", outside: "Outside study prices",
 };
-
-function loadForm() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    return saved ? { ...DEFAULT_FORM, ...saved } : DEFAULT_FORM;
-  } catch {
-    return DEFAULT_FORM;
-  }
-}
 
 function Segmented({ name, value, options, onChange }) {
   return (
@@ -35,30 +22,19 @@ function Segmented({ name, value, options, onChange }) {
   );
 }
 
-function Gauge({ result }) {
-  const { fair_band_z: fz, check_z: cz } = model.flags;
-  const L = 3.6;
-  const pos = (z) => ((Math.max(-L, Math.min(L, z)) + L) / (2 * L)) * 100;
-  const zones = [
-    ["zc", pos(-cz)], ["zl", pos(-fz) - pos(-cz)], ["zf", pos(fz) - pos(-fz)],
-    ["zh", pos(cz) - pos(fz)], ["zc", 100 - pos(cz)],
-  ];
-  const ticks = [
-    [-cz, result.checkLow], [-fz, result.fairLow], [0, result.predicted],
-    [fz, result.fairHigh], [cz, result.checkHigh],
-  ];
+function Gauge({ result, price }) {
+  const { low, high, predicted } = result;
+  const max = Math.max(high, price) * 1.08;
+  const pos = v => (100 * v / max) + "%";
   return (
     <div className="gauge">
-      <div className="zlab"><span>Check</span><span>Priced low</span><span>Fair</span><span>Priced high</span><span>Check</span></div>
-      <div className="track">
-        {zones.map(([cls, w], i) => <i key={i} className={cls} style={{ width: `${w}%` }} />)}
-        <div className="mid" style={{ left: "50%" }} />
-        <div className="pin" style={{ left: `${pos(result.z)}%` }} />
+      <div className="zlab"><span>0 ETB</span><span>{fmtM(max)} ETB</span></div>
+      <div className="track" aria-hidden="true">
+        <i className="range" style={{ left:pos(low), width:pos(high-low) }} />
+        <div className="mid" style={{ left:pos(predicted) }} />
+        <div className="pin" style={{ left:pos(price) }} />
       </div>
-      <div className="ticks">
-        {ticks.map(([z, p], i) => <span key={i} style={{ left: `${pos(z)}%` }}>{(p / 1e6).toFixed(1)}</span>)}
-      </div>
-      <p className="small">The black pin is the asking price; the thin line is the typical price. Prices in million ETB.</p>
+      <p className="small">The shaded band shows the estimated range. The thin line marks the regression estimate and the thick pin marks the asking price.</p>
     </div>
   );
 }
@@ -84,35 +60,28 @@ function WhatIfBars({ rows }) {
 }
 
 export default function App() {
-  const [form, setForm] = useState(loadForm);
-  const set = (key) => (value) => setForm((f) => ({ ...f, [key]: value }));
+  const [form, setForm] = useState(DEFAULT_FORM);
+  const set = (key) => (value) => setForm(f => {
+    return { ...f, [key]: value };
+  });
   const onField = (key) => (e) => set(key)(e.target.type === "checkbox" ? e.target.checked : e.target.value);
 
-  useEffect(() => {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(form)); } catch { /* storage unavailable */ }
-  }, [form]);
-
-  const input = useMemo(() => toModelInput(form), [form]);
   const price = Number(form.price);
-  const problems = useMemo(() => {
-    const p = validate(model, input);
-    if (!(price >= 100000)) p.push("enter an asking price in ETB");
-    return p;
-  }, [input, price]);
-  const result = problems.length ? null : judge(model, form.region, input, price);
-  const rows = problems.length ? [] : whatIf(model, form.region, input);
-  const nListings = model.regions.Bole.n_listings + model.regions.Yeka.n_listings;
+  const problems = validate(model, form);
+  if (!Number.isFinite(price) || price <= 0) problems.push("Enter a positive asking price in ETB");
+  const result = judge(model, form);
+  const rows = result ? whatIf(model, form) : [];
+  const region = model.regions[form.region];
+  const nListings = model.regions.Bole.n + model.regions.Yeka.n;
   const range = (n) => Array.from({ length: n }, (_, i) => i + 1);
 
   return (
     <>
       <header className="band head">
         <div className="wrap">
-          <h1>Is this apartment fairly priced?</h1>
-          <p className="lede">
-            Enter an apartment for sale in Bole or Yeka with its asking price. A regression model trained on{" "}
-            {nListings.toLocaleString("en-US")} Jiji listings ({model.data_snapshot.split(", ")[1]}) compares it with similar apartments.
-          </p>
+          <div className="eyebrow">BOLE / YEKA · {model.period} · REGRESSION DEMO</div>
+          <h1>How does this asking price compare?</h1>
+          <p className="lede">Explore a regression fitted to {nListings.toLocaleString("en-US")} Jiji apartment listings. It describes advertised prices in one month. It cannot establish sale prices or market value. Studios and government condominiums are excluded.</p>
         </div>
       </header>
 
@@ -127,18 +96,18 @@ export default function App() {
               <div className="row">
                 <div>
                   <label htmlFor="area">Floor area (m²)</label>
-                  <input id="area" type="number" min={model.valid_ranges.area_sqm[0]} max={model.valid_ranges.area_sqm[1]} value={form.area_sqm} onChange={onField("area_sqm")} />
+                  <input id="area" step="any" type="number" min={region.ranges.area_sqm[0]} max={region.ranges.area_sqm[1]} value={form.area_sqm} onChange={onField("area_sqm")} />
                 </div>
                 <div>
                   <label htmlFor="bed">Bedrooms</label>
                   <select id="bed" value={form.bedrooms} onChange={onField("bedrooms")}>
-                    {range(model.valid_ranges.bedrooms[1]).map((n) => <option key={n}>{n}</option>)}
+                    {range(region.ranges.bedrooms[1]).map((n) => <option key={n}>{n}</option>)}
                   </select>
                 </div>
                 <div>
                   <label htmlFor="bath">Bathrooms</label>
                   <select id="bath" value={form.bathrooms} onChange={onField("bathrooms")}>
-                    {range(model.valid_ranges.bathrooms[1]).map((n) => <option key={n}>{n}</option>)}
+                    {range(Math.max(region.ranges.bathrooms[1], +form.bathrooms)).map((n) => <option key={n}>{n}</option>)}
                   </select>
                 </div>
               </div>
@@ -150,7 +119,7 @@ export default function App() {
               <div className="row">
                 <div>
                   <label htmlFor="photos">Photos on the listing</label>
-                  <input id="photos" type="number" min={model.valid_ranges.photo_count[0]} max={model.valid_ranges.photo_count[1]}
+                  <input id="photos" type="number" min={region.ranges.photo_count[0]} max={region.ranges.photo_count[1]}
                     value={form.photo_count} onChange={onField("photo_count")} />
                 </div>
                 <div>
@@ -164,7 +133,7 @@ export default function App() {
               <fieldset>
                 <legend>The description mentions…</legend>
                 <div className="checks">
-                  {[["offplan", "Off-plan / payment plan"], ["penthouse", "Penthouse or duplex"],
+                  {[["offplan", "Construction in progress"], ["payment", "Payment plan"], ["penthouse", "Penthouse or duplex"],
                     ["title_deed", "Title deed (ካርታ)"], ["amenity", "Generator or lift"]].map(([key, label]) => (
                     <label key={key}><input type="checkbox" checked={!!form[key]} onChange={onField(key)} /> {label}</label>
                   ))}
@@ -172,31 +141,33 @@ export default function App() {
               </fieldset>
               <div className="price">
                 <label htmlFor="price">Asking price (ETB)</label>
-                <input id="price" type="number" min="100000" step="100000" value={form.price} onChange={onField("price")} />
+                <input id="price" type="number" min="1" step="any" value={form.price} onChange={onField("price")} />
                 <div className="hint">{price > 0 ? `${fmtM(price)} ETB` : ""}</div>
               </div>
             </form>
-            <div className="presets" aria-label="Real listings to try">
+            <div className="presets" aria-label="Illustrative examples">
               {PRESETS.map((p) => (
                 <button key={p.label} type="button" onClick={() => setForm({ ...p })}>{p.label}</button>
               ))}
             </div>
-            <p className="small">Examples are real Jiji listings from the data set.</p>
+            <p className="small">Try an example from the December sample.</p>
           </section>
 
           <section aria-live="polite">
             {result ? (
               <>
                 <div className={`verdict ${result.flag}`}>
-                  <div className="big vword">{VERDICTS[result.flag][0]}</div>
-                  <p className="vline">{VERDICTS[result.flag][1](form.region)}</p>
+                  <div className="big vword">{VERDICTS[result.flag]}</div>
+                  <p className="vline">{result.flag === "outside" ? "The price or price per m² falls outside the cleaning limits. No comparison label applies." : result.flag === "check" ? "The gap exceeds three regional error standard deviations. The model cannot explain why." : "Compared with the December regression for " + form.region + "."}</p>
                   <div className="figs">
-                    <div><b>{fmtM(result.predicted)}</b><span>Typical price for this apartment</span></div>
-                    <div><b>{fmtM(result.fairLow).replace("M", "")}–{fmtM(result.fairHigh)}</b><span>Fair range (8 in 10 similar listings)</span></div>
-                    <div><b>{price > result.predicted ? "+" : ""}{((price / result.predicted - 1) * 100).toFixed(0)}%</b><span>Asking vs typical</span></div>
+                    <div><b>{fmtM(result.predicted)}</b><span>Fitted asking price (ETB)</span></div>
+                    <div><b>{fmtM(result.low).replace("M", "")}–{fmtM(result.high)}</b><span>Empirical band (ETB)</span></div>
+                    <div><b>{price > result.predicted ? "+" : ""}{((price / result.predicted - 1) * 100).toFixed(0)}%</b><span>Asking vs fitted</span></div>
                   </div>
                 </div>
-                <Gauge result={result} />
+                {result.flag !== "outside" && <Gauge result={result} price={price} />}
+                <p className="support"><b>{result.support < 10 ? "Sparse sample · " : ""}{result.support} listings</b> in {form.region} share this bedroom count, unit category and 50 m² area bin. This count describes sample support only.</p>
+                <p className="small">The band covered {(region.coverage * 100).toFixed(1)}% of held-out {form.region} listings overall. Coverage varies by subgroup. Exact neighbourhood, floor and condition are unavailable.</p>
               </>
             ) : (
               <div className="verdict invalid">
@@ -211,38 +182,27 @@ export default function App() {
       {rows.length > 0 && (
         <section className="band alt">
           <div className="wrap">
-            <h2>What moves the typical price of this apartment</h2>
+            <h2>How the fitted estimate changes</h2>
             <WhatIfBars rows={rows} />
-            <p className="small">Each bar changes one detail and keeps the rest. These describe how comparable listings are priced, not what a renovation would earn.</p>
+            <p className="small">Each bar changes one detail and keeps the rest. These associations cannot predict the return from a renovation or uploading more photos.</p>
           </div>
         </section>
       )}
 
       <section className="band">
         <div className="wrap cols">
-          <div>
-            <div className="stat">{model.regions.Bole.r2_cross_validated.toFixed(2)}</div>
-            <h3>Bole accuracy (R²)</h3>
-            <p>Share of price variation the model explains on listings it never saw (5-fold cross-validation).</p>
-          </div>
-          <div>
-            <div className="stat">{model.regions.Yeka.r2_cross_validated.toFixed(2)}</div>
-            <h3>Yeka accuracy (R²)</h3>
-            <p>Same check for Yeka. A typical prediction is off by about 13–16% of the asking price.</p>
-          </div>
-          <div>
-            <h3>How the verdict is made</h3>
-            <p>The model predicts log(price) from the details above, with one equation per sub-city. The gap between the asking price and that prediction is divided by the typical gap in the region. Within ±{model.flags.fair_band_z.toFixed(2)} is <b>fair</b> (the middle 80%), beyond that <b>priced high</b> or <b>priced low</b>, and beyond ±{model.flags.check_z} <b>check</b>.</p>
-          </div>
-          <div>
-            <h3>What it can't see</h3>
-            <p>Exact location, floor, view, building age and condition are not in the listings, so about a quarter of price variation is unexplained. A low verdict can be a real bargain or a missing detail. Asking prices, not sale prices; apartments, penthouses and duplexes only.</p>
-          </div>
+          {Object.entries(model.regions).map(([name,r]) => (
+            <div key={name}>
+              <div className="stat">{r.r2.toFixed(3)}</div>
+              <h3>{name} · log-price R²</h3>
+              <p>{r.n} listings. Median absolute percentage error averaged {r.mape.toFixed(1)}% across five grouped folds.</p>
+            </div>
+          ))}
+          <div><h3>Reading the estimate</h3><p>One equation shares slopes across both sub-cities and adjusts for region. Exponentiating fitted log price gives a geometric estimate. R² describes variation in log asking prices.</p></div>
+          <div><h3>Reading the band</h3><p>The width uses the 80th percentile of absolute log errors for the region and predicted price tier. Similar descriptions stay together during validation.</p></div>
         </div>
       </section>
-      <footer className="band small">
-        <div className="wrap">Bole vs. Yeka apartment pricing study · KDDM course project · model from notebook 04 (<code>results/pricing_model.json</code>, created {model.created}).</div>
-      </footer>
+      <footer className="band small"><div className="wrap">KDDM · {model.period} snapshot · Notebook 04 · Model v{model.version}</div></footer>
     </>
   );
 }

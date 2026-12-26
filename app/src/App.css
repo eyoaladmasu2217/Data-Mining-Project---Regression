@@ -5,7 +5,7 @@
   --soft: light-dark(#5c5c5c, #b5aca6);
   --line: light-dark(#e2e2e2, #3a302b);
   --field: light-dark(#f4f4f4, #211915);
-  --hot: #ff4a1c;
+  --hot: #bb3914;
   --cool: light-dark(#0b6e8a, #4fb3d1);
   --chk: #ffd23f;
 }
@@ -45,11 +45,11 @@ input:focus-visible, select:focus-visible, button:focus-visible, .seg input:focu
 .small { font-size: 13px; color: var(--soft); }
 
 .verdict { border-radius: 14px; padding: clamp(20px, 3vw, 34px); transition: background .25s; }
-.verdict.fair { background: var(--ink); color: var(--bg); }
+.verdict.within { background: var(--ink); color: var(--bg); }
 .verdict.high { background: var(--hot); color: #fff; }
-.verdict.low { background: var(--cool); color: #fff; }
+.verdict.low { background: #08647b; color: #fff; }
 .verdict.check { background: var(--chk); color: #111; }
-.verdict.invalid { background: var(--field); color: var(--ink); }
+.verdict.outside, .verdict.invalid { background: var(--field); color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .verdict { transition: none; } }
 .vword { font-size: clamp(44px, 7vw, 76px); }
 .vline { font-size: 18px; margin: 10px 0 0; max-width: 46ch; }
@@ -83,3 +83,10 @@ input:focus-visible, select:focus-visible, button:focus-visible, .seg input:focu
 .cols h3 { margin: 0; font-size: 17px; }
 .stat { font-family: "Sofia Sans Condensed", "Arial Narrow", sans-serif; font-weight: 800; font-size: 40px; line-height: 1; }
 footer { border-top: 1px solid var(--line); }
+
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .12em; color: var(--soft); margin-bottom: 12px; }
+.track { background: var(--field); }
+.track .range { position: absolute; background: var(--cool); opacity: .32; }
+.support { border-top: 1px solid var(--line); padding-top: 16px; }
+.figs b { overflow-wrap: anywhere; }
+@media (max-width: 560px) { .figs { grid-template-columns: 1fr; } .figs div { display: grid; gap: 6px; } }
