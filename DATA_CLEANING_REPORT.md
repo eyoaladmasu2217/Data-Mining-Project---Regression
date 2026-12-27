@@ -7,6 +7,7 @@ This document explains **how the raw Jiji scrape became the model-ready dataset*
 |---|---|
 | **Input** | `jiji_ethiopia_all_24k.csv`: 22,968 raw listings from all of Ethiopia |
 | **Output** | `model_ready_bole_yeka.csv`: **2,011** apartment ads (**Bole 1,611**, **Yeka 400**), 19 columns |
+| **Missing values** | [Audit of all 2,804 in-scope ads](results/missing_data_audit.csv) |
 | **Duplicate decisions** | [Audit of all 2,498 ads entering Step 5](results/duplicate_audit.csv) |
 | **Where the cleaning runs** | `01_data_cleaning_preprocessing.ipynb` (one notebook, raw data → final CSV) |
 | **Helper script** | `backfill_photos.py`: collects real photo counts from Jiji into `photo_counts_cache.csv` |
@@ -200,12 +201,12 @@ New **rule 4.7** removes a listing when the text mentions a *villa*, a *service 
 | Slide topic | What this project does |
 |---|---|
 | Data exploration & understanding / **data dictionary** | Column audit in Section 1 of the notebook; a full data dictionary added as notebook Section 10.2 |
-| Data integration (joins, stacking) | One source table; the only join is photo counts merged on `id` (an inner join, so delisted ads drop out) |
+| Data integration (joins, stacking) | A one-to-one left join on `id` keeps all ads visible until the lookup status is recorded |
 | Cleaning & reduction | Scope filters, sanity rules 4.1–4.7, three duplicate rules |
 | Multiple representations of one value | Missing-value spellings ("NO DATA", "N/A", "None") standardised; furnishing, lister type and property type mapped to fixed categories; Amharic and English keywords both searched |
 | Feature engineering | Furnishing dummies, lister type, unit-type flag, three text flags, real photo counts |
 | **Standardisation** (min-max, z-score) | Deliberately **not** applied: OLS fit, R² and p-values do not change with scaling, and original units keep each coefficient readable as a % effect. Standardised coefficients can be reported in modelling to rank features |
-| **Handling missing data** (drop vs. impute) | 31 rows with a missing core field **dropped**, not imputed: so few rows that dropping costs little, and mean/median imputation would invent apartments using statistics from the whole dataset |
+| **Handling missing data** (drop vs. impute) | Recover floor area from the same ad where possible. Count incomplete ads once, preserve unknown advertiser types and distinguish missing photo lookups from unsuccessful ones |
 | Groups & hierarchies (discretisation) | Not applied: binning floor area would discard information the regression uses as a continuous number |
 | Ethics & privacy (challenges slides) | Sellers' phone numbers are removed from every file in the repository, and the pipeline masks them on load (Section 6.8). The model-ready file contains no names, descriptions or phone numbers |
 
@@ -269,7 +270,9 @@ The earlier three rules together removed 523 ads. The revised rule removes 14. O
 All steps are in `01_data_cleaning_preprocessing.ipynb`. Row counts are from the final run.
 
 ### Step 0: Load and standardise
-Load `jiji_ethiopia_all_24k.csv`; convert "NO DATA", "N/A", "None" and empty strings to missing values; combine title and description into one lower-case `text_blob` for keyword checks.
+Load `jiji_ethiopia_all_24k.csv` and check for repeated rows and missing or repeated listing IDs. Treat blank fields and common placeholders as missing even when their case or spacing varies. Match the entire field so ordinary descriptions containing one of these words stay intact. Preserve zeros for the range checks.
+
+The initial missingness table describes all 22,968 ads. A blank rental period is expected for many sale ads. A missing advertiser type becomes `Unknown`. We check for missing measurements again after selecting the two sub-cities and the relevant property types.
 
 ### Step 2: Scope filters
 | Step | Rule | Why | Rows after | Bole | Yeka |
@@ -285,11 +288,22 @@ Load `jiji_ethiopia_all_24k.csv`; convert "NO DATA", "N/A", "None" and empty str
 | Field | How it is extracted |
 |---|---|
 | `price_etb` | Numeric asking price |
-| `area_sqm` | `Property size`; if empty, a number followed by sqm / m2 / ካሬ in the text |
+| `area_sqm` | `Property size`; if empty, a number followed by sqm / m2 / m² / ካሬ in the text |
 | `bedrooms`, `bathrooms` | First number in the field |
 | `furnishing` | Furnished / Semi-Furnished / Unfurnished |
 
-Rows missing any of these are **dropped** (31 rows) → **2,773** remain.
+The structured field supplies 2,764 floor areas. Of the 40 remaining ads, 11 have a measurement with an explicit unit in their own text. This leaves 29 without a usable area. When a description contains several layouts, the first area mentioned may still be ambiguous.
+
+**How many ads are incomplete?** The 68 missing cells occur across 31 distinct ads. We count each ad once using the combination of missing fields.
+
+| Missing fields after area recovery | Bole | Yeka | Total |
+|---|---:|---:|---:|
+| Area alone | 14 | 4 | 18 |
+| Bedrooms, bathrooms and furnishing | 2 | 0 | 2 |
+| Area, bedrooms, bathrooms and furnishing | 7 | 4 | 11 |
+| **Excluded for missing core fields** | **23** | **8** | **31** |
+
+This excludes 1.1% of the 2,804 candidate ads. The remaining **2,773** go to the sanity checks. We avoid filling in a typical size or room count because the comparison depends on each apartment's actual layout.
 
 ### Step 4: Sanity rules (fixed thresholds)
 | Rule | Catches | Removed | Rows after |
@@ -344,7 +358,30 @@ The one-to-one left join preserves all 2,484 ads. A missing count is unknown. As
 | Removed page | 1 | 1 | 2 |
 | **Observed count** | **1,611** | **400** | **2,011** |
 
+**Does photo coverage differ across the groups from Step 5?** We use the earlier four-field match flag to check whether the observed ads represent the full set of eligible ads. This flag indicates a shared region, area, bedroom count and price. It cannot establish a shared apartment identity.
+
+| Match in Step 5.1 | Eligible | Observed | No lookup | Lookup without a count | Coverage |
+|---|---:|---:|---:|---:|---:|
+| Shared specifications and price | 760 | 327 | 430 | 3 | 43.0% |
+| No match | 1,724 | 1,684 | 0 | 40 | 97.7% |
+
+All 430 missing lookups fall in the first group. This pattern is consistent with earlier duplicate filtering. An ad with a common size and asking price is less likely to appear in the final sample. We cannot infer the missing gallery sizes from the count on a similar listing, and we cannot determine the direction of any resulting bias in RQ3.
+
 The retained ads have 5–21 photos. Exactly 643 (32.0%) have five photos.
+
+### How to read the missing-data audit
+
+The [audit file](results/missing_data_audit.csv) contains one row for each of the 2,804 ads that passed the scope filters. Use `id` to look up a listing. The file excludes descriptions, contact details and URLs.
+
+| Field | Meaning |
+|---|---|
+| `area_source` | Structured field, measurement in listing text or missing |
+| `missing_core_fields` | All missing required fields on this ad, or `complete` |
+| `lister_missing` | Whether the advertiser type was unavailable. Among retained rows, 886 carry the label `Unknown` |
+| `photo_status` | `not_reached` means an earlier step excluded the ad. `not_looked_up` means the ad reached Step 7 and had no cache entry. Other values come from the lookup file |
+| `outcome` | First exclusion step or `retained` |
+
+The counts reconcile to 2,804 ads. Missing measurements excluded 31 ads, sanity checks excluded 275, duplicate checks removed 14 and 473 lacked a usable photo count. The remaining 2,011 listing IDs match the final CSV exactly.
 
 ### Step 8: Target transformation
 `log_price = ln(price_etb)`:
@@ -452,7 +489,7 @@ Among the 2,011 final ads, 68 still share a review group with another retained a
 2. **Single snapshot (December 2026).** No time dimension, so no trends or forecasting.
 3. **Property type comes from Jiji's generated title**, which relies on the seller choosing the right type.
 4. **Text-derived flags** (`mentions_amenity`, `has_title_deed`, `mentions_offplan`) only record what sellers chose to write; a missing mention is not proof of absence.
-5. **Photo coverage.** The sample excludes 473 ads without a count. Coverage is 79.6% in Bole and 87.1% in Yeka. Missingness may change which properties are represented.
+5. **Photo coverage.** The sample excludes 473 ads without a count. Coverage is 79.6% in Bole and 87.1% in Yeka. The 430 missing lookup entries all involve ads with a four-field match. Generalising to all eligible ads requires caution.
 
 6. **Condominiums excluded** as a separate market; the findings apply to private apartments, penthouses and duplexes only.
 7. **Price-field reliability:** only listings that state a total in their description can be cross-checked (rule 4.6); a down payment entered as the price without any such statement would not be caught. Off-plan pricing is handled as a feature, not removed.
@@ -469,7 +506,7 @@ Among the 2,011 final ads, 68 still share a review group with another retained a
 ## 11. How to reproduce
 1. Make sure `jiji_ethiopia_all_24k.csv` and `photo_counts_cache.csv` are in the project folder. If you re-scrape, the scrapers redact phone numbers automatically; for any other new file run `python redact_contacts.py <file>` before committing it.
 2. Open and run all cells of `01_data_cleaning_preprocessing.ipynb`.
-3. Confirm that the [audit](results/duplicate_audit.csv) has 2,498 rows, including 14 removals. The final file `model_ready_bole_yeka.csv` should contain 2,011 rows and 19 columns.
+3. Confirm that the [missing-data audit](results/missing_data_audit.csv) has 2,804 distinct listing IDs. Confirm that the [duplicate audit](results/duplicate_audit.csv) has 2,498 rows, including 14 removals. The final file `model_ready_bole_yeka.csv` should contain 2,011 rows and 19 columns.
 4. Use the supplied photo cache for this snapshot. Section 7 lists missing lookups in a local, ignored `photo_candidates.csv`. Fetching new counts would change the sample and the reported totals.
 
 **Superseded files (kept for the record of Iteration 1):** `cleaned_and_audited.py`, `jiji_bole_clean.csv`, `jiji_yeka_clean.csv`, `jiji_bole_yeka_clean.csv`.
