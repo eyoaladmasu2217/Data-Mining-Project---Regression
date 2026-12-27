@@ -1,152 +1,211 @@
+"""Shared rules and command-line entry point for Notebook 01. Importing this file never writes data."""
+from pathlib import Path
 import re
+
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 
-# ==============================================================================
-# STEP 0: LOAD RAW SCRAPED DATASET
-# ==============================================================================
-DATA_FILE = "jiji_ethiopia_all_24k.csv"
-df = pd.read_csv(DATA_FILE)
-print(f"0. Raw scraped rows: {len(df)}")
 
-# ==============================================================================
-# STEP 1: STANDARDIZE MISSING DATA LABELS
-# ==============================================================================
-df = df.replace(["NO DATA", "N/A", "n/a", "None", ""], np.nan)
+def normalise_text(series):
+    """Return a matching copy. Preserve the original text for traceability."""
+    return (series.fillna("").str.normalize("NFC").str.casefold()
+            .str.replace(r"\s+", " ", regex=True).str.strip())
 
-# ==============================================================================
-# STEP 2: DATA EXPLORATION & MISSINGNESS AUDIT
-# ==============================================================================
-print("\n--- Missing Value % Per Column (Raw Data) ---")
-percent_missing = (df.isnull().sum() * 100 / len(df)).round(1)
-print(percent_missing[percent_missing > 0].sort_values(ascending=False))
 
-df["text_blob"] = (
-    df["title"].fillna("") + " " + df["details_text"].fillna("")
-).str.lower()
+def classify_offers(listings):
+    """Evaluate the offer and title separately so a landmark cannot supply a unit type."""
+    title = normalise_text(listings["title"])
+    description = normalise_text(listings["details_text"])
+    heading = title.str.split(r"\s+in\s+|\s*\|\s*", n=1, regex=True).str[0]
+    unit = heading.str.extract(r"\b(penthouse|duplex|apartment)\b", expand=False)
+    unit = unit.mask(heading.str.contains(r"\b(?:house|villa|condo|land|building|block of flats)\b"))
+    terms = title + " | " + description
 
-# ==============================================================================
-# STEP 3: ADVISOR'S 3-LAYER SCOPE FILTERING
-# ==============================================================================
-# Layer 1: Purchases Only (Exclude Rentals & Misclassified Monthly Rent Ads)
-rent_pattern = r"for rent|per month|/month|monthly|ይከራያል|ለኪራይ|ኪራይ"
-df = df[
-    df["slug_category"].isin(["houses-apartments-for-sale", "new-builds"])
-    & (~df["text_blob"].str.contains(rent_pattern, regex=True))
-].copy()
-print(f"\n1. After Purchases-Only filter: {len(df)}")
-
-# Layer 2: Personal Homes Only (Exclude Commercial, Office & Retail Spaces)
-commercial_pattern = r"\boffice\b|\bshop\b|warehouse|commercial|store|ቢሮ|ሱቅ|መጋዘን|ንግድ"
-df = df[~df["text_blob"].str.contains(commercial_pattern, regex=True)].copy()
-print(f"2. After Personal-Homes-Only filter: {len(df)}")
-
-# Layer 3: Apartments Only (Exclude Standalone Houses, Villas & Compounds)
-prop_type = (
-    df["Property Type"].fillna("").str.lower()
-    if "Property Type" in df.columns
-    else pd.Series("", index=df.index)
-)
-is_tagged_apt = prop_type.isin(["apartment", "flat"])
-is_text_apt = (
-    prop_type.eq("")
-    & df["text_blob"].str.contains(r"apartment|አፓርታማ|አፓርትመንት", regex=True)
-    & (~df["text_blob"].str.contains(r"\bvilla\b|\bcompound\b|g\+\d|ጊቢ|ቪላ", regex=True))
-)
-df = df[is_tagged_apt | is_text_apt].copy()
-print(f"3. After Apartments-Only filter: {len(df)}")
-
-# ==============================================================================
-# STEP 4: CLEAN DEPENDENT VARIABLE (PRICE) & RESCUE FLOOR AREA (SQM)
-# ==============================================================================
-df["price_etb"] = pd.to_numeric(df["price_etb"], errors="coerce")
-
-# Checks structured 'Property size' (lowercase s), 'Square meters', AND description text
-def extract_sqm(row):
-    for col_name in ["Property size", "Property Size", "Square meters"]:
-        raw_val = str(row.get(col_name, ""))
-        match = re.search(r"(\d+(?:\.\d+)?)", raw_val.replace(",", ""))
-        if match:
-            return float(match.group(1))
-    text_match = re.search(
-        r"(\d+(?:\.\d+)?)\s*(?:sqm|sq\.m|m2|ካሬ)", str(row["text_blob"])
+    # Keep investment language ("for rental income") distinct from a rental offer.
+    rental = terms.str.contains(
+        r"\b(?:for rent|to let|per month|sale\s*(?:/|&|or|and)\s*rent"
+        r"|rent\s*(?:/|&|or|and)\s*(?:sale|purchase|buy)|rent for)\b"
+        r"|/month\b|\bmonthly rent\b|ይከራያል|ለኪራይ|(?:ቤት|አፓርትመንት) ኪራይ"
     )
-    return float(text_match.group(1)) if text_match else np.nan
-
-df["area_sqm"] = df.apply(extract_sqm, axis=1)
-
-pre_clean_price = df["price_etb"].dropna()
-pre_clean_area = df["area_sqm"].dropna()
-
-df = df[(df["price_etb"] >= 1_500_000) & (df["price_etb"] <= 500_000_000)].copy()
-df = df[(df["area_sqm"] >= 25) & (df["area_sqm"] <= 600)].copy()
-
-# ==============================================================================
-# STEP 5: CLEAN & IMPUTE ROOM COUNTS (BEDROOMS & BATHROOMS)
-# ==============================================================================
-for col in ["Bedrooms", "Bathrooms"]:
-    if col in df.columns:
-        df[col.lower()] = pd.to_numeric(
-            df[col].astype(str).str.extract(r"(\d+)")[0], errors="coerce"
+    commercial = terms.str.contains(
+        r"\b(?:office(?: space)?|shop|store|warehouse|commercial (?:unit|building|space|property))s?"
+        r" (?:for (?:sale|rent)|on sale)\b|(?:ቢሮ|ሱቅ|መጋዘን|የንግድ ህንፃ|commercial ህንፃ) (?:ለሽያጭ|ሽያጭ)"
+    )
+    mentions_business = terms.str.contains(
+        r"\b(?:offices?|shops?|warehouses?|commercial|stores?|storerooms?)\b|ቢሮ|ሱቅ|መጋዘን|ንግድ"
+    )
+    studio = heading.str.contains(r"\bstudio\b")
+    return pd.DataFrame({
+        "id": listings["id"], "region": listings["region"],
+        "unit_type": unit.str.title().fillna("other_or_unclear"),
+        "business_wording": mentions_business,
+        "decision": np.select(
+            [rental, commercial, unit.isna(), studio],
+            ["rental_offer", "commercial_offer", "other_or_unclear", "studio"],
+            default="candidate"
         )
-    else:
-        df[col.lower()] = np.nan
+    })
 
-df["bedrooms"] = df["bedrooms"].fillna(df["bedrooms"].median())
-df["bathrooms"] = df["bathrooms"].fillna(df["bathrooms"].median())
-df = df[(df["bedrooms"] >= 1) & (df["bedrooms"] <= 8)].copy()
 
-# ==============================================================================
-# STEP 6: FEATURE ENGINEERING & BINARY ENCODING (0 / 1)
-# ==============================================================================
-df["is_furnished"] = (
-    df["Furnishing"].fillna("").str.lower().eq("furnished").astype(int)
-    if "Furnishing" in df.columns
-    else 0
-)
-df["has_generator_or_lift"] = (
-    df["text_blob"]
-    .str.contains(r"generator|lift|elevator|ጄኔሬተር|ሊፍት", regex=True)
-    .astype(int)
-)
-df["has_digital_map"] = (
-    df["text_blob"]
-    .str.contains(r"digital|ዲጂታል ካርታ|ካርታ", regex=True)
-    .astype(int)
-)
+# Ignore nearby landmarks, but keep unrelated words from elsewhere in the description.
+LANDMARK = (r"\b(?:near(?:by)?|beside|behind|behide|next to|close to|opposite) "
+            r"(?:(?:the|a) )?(?:[\w-]+ ){0,2}(?:vill?as?|condo(?:minium|minum)?s?)\b")
+APARTMENT = r"\bapart(?:ment)?s?\b|አፓርታማ|አፓርትመንት|አፋርትመንት|ኣፓርታ|penthouse|ፔንት|duplex|ዱፕሌክስ"
+LOW_RISE = r"\bg\s*\+\s*[0-3](?!\d)|ቤ\s*\+\s*ጂ"
+HOUSE = r"\bvill?a+s?\b|ቪላ|house type|private house|service quarter|ሰርቪስ ቤት"
+CONDO = (r"condominium|condominum|kondominium|ኮንደሚኒየም|ኮንዶ|\bcondos?\b"
+         r"|\b(?:20\s*/\s*80|40\s*/\s*60)\b")
 
-# ==============================================================================
-# STEP 7: DEDUPLICATION, OUTLIER TRIMMING & LOG TRANSFORMATION
-# ==============================================================================
-df = df.drop_duplicates(subset=["region", "area_sqm", "bedrooms", "price_etb"]).copy()
-df["price_per_sqm"] = df["price_etb"] / df["area_sqm"]
 
-q_low, q_high = df["price_per_sqm"].quantile([0.02, 0.98])
-df = df[(df["price_per_sqm"] >= q_low) & (df["price_per_sqm"] <= q_high)].copy()
-df["log_price"] = np.log(df["price_etb"])
+def property_evidence(descriptions, titles):
+    """Use the seller's description, without the auto-generated unit label."""
+    words = normalise_text(descriptions).str.replace(LANDMARK, " ", regex=True)
+    # Keep the seller-supplied part after 'in', excluding the generated heading.
+    location = normalise_text(titles).str.extract(r"\bin (.+)", expand=False).fillna("")
+    details = location.str.replace(LANDMARK, " ", regex=True) + " | " + words
+    comparison = r"(?:condominium|condo) price|[ከበ]ኮን[ዶደ]ሚ\w*\s*ዋጋ"
+    details = details.str.replace(comparison, " ", regex=True)
+    apartment = words.str.contains(APARTMENT)
+    low = details.str.contains(LOW_RISE)
+    floor = words.str.contains(r"\bfloors?\b|ወለል")
+    house = (details.str.contains(HOUSE) | (low & ~floor)) & ~apartment
+    return pd.DataFrame({"house": house, "condo": details.str.contains(CONDO),
+                         "low_rise": low, "apartment_wording": apartment})
 
-print(f"4. After full sanitization & deduplication (All Regions): {len(df)}")
 
-# ==============================================================================
-# STEP 8: REGION SAMPLE-SIZE AUDIT & BOLE VS. YEKA SPLIT
-# ==============================================================================
-print("\n--- Top 8 Sub-Cities in Clean Apartment Sales ---")
-print(df["region"].value_counts().head(8))
+def text_features(text):
+    """Record wording, including separate evidence for payment and completion."""
+    words = normalise_text(text)
+    amenity = words.str.contains(
+        r"(?<![a-z])(?:generators?|genrator|generetor|lifts?|elevators?|elevetor)\b|ሊፍት|ጀነሬ|ጄኔሬ|ጀኔሬ|ጄነሬ|ጀኔነ"
+    )
+    deed = words.str.contains(
+        r"ካርታ|ካረታ|\b(?:carta|karta|title[- ]deed|digital (?:map|title|document|carta|karta))\b"
+    )
+    payment = words.str.contains(
+        r"\b(?:down[- ]?payments?|instal{1,2}ments?|payment plans?)\b|ቅድመ ክፍያ|ቅድሚያ ክፍያ|ቀድሞ ክፍያ"
+    )
+    construction = words.str.contains(
+        r"\b(?:under[- ]construction|off[- ]?plan|will be (?:completed|delivered|finished))\b"
+        r"|construction (?:is )?(?:more than |over |above )?\d{1,2}\s*%"
+        r"|\b\d{1,2}\s*% (?:completed|finished|built|ግንባታ)|በግንባታ ላይ|ርክክብ"
+        r"|ግንባታ\w*\s*ከ?\d{1,2}\s*%|ግንባታ\w*\s*ላይ"
+    )
+    finished = words.str.contains(
+        r"100\s*% (?:finished|completed|የተጠናቀቀ|ያለቀ)|ready for immediate handover"
+        r"|\b(?:fully (?:finished|completed)|ready to move in)\b"
+    )
+    return pd.DataFrame({
+        "mentions_amenity": amenity, "has_title_deed": deed,
+        "payment_wording": payment, "construction_wording": construction,
+        "completion_wording": finished, "mentions_offplan": (payment | construction) & ~finished
+    }).astype(int)
 
-df_bole = df[df["region"] == "Bole"].copy()
-df_yeka = df[df["region"] == "Yeka"].copy()
 
-print(f"\n==========================================")
-print(f"FINAL SAMPLE SIZES FOR REGRESSION:")
-print(f"  Bole Clean Apartments: {len(df_bole)} rows")
-print(f"  Yeka Clean Apartments: {len(df_yeka)} rows")
-print(f"==========================================")
+def room_counts(series):
+    # Keep "3 bedrooms" and numeric 3.0. Never truncate -3 or 2.5 to a valid count.
+    values = series.astype("string").str.extract(
+        r"^\s*(\d+)(?:\.0+)?(?:\s*(?:bedrooms?|bathrooms?|beds?|baths?|bdrms?))?\s*$",
+        flags=re.I, expand=False
+    )
+    return values.astype(float)
 
-export_cols = [c for c in df.columns if c != "text_blob"]
-df[df["region"].isin(["Bole", "Yeka"])][export_cols].to_csv(
-    "jiji_bole_yeka_clean.csv", index=False, encoding="utf-8-sig"
-)
-df_bole[export_cols].to_csv("jiji_bole_clean.csv", index=False, encoding="utf-8-sig")
-df_yeka[export_cols].to_csv("jiji_yeka_clean.csv", index=False, encoding="utf-8-sig")
-print("SUCCESS: Saved jiji_bole_yeka_clean.csv, jiji_bole_clean.csv, and jiji_yeka_clean.csv!")
+RAW_FIELDS = {
+    "id", "region", "title", "details_text", "url", "slug_category", "price_etb",
+    "Property size", "Bedrooms", "Bathrooms", "Furnishing", "Listing by", "photo_count"
+}
+COLUMNS = [
+    "id", "region", "url", "title", "property_type", "price_etb", "log_price",
+    "area_sqm", "bedrooms", "bathrooms", "furnishing", "is_furnished",
+    "is_semi_furnished", "photo_count", "lister_type", "mentions_amenity",
+    "has_title_deed", "mentions_offplan", "is_penthouse_duplex"
+]
+
+
+def require_fields(data, required, name):
+    missing = sorted(set(required) - set(data.columns))
+    if missing:
+        raise ValueError(f"{name} is missing these fields: {missing}")
+
+
+def validate_clean(data):
+    """Verify the public 19-column table before writing any of its four copies."""
+    from redact_contacts import count_contacts
+
+    if list(data.columns) != COLUMNS or data.empty:
+        raise ValueError("Expected the ordered 19-column cleaning output")
+    if data.isna().any().any() or not data.id.is_unique:
+        raise ValueError("Check missing values and repeated listing IDs")
+    numeric = data.drop(columns=["region", "url", "title", "property_type", "furnishing", "lister_type"])
+    if not np.isfinite(numeric.to_numpy(dtype=float)).all():
+        raise ValueError("Non-finite numeric value")
+    whole = data[["id", "bedrooms", "bathrooms", "photo_count"]]
+    if (whole % 1 != 0).any().any() or (data.photo_count < 0).any():
+        raise ValueError("Invalid count or listing ID")
+    if not (data.area_sqm.between(25, 600) & data.price_etb.between(1_500_000, 500_000_000)
+            & data.bedrooms.between(1, 6) & data.bathrooms.between(1, data.bedrooms + 2)
+            & (data.area_sqm / data.bedrooms).between(15, 150)
+            & (data.price_etb / data.area_sqm).between(40_000, 350_000)).all():
+        raise ValueError("A row failed the price, area or room checks")
+    if not np.allclose(data.log_price, np.log(data.price_etb), rtol=0, atol=1e-10):
+        raise ValueError("Unexpected log price")
+    labels = {
+        "region": {"Bole", "Yeka"},
+        "property_type": {"Apartment", "Duplex", "Penthouse"},
+        "lister_type": {"Agent", "Owner", "Developer", "Unknown"},
+        "furnishing": {"Unfurnished", "Furnished", "Semi-Furnished"}
+    }
+    for field, allowed in labels.items():
+        if not data[field].isin(allowed).all():
+            raise ValueError(f"Unexpected category in {field}")
+    for field in ["mentions_amenity", "has_title_deed", "mentions_offplan"]:
+        if not data[field].isin([0, 1]).all():
+            raise ValueError(f"Expected a binary indicator in {field}")
+    for field, expected in {
+        "is_penthouse_duplex": data.property_type.isin(["Penthouse", "Duplex"]),
+        "is_furnished": data.furnishing.eq("Furnished"),
+        "is_semi_furnished": data.furnishing.eq("Semi-Furnished")
+    }.items():
+        if not data[field].eq(expected.astype(int)).all():
+            raise ValueError(f"Incorrect indicator in {field}")
+    if any(count_contacts(data).values()):
+        raise ValueError("Review unmasked phone information before export")
+
+
+def export_clean(data, directory="."):
+    """Derive both regional files and both combined files from the same validated rows."""
+    validate_clean(data)
+    if set(data.region) != {"Bole", "Yeka"}:
+        raise ValueError("Both sub-cities must be represented")
+    for name, subset in {
+        "model_ready_bole_yeka.csv": data,
+        "jiji_bole_yeka_clean.csv": data,
+        "jiji_bole_clean.csv": data[data.region.eq("Bole")],
+        "jiji_yeka_clean.csv": data[data.region.eq("Yeka")]
+    }.items():
+        path = Path(directory) / name
+        subset.to_csv(path, index=False, encoding="utf-8-sig")
+        pd.testing.assert_frame_equal(pd.read_csv(path), subset.reset_index(drop=True),
+                                      check_dtype=False, rtol=0, atol=1e-10)
+        print(f"{name}   {len(subset):,} rows × {len(subset.columns)} columns")
+
+
+def main():
+    """Rebuild the cleaning exports using exactly the steps in Notebook 01."""
+    import os
+    import sys
+    import nbformat
+    from nbclient import NotebookClient
+
+    root = Path(__file__).resolve().parent
+    os.environ["MPLBACKEND"] = "module://matplotlib_inline.backend_inline"
+    book = nbformat.read(root / "01_data_cleaning_preprocessing.ipynb", as_version=4)
+    client = NotebookClient(book, kernel_name="python3", timeout=240)
+    client.km = client.create_kernel_manager()
+    client.km.kernel_spec.argv[0] = sys.executable
+    client.execute(cwd=str(root))
+    print("Notebook 01 completed. See model_ready_bole_yeka.csv and results/cleaning_funnel.csv.")
+
+
+if __name__ == "__main__":
+    main()

@@ -132,6 +132,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 967680,Bole,Apartment,15500000,115.0,3.0,3.0,Unfurnished,38.333333333333336,134782.60869565216,none,passed,,within_fences
 973499,Bole,Apartment,23000000,180.0,4.0,3.0,Furnished,45.0,127777.77777777778,none,passed,,within_fences
 975944,Yeka,Apartment,28000000,154.0,2.0,3.0,Furnished,77.0,181818.18181818182,none,passed,,within_fences
+976179,Yeka,Apartment,12312000,114.0,3.0,3.0,Furnished,38.0,108000.0,none,passed,,within_fences
 976237,Bole,Apartment,30000000,210.0,4.0,3.0,Furnished,52.5,142857.14285714287,none,passed,,within_fences
 987129,Bole,Apartment,30000000,210.0,3.0,2.0,Furnished,70.0,142857.14285714287,none,passed,,within_fences
 988430,Bole,Apartment,27500000,161.0,2.0,2.0,Furnished,80.5,170807.45341614907,none,passed,,within_fences
@@ -147,6 +148,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 1035669,Bole,Apartment,18000000,152.0,3.0,3.0,Unfurnished,50.666666666666664,118421.05263157895,none,passed,,within_fences
 1036657,Yeka,Apartment,9855000,109.0,2.0,2.0,Unfurnished,54.5,90412.84403669725,none,passed,,within_fences
 1039195,Bole,Apartment,9950000,115.0,2.0,2.0,Unfurnished,57.5,86521.73913043478,none,passed,,within_fences
+1041982,Yeka,Penthouse,80000000,380.0,3.0,3.0,Furnished,126.66666666666667,210526.31578947368,none,passed,,"price_etb, area_sqm, price_per_sqm"
 1046687,Bole,Apartment,37000000,207.0,3.0,3.0,Unfurnished,69.0,178743.961352657,none,passed,,within_fences
 1052876,Yeka,Apartment,14500000,220.0,4.0,3.0,Unfurnished,55.0,65909.09090909091,none,passed,,within_fences
 1053445,Bole,Penthouse,87360000,390.0,4.0,5.0,Unfurnished,97.5,224000.0,none,passed,,"price_etb, area_sqm"
@@ -155,6 +157,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 1067068,Bole,Apartment,7500000,75.0,1.0,1.0,Unfurnished,75.0,100000.0,none,passed,,within_fences
 1067092,Yeka,Apartment,12000000,84.0,2.0,2.0,Unfurnished,42.0,142857.14285714287,none,passed,,within_fences
 1069039,Yeka,Apartment,26000000,175.0,3.0,2.0,Unfurnished,58.333333333333336,148571.42857142858,none,passed,,within_fences
+1069042,Bole,Apartment,31000000,154.0,2.0,2.0,Furnished,77.0,201298.7012987013,none,passed,,within_fences
 1069541,Bole,Apartment,11000000,84.0,2.0,2.0,Unfurnished,42.0,130952.38095238095,none,passed,,within_fences
 1069565,Bole,Apartment,13500000,94.0,2.0,2.0,Unfurnished,47.0,143617.02127659574,none,passed,,within_fences
 1069575,Bole,Apartment,18500000,126.0,3.0,3.0,Unfurnished,42.0,146825.39682539683,none,passed,,within_fences
@@ -177,9 +180,12 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 1111433,Bole,Apartment,45000000,187.0,3.0,3.0,Semi-Furnished,62.333333333333336,240641.71122994652,none,passed,,"price_etb, price_per_sqm"
 1113001,Bole,Apartment,51000000,220.0,3.0,4.0,Semi-Furnished,73.33333333333333,231818.18181818182,none,passed,,"price_etb, price_per_sqm"
 1113034,Bole,Apartment,30000000,167.0,2.0,2.0,Semi-Furnished,83.5,179640.71856287424,none,passed,,within_fences
+1113149,Bole,Apartment,35000000,275.0,3.0,5.0,Semi-Furnished,91.66666666666667,127272.72727272728,none,passed,,area_sqm
 1115392,Bole,Apartment,11500000,99.0,3.0,2.0,Unfurnished,33.0,116161.61616161616,none,passed,,within_fences
+1116967,Bole,Apartment,34000000,165.0,3.0,3.0,Semi-Furnished,55.0,206060.60606060605,none,passed,,within_fences
 1117179,Bole,Apartment,18000000,105.0,2.0,2.0,Semi-Furnished,52.5,171428.57142857142,none,passed,,within_fences
 1121813,Bole,Apartment,25000000,170.0,3.0,2.0,Semi-Furnished,56.666666666666664,147058.82352941178,none,passed,,within_fences
+1124931,Bole,Apartment,27000000,144.0,2.0,2.0,Semi-Furnished,72.0,187500.0,none,passed,,within_fences
 1124962,Bole,Apartment,24500000,140.0,3.0,2.0,Semi-Furnished,46.666666666666664,175000.0,none,passed,,within_fences
 1124994,Bole,Apartment,19000000,115.0,3.0,2.0,Unfurnished,38.333333333333336,165217.39130434784,none,passed,,within_fences
 1125029,Bole,Apartment,18600000,134.0,3.0,3.0,Unfurnished,44.666666666666664,138805.97014925373,none,passed,,within_fences
@@ -209,6 +215,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 1184943,Bole,Apartment,11500000,89.0,2.0,2.0,Furnished,44.5,129213.48314606742,none,passed,,within_fences
 1187331,Bole,Apartment,40000000,234.0,4.0,3.0,Unfurnished,58.5,170940.17094017094,none,passed,,within_fences
 1187401,Bole,Apartment,13700000,115.0,3.0,2.0,Semi-Furnished,38.333333333333336,119130.43478260869,none,passed,,within_fences
+1192023,Yeka,Apartment,25000000,201.0,4.0,3.0,Furnished,50.25,124378.10945273632,none,passed,,within_fences
 1194129,Yeka,Apartment,12000000,121.0,2.0,2.0,Furnished,60.5,99173.55371900827,none,passed,,within_fences
 1195145,Bole,Apartment,14500000,105.0,2.0,3.0,Semi-Furnished,52.5,138095.2380952381,none,passed,,within_fences
 1195369,Bole,Apartment,16500000,151.0,3.0,3.0,Unfurnished,50.333333333333336,109271.52317880794,none,passed,,within_fences
@@ -219,6 +226,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 1217706,Bole,Apartment,37000000,200.0,3.0,3.0,Unfurnished,66.66666666666667,185000.0,none,passed,,within_fences
 1225310,Bole,Apartment,33000000,199.0,3.0,3.0,Semi-Furnished,66.33333333333333,165829.14572864323,none,passed,,within_fences
 1225955,Bole,Apartment,15000000,115.0,3.0,2.0,Unfurnished,38.333333333333336,130434.78260869565,none,passed,,within_fences
+1227736,Bole,Apartment,20000000,184.0,3.0,2.0,Semi-Furnished,61.333333333333336,108695.65217391304,none,passed,,within_fences
 1227750,Bole,Apartment,11000000,134.0,2.0,2.0,Semi-Furnished,67.0,82089.55223880598,none,passed,,within_fences
 1227764,Bole,Apartment,28000000,130.0,2.0,2.0,Furnished,65.0,215384.61538461538,none,passed,,within_fences
 1228392,Bole,Apartment,37240000,175.0,3.0,3.0,Unfurnished,58.333333333333336,212800.0,none,passed,,within_fences
@@ -228,7 +236,6 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 1242714,Bole,Apartment,58000000,520.0,6.0,4.0,Semi-Furnished,86.66666666666667,111538.46153846153,none,4.7,,not_assessed
 1245091,Bole,Apartment,30000000,200.0,3.0,2.0,Furnished,66.66666666666667,150000.0,none,passed,,within_fences
 1245993,Yeka,Apartment,12000000,102.0,3.0,2.0,Furnished,34.0,117647.05882352941,none,passed,,within_fences
-1249511,Bole,Apartment,8500000,40.0,1.0,1.0,Furnished,40.0,212500.0,none,passed,,within_fences
 1254725,Bole,Apartment,10500000,72.0,2.0,2.0,Unfurnished,36.0,145833.33333333334,none,passed,,within_fences
 1254745,Bole,Apartment,9500000,72.0,2.0,2.0,Unfurnished,36.0,131944.44444444444,none,passed,,within_fences
 1254843,Bole,Apartment,11500000,83.0,2.0,2.0,Unfurnished,41.5,138554.2168674699,none,passed,,within_fences
@@ -334,6 +341,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 1717708,Bole,Apartment,14500000,167.0,4.0,2.0,Furnished,41.75,86826.34730538922,none,passed,,within_fences
 1735957,Bole,Apartment,11500000,105.0,2.0,2.0,Furnished,52.5,109523.80952380953,none,passed,,within_fences
 1767244,Bole,Apartment,8300000,64.0,1.0,1.0,Semi-Furnished,64.0,129687.5,none,passed,,within_fences
+1773871,Yeka,Apartment,2689000,14.0,1.0,1.0,Furnished,14.0,192071.42857142858,"4.2, 4.4",4.2,,not_assessed
 1778560,Bole,Apartment,9000000,110.0,3.0,2.0,Semi-Furnished,36.666666666666664,81818.18181818182,none,passed,,within_fences
 1786128,Bole,Apartment,6500000,54.0,1.0,1.0,Unfurnished,54.0,120370.37037037036,none,passed,,within_fences
 1787141,Bole,Apartment,9500000,90.0,2.0,1.0,Unfurnished,45.0,105555.55555555556,none,passed,,within_fences
@@ -369,11 +377,13 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 1951684,Bole,Apartment,10500000,72.0,2.0,2.0,Unfurnished,36.0,145833.33333333334,none,passed,,within_fences
 1951768,Bole,Apartment,20000000,192.0,4.0,3.0,Unfurnished,48.0,104166.66666666667,none,passed,,within_fences
 1958683,Bole,Apartment,16824356,209.0,2.0,2.0,Furnished,104.5,80499.31100478469,none,passed,,within_fences
+1958993,Bole,Apartment,39999000,238.0,4.0,4.0,Unfurnished,59.5,168063.02521008404,none,passed,,within_fences
 1959719,Bole,Apartment,13500000,136.0,2.0,2.0,Furnished,68.0,99264.70588235294,none,passed,,within_fences
 1959944,Yeka,Apartment,12489000,181.0,3.0,2.0,Unfurnished,60.333333333333336,69000.0,none,passed,,within_fences
 1965455,Bole,Apartment,25376000,136.0,2.0,2.0,Unfurnished,68.0,186588.23529411765,none,passed,,within_fences
 1976629,Bole,Apartment,9310000,98.0,2.0,2.0,Semi-Furnished,49.0,95000.0,none,passed,,within_fences
 1979811,Bole,Apartment,20000000,151.0,3.0,2.0,Unfurnished,50.333333333333336,132450.33112582783,none,passed,,within_fences
+1984550,Bole,Apartment,29999000,200.0,3.0,3.0,Unfurnished,66.66666666666667,149995.0,none,passed,,within_fences
 1985304,Bole,Apartment,20800000,167.0,2.0,2.0,Furnished,83.5,124550.89820359282,none,passed,,within_fences
 1988479,Yeka,Apartment,95000000,600.0,6.0,4.0,Furnished,100.0,158333.33333333334,none,4.7,,not_assessed
 1992748,Yeka,Apartment,12650000,126.0,3.0,2.0,Semi-Furnished,42.0,100396.8253968254,none,passed,,within_fences
@@ -428,6 +438,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 2107542,Yeka,Apartment,1000000,145.0,4.0,2.0,Unfurnished,36.25,6896.551724137931,"4.1, 4.5",4.1,,not_assessed
 2109911,Bole,Apartment,9000000,101.0,2.0,2.0,Semi-Furnished,50.5,89108.91089108911,none,passed,,within_fences
 2112009,Bole,Apartment,15500000,115.0,3.0,2.0,Furnished,38.333333333333336,134782.60869565216,none,passed,,within_fences
+2112021,Bole,Apartment,15500000,115.0,3.0,2.0,Furnished,38.333333333333336,134782.60869565216,none,passed,,within_fences
 2112029,Bole,Apartment,110000000,300.0,20.0,20.0,Unfurnished,15.0,366666.6666666667,"4.3, 4.5",4.3,,not_assessed
 2118490,Yeka,Apartment,26000000,250.0,4.0,3.0,Furnished,62.5,104000.0,none,4.7,,not_assessed
 2120947,Bole,Apartment,25000000,141.0,3.0,2.0,Unfurnished,47.0,177304.96453900708,none,passed,,within_fences
@@ -504,6 +515,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 2242833,Yeka,Apartment,35000000,1000.0,6.0,4.0,Semi-Furnished,166.66666666666666,35000.0,"4.2, 4.4, 4.5",4.2,,not_assessed
 2246266,Bole,Apartment,8800000,100.0,2.0,2.0,Furnished,50.0,88000.0,none,passed,,within_fences
 2250234,Bole,Apartment,10000000,144.0,3.0,2.0,Semi-Furnished,48.0,69444.44444444444,none,passed,,within_fences
+2252310,Bole,Apartment,12000000,168.0,3.0,2.0,Furnished,56.0,71428.57142857143,none,passed,,within_fences
 2255573,Bole,Penthouse,36000000,150.0,3.0,3.0,Furnished,50.0,240000.0,none,4.7,,not_assessed
 2256020,Bole,Apartment,9000000,103.0,2.0,2.0,Furnished,51.5,87378.64077669903,none,passed,,within_fences
 2262192,Yeka,Duplex,73000000,215.0,8.0,7.0,Furnished,26.875,339534.88372093026,4.3,4.3,,not_assessed
@@ -521,10 +533,10 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 2298975,Bole,Apartment,8652600,75.0,2.0,2.0,Semi-Furnished,37.5,115368.0,none,passed,,within_fences
 2301870,Yeka,Penthouse,17000000,150.0,5.0,3.0,Furnished,30.0,113333.33333333333,none,passed,,within_fences
 2306412,Yeka,Apartment,11000000,110.0,3.0,2.0,Furnished,36.666666666666664,100000.0,none,passed,,within_fences
-2309371,Bole,Apartment,27000000,220.0,3.0,2.0,Unfurnished,73.33333333333333,122727.27272727272,none,passed,,within_fences
 2309838,Yeka,Apartment,8000000,115.0,2.0,2.0,Furnished,57.5,69565.21739130435,none,passed,,within_fences
 2313740,Bole,Apartment,16000000,205.0,3.0,2.0,Unfurnished,68.33333333333333,78048.78048780488,none,passed,,within_fences
 2318934,Yeka,Apartment,8200000,115.0,3.0,2.0,Furnished,38.333333333333336,71304.34782608696,none,passed,,within_fences
+2319055,Yeka,Apartment,11500000,210.0,3.0,2.0,Furnished,70.0,54761.90476190476,none,passed,,within_fences
 2319697,Bole,Duplex,40499000,320.0,4.0,3.0,Furnished,80.0,126559.375,none,passed,,area_sqm
 2319866,Bole,Apartment,26000000,160.0,2.0,2.0,Furnished,80.0,162500.0,none,passed,,within_fences
 2326164,Bole,Apartment,25000000,160.0,2.0,2.0,Semi-Furnished,80.0,156250.0,none,passed,,within_fences
@@ -541,6 +553,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 2338182,Bole,Apartment,24999999,137.0,3.0,2.0,Furnished,45.666666666666664,182481.74452554746,none,passed,,within_fences
 2338481,Bole,Apartment,26999999,189.0,3.0,3.0,Furnished,63.0,142857.13756613756,none,passed,,within_fences
 2338498,Bole,Apartment,17499000,123.0,3.0,2.0,Unfurnished,41.0,142268.29268292684,none,passed,,within_fences
+2338544,Bole,Apartment,23999000,174.0,3.0,2.0,Furnished,58.0,137925.28735632185,none,passed,,within_fences
 2349185,Yeka,Apartment,4000000,110.0,3.0,2.0,Furnished,36.666666666666664,36363.63636363636,4.5,4.5,,not_assessed
 2349564,Yeka,Apartment,14000000,126.0,3.0,2.0,Furnished,42.0,111111.11111111111,none,passed,,within_fences
 2351419,Bole,Apartment,9000000,72.0,2.0,2.0,Unfurnished,36.0,125000.0,none,passed,,within_fences
@@ -549,12 +562,12 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 2361876,Bole,Apartment,12600000,110.0,2.0,2.0,Furnished,55.0,114545.45454545454,none,passed,,within_fences
 2365308,Bole,Apartment,22000000,132.0,3.0,3.0,Furnished,44.0,166666.66666666666,none,passed,,within_fences
 2368298,Bole,Apartment,10000000,94.0,3.0,2.0,Furnished,31.333333333333332,106382.97872340426,none,passed,,within_fences
+2370127,Bole,Apartment,30000000,200.0,3.0,3.0,Furnished,66.66666666666667,150000.0,none,passed,,within_fences
 2371561,Yeka,Apartment,13000000,180.0,3.0,2.0,Furnished,60.0,72222.22222222222,none,passed,,within_fences
 2371806,Bole,Apartment,15000000,180.0,3.0,2.0,Furnished,60.0,83333.33333333333,none,passed,,within_fences
 2373368,Bole,Apartment,18000000,130.0,3.0,2.0,Furnished,43.333333333333336,138461.53846153847,none,passed,,within_fences
 2375100,Yeka,Apartment,4600000,54.0,1.0,2.0,Semi-Furnished,54.0,85185.18518518518,none,passed,,within_fences
 2380290,Bole,Apartment,6222000,61.0,1.0,1.0,Unfurnished,61.0,102000.0,none,passed,,within_fences
-2386407,Bole,Apartment,7500000,40.0,1.0,1.0,Semi-Furnished,40.0,187500.0,none,passed,,within_fences
 2390551,Bole,Apartment,13500000,120.0,3.0,2.0,Furnished,40.0,112500.0,none,passed,,within_fences
 2391076,Bole,Apartment,27000000,162.0,3.0,2.0,Furnished,54.0,166666.66666666666,none,passed,,within_fences
 2394109,Yeka,Apartment,11000000,115.0,3.0,2.0,Furnished,38.333333333333336,95652.17391304347,none,passed,,within_fences
@@ -599,6 +612,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 2460679,Bole,Apartment,7000000,116.0,2.0,2.0,Furnished,58.0,60344.8275862069,none,passed,,within_fences
 2461489,Bole,Apartment,36000000,117.0,3.0,2.0,Unfurnished,39.0,307692.3076923077,none,passed,,price_per_sqm
 2461675,Bole,Apartment,22499000,145.0,2.0,2.0,Furnished,72.5,155165.5172413793,none,passed,,within_fences
+2461685,Bole,Apartment,64999000,450.0,3.0,5.0,Unfurnished,150.0,144442.22222222222,none,passed,,"price_etb, area_sqm"
 2463892,Yeka,Apartment,13000000,126.0,3.0,3.0,Unfurnished,42.0,103174.60317460318,none,passed,,within_fences
 2464850,Bole,Apartment,17500000,170.0,4.0,3.0,Furnished,42.5,102941.17647058824,none,passed,,within_fences
 2471655,Yeka,Apartment,11500000,115.0,3.0,2.0,Furnished,38.333333333333336,100000.0,none,passed,,within_fences
@@ -612,12 +626,15 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 2481315,Bole,Apartment,25000000,180.0,2.0,2.0,Furnished,90.0,138888.88888888888,none,passed,,within_fences
 2482962,Bole,Apartment,13000000,150.0,3.0,2.0,Furnished,50.0,86666.66666666667,none,passed,,within_fences
 2489639,Bole,Apartment,6050000,153.0,3.0,3.0,Semi-Furnished,51.0,39542.48366013072,4.5,4.5,,not_assessed
+2490927,Bole,Apartment,9100000,121.0,2.0,3.0,Semi-Furnished,60.5,75206.61157024793,none,passed,,within_fences
 2493261,Bole,Apartment,13999999,140.0,2.0,2.0,Unfurnished,70.0,99999.99285714286,none,passed,,within_fences
+2494633,Bole,Apartment,15300000,105.0,2.0,2.0,Furnished,52.5,145714.2857142857,none,passed,,within_fences
 2501584,Bole,Apartment,13999999,140.0,2.0,2.0,Unfurnished,70.0,99999.99285714286,none,passed,,within_fences
 2505277,Bole,Apartment,17000000,153.0,3.0,3.0,Semi-Furnished,51.0,111111.11111111111,none,passed,,within_fences
 2507872,Yeka,Apartment,12000000,125.0,2.0,2.0,Furnished,62.5,96000.0,none,passed,,within_fences
 2509221,Bole,Apartment,18999999,105.0,2.0,2.0,Furnished,52.5,180952.37142857144,none,passed,,within_fences
 2509310,Bole,Apartment,3780000,123.0,3.0,3.0,Furnished,41.0,30731.70731707317,4.5,4.5,,not_assessed
+2511664,Bole,Apartment,20000000,105.0,2.0,2.0,Furnished,52.5,190476.19047619047,none,passed,,within_fences
 2512541,Bole,Apartment,100000000,200.0,10.0,8.0,Unfurnished,20.0,500000.0,"4.3, 4.5",4.3,,not_assessed
 2513305,Yeka,Apartment,6300000,68.0,2.0,1.0,Unfurnished,34.0,92647.05882352941,none,4.8,,not_assessed
 2513540,Bole,Apartment,12000000,124.0,2.0,3.0,Semi-Furnished,62.0,96774.19354838709,none,passed,,within_fences
@@ -641,6 +658,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 2532210,Yeka,Apartment,17500000,116.0,3.0,2.0,Furnished,38.666666666666664,150862.06896551725,none,passed,,within_fences
 2532532,Bole,Apartment,17000000,151.0,3.0,3.0,Unfurnished,50.333333333333336,112582.78145695364,none,passed,,within_fences
 2532980,Bole,Apartment,60000000,450.0,10.0,10.0,Unfurnished,45.0,133333.33333333334,4.3,4.3,,not_assessed
+2537599,Bole,Apartment,15399000,105.0,2.0,2.0,Furnished,52.5,146657.14285714287,none,passed,,within_fences
 2540276,Bole,Apartment,73000000,180.0,5.0,5.0,Unfurnished,36.0,405555.55555555556,4.5,4.5,,not_assessed
 2551213,Bole,Apartment,18000000,160.0,3.0,3.0,Unfurnished,53.333333333333336,112500.0,none,passed,,within_fences
 2558359,Bole,Apartment,24999999,236.0,3.0,3.0,Furnished,78.66666666666667,105932.19915254238,none,passed,,within_fences
@@ -659,6 +677,9 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 2589448,Bole,Apartment,12000000,11.0,3.0,2.0,Furnished,3.6666666666666665,1090909.0909090908,"4.2, 4.4, 4.5",4.2,,not_assessed
 2592372,Yeka,Apartment,15000000,116.0,3.0,2.0,Semi-Furnished,38.666666666666664,129310.3448275862,none,passed,,within_fences
 2597304,Yeka,Apartment,12000000,170.0,3.0,2.0,Unfurnished,56.666666666666664,70588.23529411765,none,passed,,within_fences
+2598343,Yeka,Apartment,9700000,115.0,3.0,2.0,Unfurnished,38.333333333333336,84347.82608695653,none,passed,,within_fences
+2599521,Bole,Apartment,15400000,105.0,2.0,2.0,Unfurnished,52.5,146666.66666666666,none,passed,,within_fences
+2599646,Bole,Apartment,15399000,105.0,2.0,2.0,Furnished,52.5,146657.14285714287,none,passed,,within_fences
 2599924,Bole,Apartment,13999999,140.0,2.0,2.0,Unfurnished,70.0,99999.99285714286,none,passed,,within_fences
 2599965,Bole,Apartment,15499000,151.0,3.0,3.0,Unfurnished,50.333333333333336,102642.38410596027,none,passed,,within_fences
 2599981,Bole,Apartment,25999999,165.0,3.0,3.0,Unfurnished,55.0,157575.75151515153,none,passed,,within_fences
@@ -684,10 +705,13 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 2628496,Bole,Apartment,26999999,168.0,3.0,3.0,Unfurnished,56.0,160714.27976190476,none,passed,,within_fences
 2629385,Yeka,Apartment,13500000,151.0,3.0,2.0,Unfurnished,50.333333333333336,89403.97350993377,none,passed,,within_fences
 2630485,Yeka,Apartment,12500000,120.0,3.0,2.0,Furnished,40.0,104166.66666666667,none,passed,,within_fences
+2631405,Bole,Duplex,39999999,350.0,3.0,5.0,Furnished,116.66666666666667,114285.71142857143,none,passed,,area_sqm
+2631420,Bole,Duplex,64999000,450.0,3.0,5.0,Unfurnished,150.0,144442.22222222222,none,passed,,"price_etb, area_sqm"
 2631429,Bole,Duplex,33999000,280.0,3.0,4.0,Unfurnished,93.33333333333333,121425.0,none,passed,,area_sqm
 2636888,Bole,Apartment,13000000,119.0,2.0,2.0,Semi-Furnished,59.5,109243.6974789916,none,passed,,within_fences
 2638390,Bole,Apartment,9999999,93.0,1.0,1.0,Unfurnished,93.0,107526.87096774194,none,passed,,within_fences
 2638549,Bole,Apartment,24600000,123.0,2.0,2.0,Unfurnished,61.5,200000.0,none,passed,,within_fences
+2641077,Bole,Apartment,25000000,147.0,3.0,2.0,Unfurnished,49.0,170068.02721088435,none,passed,,within_fences
 2643016,Bole,Apartment,14000000,128.0,3.0,2.0,Furnished,42.666666666666664,109375.0,none,passed,,within_fences
 2645045,Bole,Apartment,38000000,290.0,3.0,2.0,Furnished,96.66666666666667,131034.4827586207,none,passed,,area_sqm
 2648049,Bole,Apartment,17999999,120.0,2.0,2.0,Unfurnished,60.0,149999.99166666667,none,passed,,within_fences
@@ -699,6 +723,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 2678660,Bole,Apartment,14000000,151.0,4.0,3.0,Semi-Furnished,37.75,92715.23178807947,none,passed,,within_fences
 2680679,Bole,Apartment,21800000,182.0,2.0,3.0,Unfurnished,91.0,119780.21978021978,none,passed,,within_fences
 2681575,Yeka,Apartment,24000000,174.0,4.0,3.0,Unfurnished,43.5,137931.0344827586,none,passed,,within_fences
+2685096,Bole,Apartment,21800000,182.0,2.0,2.0,Furnished,91.0,119780.21978021978,none,passed,,within_fences
 2691567,Bole,Apartment,20000000,100.0,2.0,1.0,Furnished,50.0,200000.0,none,passed,,within_fences
 2694186,Yeka,Apartment,15500000,146.0,3.0,2.0,Furnished,48.666666666666664,106164.38356164383,none,passed,,within_fences
 2694769,Bole,Apartment,13999999,100.0,2.0,1.0,Unfurnished,50.0,139999.99,none,passed,,within_fences
@@ -708,6 +733,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 2702488,Bole,Apartment,8000000,71.0,3.0,2.0,Furnished,23.666666666666668,112676.05633802817,none,passed,,within_fences
 2704576,Bole,Apartment,14500000,127.0,3.0,2.0,Furnished,42.333333333333336,114173.22834645669,none,passed,,within_fences
 2705269,Bole,Apartment,15000000,78.0,2.0,1.0,Semi-Furnished,39.0,192307.6923076923,none,passed,,within_fences
+2705302,Bole,Apartment,19000000,155.0,3.0,2.0,Furnished,51.666666666666664,122580.64516129032,none,passed,,within_fences
 2708844,Bole,Apartment,21999999,150.0,2.0,2.0,Unfurnished,75.0,146666.66,none,passed,,within_fences
 2709864,Bole,Apartment,36000000,175.0,3.0,3.0,Furnished,58.333333333333336,205714.2857142857,none,passed,,within_fences
 2713590,Yeka,Apartment,17500000,115.0,3.0,2.0,Furnished,38.333333333333336,152173.91304347827,none,passed,,within_fences
@@ -742,6 +768,8 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 2777336,Bole,Apartment,21000000,161.0,3.0,2.0,Unfurnished,53.666666666666664,130434.78260869565,none,passed,,within_fences
 2777462,Yeka,Apartment,25000000,140.0,3.0,3.0,Unfurnished,46.666666666666664,178571.42857142858,none,passed,,within_fences
 2777528,Bole,Apartment,42875000,247.0,3.0,4.0,Semi-Furnished,82.33333333333333,173582.995951417,none,passed,,price_etb
+2782864,Bole,Apartment,24650000,170.0,3.0,4.0,Furnished,56.666666666666664,145000.0,none,passed,,within_fences
+2782897,Bole,Apartment,24000000,169.0,3.0,4.0,Furnished,56.333333333333336,142011.83431952662,none,passed,,within_fences
 2787521,Bole,Apartment,18000000,113.0,2.0,2.0,Unfurnished,56.5,159292.0353982301,none,passed,,within_fences
 2787858,Bole,Apartment,8000000,74.0,2.0,2.0,Unfurnished,37.0,108108.1081081081,none,4.8,,not_assessed
 2787936,Bole,Apartment,8500000,84.0,2.0,2.0,Unfurnished,42.0,101190.47619047618,none,4.8,,not_assessed
@@ -764,6 +792,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 2835161,Bole,Apartment,21000000,150.0,3.0,3.0,Semi-Furnished,50.0,140000.0,none,passed,,within_fences
 2838133,Bole,Apartment,8480000,106.0,2.0,2.0,Semi-Furnished,53.0,80000.0,none,passed,,within_fences
 2838268,Bole,Apartment,16000000,151.0,3.0,3.0,Semi-Furnished,50.333333333333336,105960.26490066225,none,passed,,within_fences
+2839996,Bole,Apartment,18000000,105.0,2.0,2.0,Semi-Furnished,52.5,171428.57142857142,none,passed,,within_fences
 2840673,Bole,Apartment,6000000,58.0,2.0,2.0,Unfurnished,29.0,103448.27586206897,none,4.8,,not_assessed
 2840693,Bole,Apartment,10000000,105.0,3.0,3.0,Unfurnished,35.0,95238.09523809524,none,4.8,,not_assessed
 2840749,Bole,Apartment,8300000,72.0,3.0,3.0,Unfurnished,24.0,115277.77777777778,none,4.8,,not_assessed
@@ -825,14 +854,18 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 2918424,Bole,Apartment,16000000,128.0,2.0,2.0,Furnished,64.0,125000.0,none,passed,,within_fences
 2919293,Bole,Apartment,25000000,185.0,3.0,2.0,Semi-Furnished,61.666666666666664,135135.13513513515,none,passed,,within_fences
 2919396,Bole,Apartment,26000000,134.0,2.0,3.0,Semi-Furnished,67.0,194029.85074626867,none,passed,,within_fences
+2919556,Bole,Apartment,34000000,202.0,3.0,3.0,Semi-Furnished,67.33333333333333,168316.8316831683,none,passed,,within_fences
 2920399,Bole,Apartment,10500000,109.0,2.0,2.0,Semi-Furnished,54.5,96330.2752293578,none,passed,,within_fences
 2922064,Yeka,Apartment,15000000,143.0,3.0,2.0,Furnished,47.666666666666664,104895.1048951049,none,passed,,within_fences
 2922220,Bole,Apartment,16300000,128.0,2.0,2.0,Furnished,64.0,127343.75,none,passed,,within_fences
 2922236,Yeka,Apartment,22000000,199.0,3.0,4.0,Unfurnished,66.33333333333333,110552.76381909547,none,passed,,within_fences
 2922506,Bole,Apartment,29999999,130.0,3.0,3.0,Furnished,43.333333333333336,230769.22307692308,none,passed,,price_per_sqm
+2922715,Bole,Apartment,21000000,165.0,3.0,2.0,Furnished,55.0,127272.72727272728,none,passed,,within_fences
 2924785,Bole,Apartment,11000000,164.0,3.0,2.0,Semi-Furnished,54.666666666666664,67073.17073170732,none,passed,,within_fences
 2926194,Bole,Apartment,60000000,171.0,3.0,3.0,Semi-Furnished,57.0,350877.1929824561,4.5,4.5,,not_assessed
+2927447,Bole,Apartment,27000000,134.0,2.0,2.0,Semi-Furnished,67.0,201492.53731343284,none,passed,,within_fences
 2934576,Bole,Apartment,20000000,151.0,4.0,4.0,Semi-Furnished,37.75,132450.33112582783,none,passed,,within_fences
+2936038,Bole,Apartment,13500000,99.0,3.0,2.0,Unfurnished,33.0,136363.63636363635,none,passed,,within_fences
 2936227,Bole,Apartment,13999999,142.0,2.0,2.0,Unfurnished,71.0,98591.54225352113,none,passed,,within_fences
 2937084,Yeka,Apartment,11500000,115.0,3.0,2.0,Furnished,38.333333333333336,100000.0,none,passed,,within_fences
 2940052,Bole,Apartment,8400000,66.0,1.0,1.0,Semi-Furnished,66.0,127272.72727272728,none,passed,,within_fences
@@ -849,10 +882,11 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 2945212,Yeka,Apartment,11000000,126.0,3.0,2.0,Furnished,42.0,87301.58730158731,none,passed,,within_fences
 2945738,Bole,Apartment,35932550,194.0,3.0,3.0,Semi-Furnished,64.66666666666667,185219.3298969072,none,passed,,within_fences
 2946062,Bole,Apartment,19500000,105.0,2.0,2.0,Semi-Furnished,52.5,185714.2857142857,none,passed,,within_fences
+2947744,Bole,Apartment,29524150,159.0,2.0,2.0,Semi-Furnished,79.5,185686.4779874214,none,passed,,within_fences
 2948025,Bole,Apartment,16500000,151.0,3.0,2.0,Furnished,50.333333333333336,109271.52317880794,none,passed,,within_fences
-2948868,Bole,Apartment,6268000,63.0,1.0,1.0,Semi-Furnished,63.0,99492.06349206349,none,passed,,within_fences
 2948883,Bole,Apartment,6268000,63.0,1.0,1.0,Semi-Furnished,63.0,99492.06349206349,none,passed,,within_fences
 2950644,Bole,Apartment,10500000,109.0,2.0,2.0,Semi-Furnished,54.5,96330.2752293578,none,passed,,within_fences
+2955908,Bole,Apartment,300000000,550.0,20.0,19.0,Unfurnished,27.5,545454.5454545454,"4.3, 4.5",4.3,,not_assessed
 2958822,Bole,Apartment,11500000,115.0,3.0,2.0,Furnished,38.333333333333336,100000.0,none,passed,,within_fences
 2959971,Bole,Apartment,25999999,254.0,3.0,4.0,Unfurnished,84.66666666666667,102362.20078740157,none,passed,,within_fences
 2961338,Bole,Apartment,22999000,128.0,2.0,2.0,Unfurnished,64.0,179679.6875,none,passed,,within_fences
@@ -864,6 +898,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 2967399,Bole,Apartment,11000000,110.0,3.0,3.0,Semi-Furnished,36.666666666666664,100000.0,none,passed,,within_fences
 2968440,Bole,Apartment,12000000,108.0,2.0,1.0,Unfurnished,54.0,111111.11111111111,none,4.8,,not_assessed
 2969613,Bole,Apartment,18000000,151.0,3.0,2.0,Unfurnished,50.333333333333336,119205.29801324503,none,passed,,within_fences
+2972247,Bole,Apartment,10354000,81.0,1.0,2.0,Semi-Furnished,81.0,127827.16049382716,none,passed,,within_fences
 2973183,Bole,Apartment,11000000,154.0,3.0,2.0,Semi-Furnished,51.333333333333336,71428.57142857143,none,passed,,within_fences
 2973895,Bole,Apartment,18000000,168.0,3.0,3.0,Unfurnished,56.0,107142.85714285714,none,passed,,within_fences
 2977232,Bole,Apartment,24000000,187.0,3.0,3.0,Furnished,62.333333333333336,128342.2459893048,none,passed,,within_fences
@@ -882,6 +917,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 2986683,Bole,Apartment,37999999,256.0,3.0,3.0,Semi-Furnished,85.33333333333333,148437.49609375,none,passed,,within_fences
 2988863,Bole,Apartment,6500000,65.0,2.0,2.0,Semi-Furnished,32.5,100000.0,none,passed,,within_fences
 2991594,Bole,Apartment,35500000,253.0,3.0,4.0,Semi-Furnished,84.33333333333333,140316.20553359683,none,passed,,within_fences
+2991793,Bole,Apartment,42000000,197.0,3.0,3.0,Semi-Furnished,65.66666666666667,213197.96954314722,none,passed,,price_etb
 2991811,Bole,Apartment,19000000,151.0,3.0,3.0,Semi-Furnished,50.333333333333336,125827.81456953642,none,passed,,within_fences
 2991822,Yeka,Apartment,20000000,165.0,4.0,3.0,Furnished,41.25,121212.12121212122,none,passed,,within_fences
 2992350,Bole,Apartment,40000000,236.0,3.0,4.0,Semi-Furnished,78.66666666666667,169491.5254237288,none,passed,,within_fences
@@ -976,6 +1012,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3095964,Bole,Apartment,21420000,204.0,3.0,2.0,Semi-Furnished,68.0,105000.0,none,passed,,within_fences
 3096976,Bole,Apartment,10500000,72.0,2.0,2.0,Semi-Furnished,36.0,145833.33333333334,none,passed,,within_fences
 3097415,Yeka,Apartment,16200000,118.0,3.0,2.0,Furnished,39.333333333333336,137288.13559322033,none,passed,,within_fences
+3098740,Bole,Apartment,31999000,162.0,3.0,2.0,Semi-Furnished,54.0,197524.6913580247,none,passed,,within_fences
 3099092,Bole,Apartment,15000000,115.0,3.0,2.0,Semi-Furnished,38.333333333333336,130434.78260869565,none,passed,,within_fences
 3100196,Bole,Apartment,14000000,115.0,3.0,2.0,Furnished,38.333333333333336,121739.13043478261,none,passed,,within_fences
 3101988,Yeka,Apartment,11500000,115.0,3.0,2.0,Furnished,38.333333333333336,100000.0,none,passed,,within_fences
@@ -1009,6 +1046,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3140502,Bole,Apartment,17500000,196.0,3.0,3.0,Semi-Furnished,65.33333333333333,89285.71428571429,none,passed,,within_fences
 3141038,Bole,Apartment,400000000,400.0,20.0,20.0,Unfurnished,20.0,1000000.0,"4.3, 4.5",4.3,,not_assessed
 3141710,Bole,Apartment,22000000,187.0,3.0,2.0,Furnished,62.333333333333336,117647.05882352941,none,passed,,within_fences
+3143421,Bole,Apartment,55000000,279.0,4.0,4.0,Semi-Furnished,69.75,197132.6164874552,none,passed,,"price_etb, area_sqm"
 3144073,Yeka,Apartment,22470000,215.0,3.0,3.0,Semi-Furnished,71.66666666666667,104511.62790697675,none,passed,,within_fences
 3145002,Bole,Apartment,22000000,147.0,3.0,2.0,Unfurnished,49.0,149659.86394557822,none,passed,,within_fences
 3147654,Bole,Apartment,10000000,82.0,2.0,1.0,Unfurnished,41.0,121951.21951219512,none,passed,,within_fences
@@ -1057,6 +1095,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3202392,Bole,Apartment,11999999,92.0,2.0,2.0,Unfurnished,46.0,130434.77173913043,none,passed,,within_fences
 3202394,Bole,Apartment,19999000,177.0,3.0,3.0,Unfurnished,59.0,112988.70056497175,none,passed,,within_fences
 3203747,Bole,Apartment,13500000,154.0,2.0,2.0,Unfurnished,77.0,87662.33766233767,none,passed,,within_fences
+3204330,Bole,Apartment,31999000,161.0,3.0,2.0,Unfurnished,53.666666666666664,198751.55279503105,none,passed,,within_fences
 3205968,Yeka,Apartment,17220000,165.0,2.0,2.0,Semi-Furnished,82.5,104363.63636363637,none,passed,,within_fences
 3208458,Bole,Apartment,32000000,198.0,3.0,2.0,Furnished,66.0,161616.1616161616,none,passed,,within_fences
 3209794,Bole,Apartment,41000000,189.0,3.0,3.0,Furnished,63.0,216931.21693121694,none,passed,,within_fences
@@ -1066,7 +1105,9 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3215424,Bole,Apartment,25000000,226.0,3.0,3.0,Unfurnished,75.33333333333333,110619.46902654867,none,passed,,within_fences
 3217320,Bole,Apartment,26000000,176.0,3.0,2.0,Unfurnished,58.666666666666664,147727.27272727274,none,passed,,within_fences
 3218441,Bole,Apartment,11880000,99.0,1.0,1.0,Unfurnished,99.0,120000.0,none,passed,,within_fences
+3222206,Bole,Apartment,23500000,192.0,3.0,2.0,Semi-Furnished,64.0,122395.83333333333,none,passed,,within_fences
 3222407,Bole,Apartment,13900000,119.0,2.0,2.0,Semi-Furnished,59.5,116806.72268907563,none,passed,,within_fences
+3222726,Yeka,Apartment,16000000,105.0,3.0,2.0,Semi-Furnished,35.0,152380.95238095237,none,passed,,within_fences
 3224011,Bole,Apartment,14000000,88.0,2.0,2.0,Semi-Furnished,44.0,159090.9090909091,none,passed,,within_fences
 3224554,Bole,Apartment,24360000,203.0,3.0,3.0,Unfurnished,67.66666666666667,120000.0,none,passed,,within_fences
 3231661,Bole,Apartment,23000000,187.0,3.0,2.0,Semi-Furnished,62.333333333333336,122994.65240641711,none,passed,,within_fences
@@ -1086,6 +1127,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3250839,Bole,Apartment,8000000,66.0,1.0,1.0,Unfurnished,66.0,121212.12121212122,none,passed,,within_fences
 3251994,Bole,Duplex,59000000,279.0,4.0,4.0,Semi-Furnished,69.75,211469.5340501792,none,passed,,"price_etb, area_sqm"
 3252667,Yeka,Apartment,8300000,100.0,2.0,2.0,Semi-Furnished,50.0,83000.0,none,passed,,within_fences
+3253615,Bole,Apartment,14500000,86.0,2.0,2.0,Unfurnished,43.0,168604.6511627907,none,passed,,within_fences
 3256489,Yeka,Apartment,15000000,138.0,3.0,2.0,Semi-Furnished,46.0,108695.65217391304,none,passed,,within_fences
 3257290,Yeka,Apartment,12000000,96.0,3.0,2.0,Furnished,32.0,125000.0,none,passed,,within_fences
 3258853,Yeka,Apartment,21790000,205.0,3.0,2.0,Semi-Furnished,68.33333333333333,106292.68292682926,none,passed,,within_fences
@@ -1098,8 +1140,10 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3272216,Bole,Apartment,14000000,140.0,3.0,2.0,Unfurnished,46.666666666666664,100000.0,none,passed,,within_fences
 3272478,Bole,Apartment,15000000,140.0,2.0,2.0,Semi-Furnished,70.0,107142.85714285714,none,passed,,within_fences
 3272644,Yeka,Apartment,12500000,103.0,2.0,2.0,Furnished,51.5,121359.22330097087,none,passed,,within_fences
+3275367,Bole,Apartment,42999999,297.0,3.0,5.0,Furnished,99.0,144781.14141414143,none,passed,,"price_etb, area_sqm"
 3276178,Bole,Apartment,23000000,160.0,3.0,2.0,Furnished,53.333333333333336,143750.0,none,passed,,within_fences
 3276809,Bole,Apartment,33390000,168.0,3.0,3.0,Semi-Furnished,56.0,198750.0,none,passed,,within_fences
+3277287,Bole,Apartment,14741550,120.0,2.0,2.0,Furnished,60.0,122846.25,none,passed,,within_fences
 3279689,Bole,Apartment,78000000,700.0,16.0,12.0,Semi-Furnished,43.75,111428.57142857143,"4.2, 4.3",4.2,,not_assessed
 3279756,Bole,Apartment,30960000,172.0,3.0,4.0,Furnished,57.333333333333336,180000.0,none,passed,,within_fences
 3281176,Bole,Apartment,31729000,205.0,3.0,3.0,Furnished,68.33333333333333,154775.60975609755,none,passed,,within_fences
@@ -1109,6 +1153,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3283678,Yeka,Apartment,14000000,103.0,2.0,2.0,Furnished,51.5,135922.33009708737,none,passed,,within_fences
 3283934,Bole,Apartment,14999999,115.0,2.0,2.0,Unfurnished,57.5,130434.77391304348,none,passed,,within_fences
 3285758,Bole,Apartment,10000000,72.0,2.0,2.0,Furnished,36.0,138888.88888888888,none,passed,,within_fences
+3285907,Bole,Penthouse,59999000,450.0,3.0,5.0,Furnished,150.0,133331.11111111112,none,passed,,"price_etb, area_sqm"
 3285922,Bole,Apartment,19999000,165.0,3.0,2.0,Semi-Furnished,55.0,121206.06060606061,none,passed,,within_fences
 3286066,Bole,Apartment,20000000,165.0,3.0,2.0,Furnished,55.0,121212.12121212122,none,passed,,within_fences
 3286421,Bole,Apartment,16000000,165.0,3.0,2.0,Furnished,55.0,96969.69696969698,none,passed,,within_fences
@@ -1169,11 +1214,14 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3352180,Bole,Apartment,17000000,142.0,3.0,2.0,Furnished,47.333333333333336,119718.30985915494,none,passed,,within_fences
 3353461,Yeka,Apartment,7480000,93.0,2.0,2.0,Unfurnished,46.5,80430.10752688172,none,passed,,within_fences
 3356847,Yeka,Apartment,12500000,151.0,3.0,2.0,Furnished,50.333333333333336,82781.45695364238,none,passed,,within_fences
+3357734,Bole,Apartment,26999000,137.0,2.0,2.0,Unfurnished,68.5,197072.99270072993,none,passed,,within_fences
+3357750,Bole,Apartment,26999000,137.0,2.0,2.0,Unfurnished,68.5,197072.99270072993,none,passed,,within_fences
 3360204,Bole,Apartment,10900000,83.0,3.0,2.0,Furnished,27.666666666666668,131325.3012048193,none,4.8,,not_assessed
 3361139,Bole,Apartment,16500000,160.0,3.0,2.0,Furnished,53.333333333333336,103125.0,none,passed,,within_fences
 3362343,Bole,Apartment,9000000,98.0,2.0,2.0,Unfurnished,49.0,91836.73469387754,none,passed,,within_fences
 3362822,Bole,Apartment,38080000,235.0,3.0,3.0,Unfurnished,78.33333333333333,162042.55319148937,none,passed,,within_fences
 3363883,Bole,Apartment,13500000,160.0,2.0,3.0,Semi-Furnished,80.0,84375.0,none,passed,,within_fences
+3364031,Bole,Apartment,3640000,56.0,1.0,1.0,Semi-Furnished,56.0,65000.0,none,passed,,within_fences
 3364197,Bole,Apartment,38000000,290.0,3.0,3.0,Unfurnished,96.66666666666667,131034.4827586207,none,passed,,area_sqm
 3365952,Bole,Apartment,14500000,125.0,2.0,2.0,Furnished,62.5,116000.0,none,passed,,within_fences
 3366080,Yeka,Apartment,13000000,112.0,2.0,2.0,Furnished,56.0,116071.42857142857,none,passed,,within_fences
@@ -1182,11 +1230,15 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3369258,Bole,Apartment,1575000,150.0,3.0,3.0,Unfurnished,50.0,10500.0,4.5,4.5,,not_assessed
 3369272,Bole,Apartment,15000000,150.0,3.0,3.0,Unfurnished,50.0,100000.0,none,passed,,within_fences
 3370441,Bole,Apartment,11069000,146.0,3.0,2.0,Unfurnished,48.666666666666664,75815.06849315068,none,passed,,within_fences
+3370625,Bole,Apartment,24999000,182.0,2.0,2.0,Unfurnished,91.0,137357.14285714287,none,passed,,within_fences
+3370693,Bole,Apartment,24990000,182.0,2.0,2.0,Unfurnished,91.0,137307.6923076923,none,passed,,within_fences
 3373197,Bole,Apartment,5600000,72.0,2.0,1.0,Furnished,36.0,77777.77777777778,none,passed,,within_fences
 3373214,Bole,Apartment,17000000,122.0,3.0,2.0,Unfurnished,40.666666666666664,139344.26229508198,none,passed,,within_fences
 3373593,Yeka,Apartment,22470000,214.0,3.0,3.0,Semi-Furnished,71.33333333333333,105000.0,none,passed,,within_fences
 3376030,Bole,Apartment,47000000,240.0,4.0,3.0,Semi-Furnished,60.0,195833.33333333334,none,passed,,price_etb
+3376048,Bole,Apartment,3640000,56.0,1.0,1.0,Semi-Furnished,56.0,65000.0,none,passed,,within_fences
 3378049,Bole,Apartment,14300000,107.0,2.0,2.0,Semi-Furnished,53.5,133644.8598130841,none,passed,,within_fences
+3380241,Bole,Apartment,5000000,134.0,3.0,3.0,Semi-Furnished,44.666666666666664,37313.432835820895,4.5,4.5,,not_assessed
 3381054,Yeka,Apartment,12320000,154.0,3.0,2.0,Unfurnished,51.333333333333336,80000.0,none,passed,,within_fences
 3381684,Bole,Apartment,32000000,230.0,4.0,4.0,Furnished,57.5,139130.4347826087,none,passed,,within_fences
 3382123,Yeka,Apartment,23500000,151.0,3.0,3.0,Furnished,50.333333333333336,155629.13907284767,none,passed,,within_fences
@@ -1195,7 +1247,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3383404,Bole,Apartment,26000000,150.0,3.0,2.0,Unfurnished,50.0,173333.33333333334,none,passed,,within_fences
 3384373,Bole,Apartment,12600000,126.0,3.0,2.0,Unfurnished,42.0,100000.0,none,passed,,within_fences
 3384785,Bole,Apartment,18000000,158.0,3.0,2.0,Semi-Furnished,52.666666666666664,113924.0506329114,none,passed,,within_fences
-3387240,Bole,Apartment,34000000,261.0,3.0,3.0,Unfurnished,87.0,130268.19923371647,none,passed,,area_sqm
+3387240,Bole,Apartment,34000000,261.0,3.0,3.0,Unfurnished,87.0,130268.19923371647,none,passed,,within_fences
 3387339,Yeka,Apartment,14000000,137.0,3.0,2.0,Furnished,45.666666666666664,102189.78102189781,none,passed,,within_fences
 3387687,Bole,Apartment,14500000,135.0,2.0,2.0,Furnished,67.5,107407.4074074074,none,passed,,within_fences
 3387895,Bole,Apartment,27500000,137.0,3.0,2.0,Unfurnished,45.666666666666664,200729.92700729927,none,passed,,within_fences
@@ -1216,12 +1268,14 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3392587,Bole,Apartment,7200000,55.0,1.0,1.0,Semi-Furnished,55.0,130909.09090909091,none,passed,,within_fences
 3392962,Bole,Apartment,17000000,11.0,2.0,2.0,Furnished,5.5,1545454.5454545454,"4.2, 4.4, 4.5",4.2,,not_assessed
 3392982,Bole,Apartment,26300000,155.0,3.0,3.0,Furnished,51.666666666666664,169677.4193548387,none,passed,,within_fences
+3393040,Bole,Apartment,21000000,145.0,3.0,2.0,Furnished,48.333333333333336,144827.58620689655,none,passed,,within_fences
 3393940,Yeka,Apartment,24250000,157.0,2.0,2.0,Furnished,78.5,154458.59872611464,none,passed,,within_fences
 3397447,Yeka,Apartment,16856000,157.0,2.0,2.0,Furnished,78.5,107363.05732484076,none,passed,,within_fences
 3397509,Bole,Apartment,9870000,94.0,1.0,1.0,Semi-Furnished,94.0,105000.0,none,passed,,within_fences
 3397544,Bole,Apartment,40000000,189.0,3.0,3.0,Furnished,63.0,211640.21164021164,none,passed,,within_fences
 3397620,Bole,Apartment,16000000,97.0,2.0,2.0,Unfurnished,48.5,164948.45360824742,none,passed,,within_fences
 3397645,Bole,Apartment,13500000,102.0,2.0,2.0,Semi-Furnished,51.0,132352.9411764706,none,passed,,within_fences
+3397762,Yeka,Apartment,16000000,126.0,3.0,2.0,Furnished,42.0,126984.12698412698,none,passed,,within_fences
 3399555,Bole,Apartment,15999999,127.0,2.0,2.0,Unfurnished,63.5,125984.24409448818,none,passed,,within_fences
 3399591,Bole,Apartment,15999999,127.0,2.0,2.0,Unfurnished,63.5,125984.24409448818,none,passed,,within_fences
 3399679,Bole,Apartment,25410000,154.0,2.0,2.0,Unfurnished,77.0,165000.0,none,passed,,within_fences
@@ -1243,11 +1297,14 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3416623,Bole,Apartment,44999999,312.0,3.0,3.0,Unfurnished,104.0,144230.76602564103,none,passed,,"price_etb, area_sqm"
 3417077,Yeka,Apartment,8300000,55.0,2.0,1.0,Unfurnished,27.5,150909.0909090909,none,passed,,within_fences
 3418418,Bole,Apartment,14000000,93.0,2.0,2.0,Semi-Furnished,46.5,150537.63440860214,none,passed,,within_fences
+3418970,Yeka,Apartment,32400000,180.0,2.0,4.0,Furnished,90.0,180000.0,none,passed,,within_fences
 3421468,Bole,Apartment,27000000,123.0,2.0,2.0,Furnished,61.5,219512.19512195123,none,passed,,within_fences
 3421789,Bole,Apartment,28000000,162.0,3.0,3.0,Unfurnished,54.0,172839.5061728395,none,passed,,within_fences
 3421955,Bole,Apartment,27000000,197.0,3.0,3.0,Unfurnished,65.66666666666667,137055.8375634518,none,passed,,within_fences
+3422611,Bole,Apartment,3436939,31.0,2.0,2.0,Unfurnished,15.5,110869.0,none,passed,,within_fences
 3424168,Yeka,Apartment,6200000,70.0,1.0,2.0,Semi-Furnished,70.0,88571.42857142857,none,passed,,within_fences
 3424382,Bole,Apartment,25500000,162.0,3.0,3.0,Semi-Furnished,54.0,157407.40740740742,none,passed,,within_fences
+3425228,Bole,Apartment,33000000,162.0,3.0,2.0,Semi-Furnished,54.0,203703.7037037037,none,passed,,within_fences
 3425489,Bole,Apartment,23000000,150.0,3.0,2.0,Furnished,50.0,153333.33333333334,none,passed,,within_fences
 3428558,Bole,Apartment,26999000,224.0,3.0,3.0,Unfurnished,74.66666666666667,120531.25,none,passed,,within_fences
 3428563,Bole,Apartment,27999000,200.0,3.0,3.0,Unfurnished,66.66666666666667,139995.0,none,passed,,within_fences
@@ -1288,6 +1345,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3462264,Bole,Apartment,16052400,126.0,3.0,2.0,Unfurnished,42.0,127400.0,none,passed,,within_fences
 3462752,Yeka,Apartment,38000000,260.0,3.0,3.0,Furnished,86.66666666666667,146153.84615384616,none,passed,,"price_etb, area_sqm"
 3463589,Bole,Apartment,13600000,107.0,2.0,2.0,Unfurnished,53.5,127102.80373831776,none,passed,,within_fences
+3464900,Yeka,Apartment,13500000,115.0,3.0,2.0,Furnished,38.333333333333336,117391.30434782608,none,passed,,within_fences
 3466230,Yeka,Apartment,160000000,178.0,3.0,3.0,Semi-Furnished,59.333333333333336,898876.404494382,4.5,4.5,,not_assessed
 3466683,Yeka,Apartment,20000000,151.0,3.0,3.0,Furnished,50.333333333333336,132450.33112582783,none,passed,,within_fences
 3468845,Bole,Apartment,19000000,138.0,3.0,2.0,Furnished,46.0,137681.15942028986,none,passed,,within_fences
@@ -1307,6 +1365,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3478409,Bole,Apartment,12500000,73.0,2.0,1.0,Furnished,36.5,171232.87671232875,none,passed,,within_fences
 3479401,Bole,Apartment,21900000,214.0,4.0,4.0,Semi-Furnished,53.5,102336.44859813084,none,passed,,within_fences
 3479413,Bole,Apartment,14550000,144.0,3.0,3.0,Semi-Furnished,48.0,101041.66666666667,none,passed,,within_fences
+3480721,Bole,Apartment,27999000,173.0,3.0,2.0,Unfurnished,57.666666666666664,161843.93063583816,none,passed,,within_fences
 3482594,Bole,Apartment,13000000,115.0,2.0,2.0,Unfurnished,57.5,113043.47826086957,none,passed,,within_fences
 3482775,Bole,Apartment,33000000,230.0,3.0,4.0,Furnished,76.66666666666667,143478.26086956522,none,passed,,within_fences
 3482943,Yeka,Apartment,15000000,138.0,3.0,2.0,Furnished,46.0,108695.65217391304,none,passed,,within_fences
@@ -1330,6 +1389,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3499475,Bole,Apartment,10810000,94.0,1.0,1.0,Semi-Furnished,94.0,115000.0,none,passed,,within_fences
 3502311,Bole,Apartment,13000000,106.0,2.0,1.0,Furnished,53.0,122641.50943396226,none,4.8,,not_assessed
 3503229,Bole,Apartment,17000000,187.0,3.0,2.0,Unfurnished,62.333333333333336,90909.09090909091,none,passed,,within_fences
+3503259,Bole,Apartment,27999000,172.0,3.0,2.0,Unfurnished,57.333333333333336,162784.88372093023,none,passed,,within_fences
 3503269,Bole,Apartment,14999999,114.0,3.0,2.0,Unfurnished,38.0,131578.93859649124,none,passed,,within_fences
 3503987,Bole,Apartment,24999000,141.0,3.0,2.0,Furnished,47.0,177297.87234042553,none,passed,,within_fences
 3505210,Bole,Apartment,48000000,287.0,3.0,5.0,Furnished,95.66666666666667,167247.3867595819,none,passed,,"price_etb, area_sqm"
@@ -1337,9 +1397,12 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3506028,Bole,Apartment,15703500,105.0,2.0,2.0,Unfurnished,52.5,149557.14285714287,none,passed,,within_fences
 3506225,Yeka,Apartment,27000000,197.0,3.0,3.0,Furnished,65.66666666666667,137055.8375634518,none,passed,,within_fences
 3506711,Bole,Apartment,35000000,271.0,4.0,4.0,Semi-Furnished,67.75,129151.29151291512,none,passed,,area_sqm
+3507490,Bole,Apartment,14500000,94.0,2.0,1.0,Furnished,47.0,154255.31914893616,none,passed,,within_fences
 3508183,Bole,Apartment,13000000,94.0,2.0,2.0,Unfurnished,47.0,138297.87234042553,none,passed,,within_fences
+3510791,Bole,Apartment,16000000,94.0,2.0,1.0,Semi-Furnished,47.0,170212.7659574468,none,passed,,within_fences
 3511611,Bole,Apartment,28000000,205.0,4.0,4.0,Furnished,51.25,136585.36585365853,none,passed,,within_fences
 3512608,Bole,Apartment,22000000,156.0,2.0,2.0,Furnished,78.0,141025.64102564103,none,passed,,within_fences
+3514411,Yeka,Apartment,16000000,140.0,2.0,3.0,Furnished,70.0,114285.71428571429,none,passed,,within_fences
 3514448,Yeka,Apartment,19500000,151.0,3.0,2.0,Furnished,50.333333333333336,129139.07284768212,none,passed,,within_fences
 3516017,Bole,Apartment,35000000,205.0,4.0,1.0,Furnished,51.25,170731.70731707316,none,passed,,within_fences
 3516959,Yeka,Duplex,28000000,201.0,3.0,3.0,Furnished,67.0,139303.48258706467,none,passed,,within_fences
@@ -1347,6 +1410,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3517070,Bole,Apartment,36815000,199.0,3.0,2.0,Furnished,66.33333333333333,185000.0,none,passed,,within_fences
 3518893,Bole,Apartment,26500000,162.0,3.0,2.0,Unfurnished,54.0,163580.24691358025,none,passed,,within_fences
 3518974,Bole,Apartment,15000000,72.0,2.0,1.0,Furnished,36.0,208333.33333333334,none,passed,,within_fences
+3519788,Bole,Apartment,100000000,220.0,3.0,4.0,Unfurnished,73.33333333333333,454545.45454545453,4.5,4.5,,not_assessed
 3519966,Bole,Apartment,19800000,132.0,2.0,2.0,Semi-Furnished,66.0,150000.0,none,passed,,within_fences
 3520472,Bole,Duplex,39999999,200.0,3.0,3.0,Furnished,66.66666666666667,199999.995,none,passed,,within_fences
 3521610,Bole,Apartment,35000000,200.0,3.0,3.0,Unfurnished,66.66666666666667,175000.0,none,passed,,within_fences
@@ -1355,11 +1419,13 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3522761,Yeka,Apartment,14000000,115.0,3.0,1.0,Furnished,38.333333333333336,121739.13043478261,none,passed,,within_fences
 3524515,Bole,Apartment,15000000,138.0,3.0,2.0,Furnished,46.0,108695.65217391304,none,passed,,within_fences
 3525132,Bole,Apartment,16000000,144.0,2.0,2.0,Semi-Furnished,72.0,111111.11111111111,none,passed,,within_fences
+3526286,Bole,Apartment,75000000,400.0,4.0,3.0,Furnished,100.0,187500.0,none,passed,,"price_etb, area_sqm"
 3526904,Bole,Apartment,38000000,275.0,3.0,2.0,Unfurnished,91.66666666666667,138181.81818181818,none,passed,,area_sqm
 3527112,Yeka,Apartment,17000000,187.0,3.0,3.0,Furnished,62.333333333333336,90909.09090909091,none,passed,,within_fences
 3528115,Yeka,Apartment,25000000,172.0,3.0,3.0,Unfurnished,57.333333333333336,145348.83720930232,none,passed,,within_fences
 3528339,Bole,Apartment,14260000,124.0,2.0,2.0,Unfurnished,62.0,115000.0,none,passed,,within_fences
 3528878,Bole,Apartment,15950000,145.0,2.0,2.0,Semi-Furnished,72.5,110000.0,none,passed,,within_fences
+3528892,Bole,Apartment,24570000,182.0,3.0,2.0,Semi-Furnished,60.666666666666664,135000.0,none,passed,,within_fences
 3530006,Yeka,Apartment,21000000,151.0,4.0,1.0,Furnished,37.75,139072.8476821192,none,passed,,within_fences
 3530123,Bole,Apartment,11600000,93.0,1.0,1.0,Unfurnished,93.0,124731.18279569893,none,passed,,within_fences
 3530384,Yeka,Apartment,21000000,151.0,4.0,1.0,Furnished,37.75,139072.8476821192,none,passed,,within_fences
@@ -1386,11 +1452,13 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3544850,Bole,Apartment,26999000,197.0,3.0,3.0,Unfurnished,65.66666666666667,137050.7614213198,none,passed,,within_fences
 3545967,Bole,Apartment,35000000,206.0,3.0,3.0,Unfurnished,68.66666666666667,169902.91262135922,none,passed,,within_fences
 3546609,Bole,Apartment,9072500,95.0,1.0,1.0,Unfurnished,95.0,95500.0,none,passed,,within_fences
+3546613,Yeka,Apartment,31941000,180.0,3.0,2.0,Furnished,60.0,177450.0,none,passed,,within_fences
 3546831,Yeka,Apartment,85000000,528.0,5.0,4.0,Unfurnished,105.6,160984.84848484848,none,passed,,"price_etb, area_sqm"
 3547269,Yeka,Apartment,25000000,258.0,4.0,3.0,Unfurnished,64.5,96899.22480620156,none,passed,,area_sqm
 3553524,Yeka,Apartment,11000000,64.0,1.0,1.0,Furnished,64.0,171875.0,none,passed,,within_fences
 3553618,Bole,Apartment,24178000,157.0,2.0,2.0,Unfurnished,78.5,154000.0,none,passed,,within_fences
 3554257,Bole,Apartment,24999000,174.0,3.0,2.0,Unfurnished,58.0,143672.41379310345,none,passed,,within_fences
+3554446,Yeka,Apartment,38000000,290.0,4.0,4.0,Furnished,72.5,131034.4827586207,none,passed,,"price_etb, area_sqm"
 3554730,Bole,Apartment,38000000,290.0,4.0,4.0,Unfurnished,72.5,131034.4827586207,none,passed,,area_sqm
 3555841,Bole,Apartment,25500000,215.0,4.0,3.0,Furnished,53.75,118604.6511627907,none,passed,,within_fences
 3557380,Bole,Apartment,18500000,119.0,2.0,2.0,Furnished,59.5,155462.1848739496,none,passed,,within_fences
@@ -1398,6 +1466,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3558758,Yeka,Apartment,16000000,94.0,2.0,2.0,Furnished,47.0,170212.7659574468,none,passed,,within_fences
 3559693,Bole,Duplex,39000000,200.0,7.0,4.0,Furnished,28.571428571428573,195000.0,4.3,4.3,,not_assessed
 3560738,Yeka,Apartment,3840000,39.0,1.0,1.0,Semi-Furnished,39.0,98461.53846153847,none,passed,,within_fences
+3560774,Bole,Apartment,34500000,231.0,3.0,3.0,Furnished,77.0,149350.64935064936,none,passed,,within_fences
 3563816,Yeka,Penthouse,110000000,500.0,8.0,6.0,Furnished,62.5,220000.0,4.3,4.3,,not_assessed
 3565695,Bole,Duplex,180000000,700.0,11.0,9.0,Furnished,63.63636363636363,257142.85714285713,"4.2, 4.3",4.2,,not_assessed
 3566104,Bole,Duplex,400000000,500.0,20.0,20.0,Unfurnished,25.0,800000.0,"4.3, 4.5",4.3,,not_assessed
@@ -1416,6 +1485,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3581322,Bole,Apartment,15000000,180.0,3.0,2.0,Semi-Furnished,60.0,83333.33333333333,none,passed,,within_fences
 3582463,Bole,Apartment,19320000,147.0,2.0,2.0,Semi-Furnished,73.5,131428.57142857142,none,passed,,within_fences
 3582722,Bole,Apartment,37000000,190.0,3.0,3.0,Unfurnished,63.333333333333336,194736.84210526315,none,passed,,within_fences
+3583003,Yeka,Apartment,8915455,80.0,3.0,2.0,Semi-Furnished,26.666666666666668,111443.1875,none,passed,,within_fences
 3583641,Yeka,Apartment,18000000,141.0,3.0,2.0,Furnished,47.0,127659.5744680851,none,passed,,within_fences
 3585310,Bole,Apartment,23750000,190.0,4.0,3.0,Unfurnished,47.5,125000.0,none,passed,,within_fences
 3592807,Bole,Apartment,6069000,102.0,2.0,2.0,Semi-Furnished,51.0,59500.0,none,passed,,within_fences
@@ -1443,6 +1513,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3603232,Bole,Duplex,150000000,250.0,15.0,15.0,Furnished,16.666666666666668,600000.0,"4.3, 4.5",4.3,,not_assessed
 3603626,Bole,Apartment,9999999,155.0,2.0,2.0,Semi-Furnished,77.5,64516.12258064516,none,passed,,within_fences
 3603637,Bole,Apartment,12000000,105.0,2.0,2.0,Semi-Furnished,52.5,114285.71428571429,none,passed,,within_fences
+3604245,Yeka,Apartment,9400000,104.0,2.0,2.0,Unfurnished,52.0,90384.61538461539,none,passed,,within_fences
 3604543,Bole,Apartment,5100000,55.0,1.0,1.0,Furnished,55.0,92727.27272727272,none,passed,,within_fences
 3605038,Bole,Apartment,26000000,161.0,3.0,2.0,Semi-Furnished,53.666666666666664,161490.68322981367,none,passed,,within_fences
 3605449,Bole,Apartment,35500000,208.0,3.0,3.0,Semi-Furnished,69.33333333333333,170673.07692307694,none,passed,,within_fences
@@ -1463,6 +1534,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3610709,Bole,Apartment,180000000,600.0,10.0,10.0,Semi-Furnished,60.0,300000.0,4.3,4.3,,not_assessed
 3612140,Yeka,Apartment,18500000,170.0,3.0,2.0,Furnished,56.666666666666664,108823.5294117647,none,passed,,within_fences
 3612373,Yeka,Apartment,16500000,160.0,3.0,2.0,Unfurnished,53.333333333333336,103125.0,none,passed,,within_fences
+3613553,Bole,Apartment,45000000,234.0,3.0,3.0,Semi-Furnished,78.0,192307.6923076923,none,passed,,price_etb
 3615087,Bole,Apartment,20000000,100.0,3.0,2.0,Unfurnished,33.333333333333336,200000.0,none,passed,,within_fences
 3615338,Bole,Apartment,36000000,199.0,3.0,3.0,Unfurnished,66.33333333333333,180904.52261306532,none,passed,,within_fences
 3615685,Bole,Apartment,16000000,210.0,5.0,3.0,Semi-Furnished,42.0,76190.47619047618,none,passed,,within_fences
@@ -1478,6 +1550,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3618651,Yeka,Apartment,12320000,154.0,3.0,3.0,Semi-Furnished,51.333333333333336,80000.0,none,passed,,within_fences
 3618728,Bole,Apartment,15950000,150.0,3.0,3.0,Semi-Furnished,50.0,106333.33333333333,none,passed,,within_fences
 3619009,Bole,Apartment,18000000,160.0,3.0,2.0,Semi-Furnished,53.333333333333336,112500.0,none,passed,,within_fences
+3619051,Bole,Apartment,22900000,153.0,3.0,2.0,Unfurnished,51.0,149673.2026143791,none,passed,,within_fences
 3619081,Bole,Apartment,34712716,217.0,4.0,4.0,Semi-Furnished,54.25,159966.4331797235,none,passed,,within_fences
 3619106,Bole,Apartment,9200000,80.0,1.0,2.0,Semi-Furnished,80.0,115000.0,none,passed,,within_fences
 3619112,Yeka,Apartment,15000000,134.0,3.0,2.0,Semi-Furnished,44.666666666666664,111940.29850746269,none,passed,,within_fences
@@ -1517,6 +1590,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3630512,Yeka,Apartment,15000000,105.0,3.0,2.0,Furnished,35.0,142857.14285714287,none,passed,,within_fences
 3631727,Bole,Duplex,20000000,280.0,3.0,2.0,Semi-Furnished,93.33333333333333,71428.57142857143,none,passed,,area_sqm
 3632177,Bole,Apartment,43000000,221.0,3.0,2.0,Furnished,73.66666666666667,194570.13574660633,none,passed,,price_etb
+3632438,Yeka,Apartment,7700000,70.0,1.0,2.0,Semi-Furnished,70.0,110000.0,none,passed,,within_fences
 3632550,Bole,Apartment,19000000,164.0,2.0,2.0,Semi-Furnished,82.0,115853.65853658537,none,passed,,within_fences
 3633940,Bole,Apartment,16000000,153.0,2.0,2.0,Semi-Furnished,76.5,104575.1633986928,none,passed,,within_fences
 3634336,Bole,Apartment,28499000,190.0,3.0,3.0,Unfurnished,63.333333333333336,149994.73684210525,none,passed,,within_fences
@@ -1551,6 +1625,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3646189,Bole,Apartment,15000000,165.0,4.0,2.0,Semi-Furnished,41.25,90909.09090909091,none,passed,,within_fences
 3646531,Yeka,Apartment,15500000,150.0,3.0,2.0,Furnished,50.0,103333.33333333333,none,passed,,within_fences
 3647216,Bole,Apartment,150000,110.0,3.0,3.0,Furnished,36.666666666666664,1363.6363636363637,"4.1, 4.5",4.1,,not_assessed
+3647739,Bole,Apartment,26100000,177.0,3.0,2.0,Semi-Furnished,59.0,147457.62711864407,none,passed,,within_fences
 3647983,Bole,Apartment,25000000,147.0,3.0,2.0,Furnished,49.0,170068.02721088435,none,passed,,within_fences
 3648112,Bole,Apartment,18500000,160.0,3.0,3.0,Furnished,53.333333333333336,115625.0,none,passed,,within_fences
 3648634,Bole,Apartment,20000000,185.0,3.0,3.0,Unfurnished,61.666666666666664,108108.1081081081,none,passed,,within_fences
@@ -1579,6 +1654,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3653999,Bole,Apartment,3294000,120.0,2.0,1.0,Semi-Furnished,60.0,27450.0,4.5,4.5,,not_assessed
 3654145,Bole,Apartment,18000000,147.0,3.0,2.0,Furnished,49.0,122448.97959183673,none,passed,,within_fences
 3654351,Bole,Apartment,13500000,107.0,2.0,2.0,Unfurnished,53.5,126168.22429906542,none,passed,,within_fences
+3654575,Bole,Apartment,27000000,250.0,3.0,3.0,Furnished,83.33333333333333,108000.0,none,passed,,within_fences
 3654632,Bole,Apartment,17000000,160.0,3.0,2.0,Furnished,53.333333333333336,106250.0,none,passed,,within_fences
 3654779,Bole,Apartment,9800000,89.0,2.0,2.0,Furnished,44.5,110112.3595505618,none,passed,,within_fences
 3655297,Bole,Apartment,17420000,152.0,2.0,2.0,Semi-Furnished,76.0,114605.26315789473,none,passed,,within_fences
@@ -1647,8 +1723,10 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3676776,Bole,Apartment,24999000,162.0,3.0,2.0,Unfurnished,54.0,154314.8148148148,none,passed,,within_fences
 3676858,Bole,Apartment,16000000,135.0,3.0,2.0,Unfurnished,45.0,118518.51851851853,none,passed,,within_fences
 3677003,Bole,Apartment,22050000,147.0,2.0,3.0,Semi-Furnished,73.5,150000.0,none,passed,,within_fences
+3677320,Yeka,Apartment,14000000,157.0,3.0,1.0,Semi-Furnished,52.333333333333336,89171.97452229299,none,passed,,within_fences
 3677700,Bole,Apartment,18500000,114.0,1.0,1.0,Furnished,114.0,162280.70175438595,none,passed,,within_fences
 3677825,Bole,Apartment,37500000,274.0,3.0,3.0,Semi-Furnished,91.33333333333333,136861.31386861313,none,passed,,area_sqm
+3678445,Bole,Apartment,34000000,160.0,3.0,2.0,Unfurnished,53.333333333333336,212500.0,none,passed,,within_fences
 3679099,Bole,Apartment,33840000,188.0,2.0,3.0,Unfurnished,94.0,180000.0,none,passed,,within_fences
 3679842,Bole,Apartment,23000000,187.0,3.0,2.0,Unfurnished,62.333333333333336,122994.65240641711,none,passed,,within_fences
 3679847,Yeka,Apartment,15240000,127.0,2.0,2.0,Unfurnished,63.5,120000.0,none,passed,,within_fences
@@ -1672,6 +1750,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3687617,Bole,Apartment,12000000,83.0,1.0,1.0,Unfurnished,83.0,144578.31325301205,none,passed,,within_fences
 3688233,Bole,Apartment,14000000,100.0,1.0,1.0,Unfurnished,100.0,140000.0,none,passed,,within_fences
 3688644,Bole,Apartment,13000000,94.0,2.0,2.0,Unfurnished,47.0,138297.87234042553,none,passed,,within_fences
+3688701,Bole,Apartment,1500000,107.0,2.0,2.0,Unfurnished,53.5,14018.691588785046,4.5,4.5,,not_assessed
 3689181,Yeka,Apartment,15700000,106.0,2.0,2.0,Furnished,53.0,148113.20754716982,none,passed,,within_fences
 3689397,Bole,Apartment,16500000,104.0,2.0,2.0,Unfurnished,52.0,158653.84615384616,none,passed,,within_fences
 3690067,Bole,Apartment,13000000,115.0,3.0,2.0,Furnished,38.333333333333336,113043.47826086957,none,passed,,within_fences
@@ -1749,6 +1828,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3719690,Yeka,Apartment,12720000,120.0,2.0,2.0,Semi-Furnished,60.0,106000.0,none,passed,,within_fences
 3720013,Bole,Apartment,16000000,115.0,3.0,3.0,Furnished,38.333333333333336,139130.4347826087,none,passed,,within_fences
 3720879,Bole,Apartment,30000000,150.0,2.0,2.0,Furnished,75.0,200000.0,none,passed,,within_fences
+3720994,Bole,Apartment,32300000,184.0,3.0,4.0,Unfurnished,61.333333333333336,175543.47826086957,none,passed,,within_fences
 3721200,Bole,Apartment,42500000,250.0,3.0,3.0,Unfurnished,83.33333333333333,170000.0,none,passed,,price_etb
 3721250,Bole,Apartment,41820000,246.0,3.0,3.0,Unfurnished,82.0,170000.0,none,passed,,price_etb
 3721286,Bole,Apartment,27771000,163.0,2.0,2.0,Unfurnished,81.5,170374.23312883437,none,passed,,within_fences
@@ -1797,7 +1877,6 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3739964,Yeka,Apartment,15999999,115.0,3.0,3.0,Furnished,38.333333333333336,139130.42608695652,none,passed,,within_fences
 3739972,Yeka,Apartment,19300000,800.0,3.0,3.0,Semi-Furnished,266.6666666666667,24125.0,"4.2, 4.4, 4.5",4.2,,not_assessed
 3740003,Bole,Apartment,18500000,225.0,3.0,2.0,Unfurnished,75.0,82222.22222222222,none,passed,,within_fences
-3740026,Yeka,Apartment,12000000,66.0,1.0,1.0,Unfurnished,66.0,181818.18181818182,none,passed,,within_fences
 3740930,Bole,Apartment,9500000,103.0,2.0,2.0,Furnished,51.5,92233.00970873787,none,passed,,within_fences
 3741629,Bole,Apartment,24000000,176.0,3.0,2.0,Semi-Furnished,58.666666666666664,136363.63636363635,none,passed,,within_fences
 3741804,Bole,Apartment,14470000,107.0,2.0,2.0,Semi-Furnished,53.5,135233.6448598131,none,passed,,within_fences
@@ -1814,6 +1893,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3747180,Yeka,Apartment,10801200,90.0,2.0,2.0,Unfurnished,45.0,120013.33333333333,none,passed,,within_fences
 3747220,Yeka,Apartment,9970000,83.0,2.0,2.0,Unfurnished,41.5,120120.48192771085,none,passed,,within_fences
 3747278,Yeka,Apartment,12360000,103.0,2.0,2.0,Unfurnished,51.5,120000.0,none,passed,,within_fences
+3747690,Bole,Apartment,16500000,143.0,3.0,2.0,Furnished,47.666666666666664,115384.61538461539,none,passed,,within_fences
 3748017,Bole,Apartment,19000000,131.0,2.0,2.0,Furnished,65.5,145038.1679389313,none,passed,,within_fences
 3748364,Bole,Apartment,16200000,150.0,3.0,2.0,Semi-Furnished,50.0,108000.0,none,passed,,within_fences
 3748389,Yeka,Apartment,12600000,120.0,2.0,2.0,Semi-Furnished,60.0,105000.0,none,passed,,within_fences
@@ -1830,6 +1910,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3756646,Bole,Penthouse,38000000,268.0,4.0,4.0,Unfurnished,67.0,141791.0447761194,none,passed,,area_sqm
 3756716,Bole,Apartment,18998000,131.0,2.0,2.0,Furnished,65.5,145022.90076335878,none,passed,,within_fences
 3756735,Yeka,Apartment,13335000,127.0,3.0,2.0,Semi-Furnished,42.333333333333336,105000.0,none,passed,,within_fences
+3756838,Yeka,Apartment,19999000,165.0,2.0,2.0,Unfurnished,82.5,121206.06060606061,none,passed,,within_fences
 3757081,Bole,Apartment,21000000,174.0,3.0,2.0,Unfurnished,58.0,120689.6551724138,none,passed,,within_fences
 3758437,Bole,Apartment,44310000,211.0,3.0,2.0,Unfurnished,70.33333333333333,210000.0,none,passed,,price_etb
 3759257,Yeka,Apartment,15000000,135.0,3.0,2.0,Furnished,45.0,111111.11111111111,none,passed,,within_fences
@@ -1862,11 +1943,13 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3769933,Yeka,Apartment,16100000,142.0,3.0,3.0,Furnished,47.333333333333336,113380.28169014085,none,passed,,within_fences
 3770033,Bole,Duplex,53000000,250.0,6.0,5.0,Furnished,41.666666666666664,212000.0,none,passed,,price_etb
 3770856,Bole,Apartment,16500000,106.0,2.0,2.0,Unfurnished,53.0,155660.37735849057,none,passed,,within_fences
+3772127,Bole,Apartment,22447500,121.0,2.0,2.0,Semi-Furnished,60.5,185516.52892561984,none,passed,,within_fences
 3773327,Bole,Apartment,15499000,110.0,2.0,1.0,Unfurnished,55.0,140900.0,none,passed,,within_fences
 3773549,Bole,Apartment,15499,110.0,2.0,1.0,Unfurnished,55.0,140.9,"4.1, 4.5",4.1,,not_assessed
 3774114,Bole,Apartment,19000000,210.0,3.0,2.0,Furnished,70.0,90476.19047619047,none,passed,,within_fences
 3774120,Bole,Apartment,23000000,185.0,3.0,2.0,Furnished,61.666666666666664,124324.32432432432,none,passed,,within_fences
 3774487,Bole,Apartment,23540000,214.0,4.0,4.0,Semi-Furnished,53.5,110000.0,none,passed,,within_fences
+3774566,Yeka,Apartment,12799045,117.0,2.0,2.0,Unfurnished,58.5,109393.54700854702,none,passed,,within_fences
 3775006,Yeka,Apartment,115000000,94.0,2.0,2.0,Furnished,47.0,1223404.255319149,4.5,4.5,,not_assessed
 3778000,Bole,Apartment,16500000,150.0,3.0,3.0,Semi-Furnished,50.0,110000.0,none,passed,,within_fences
 3778024,Bole,Apartment,12105990,108.0,3.0,2.0,Furnished,36.0,112092.5,none,passed,,within_fences
@@ -1914,6 +1997,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3798476,Yeka,Apartment,17000000,134.0,3.0,2.0,Furnished,44.666666666666664,126865.67164179105,none,passed,,within_fences
 3798925,Bole,Apartment,10500000,86.0,3.0,2.0,Furnished,28.666666666666668,122093.02325581395,none,passed,,within_fences
 3798930,Bole,Apartment,21000000,173.0,3.0,2.0,Furnished,57.666666666666664,121387.28323699422,none,passed,,within_fences
+3798952,Bole,Apartment,16000000,141.0,3.0,2.0,Furnished,47.0,113475.17730496454,none,passed,,within_fences
 3799571,Bole,Apartment,16000000,90.0,2.0,1.0,Unfurnished,45.0,177777.77777777778,none,passed,,within_fences
 3800099,Bole,Apartment,7447000,67.0,1.0,1.0,Semi-Furnished,67.0,111149.25373134328,none,passed,,within_fences
 3800208,Bole,Apartment,40000000,180.0,3.0,2.0,Unfurnished,60.0,222222.22222222222,none,passed,,within_fences
@@ -1923,7 +2007,6 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3800680,Bole,Apartment,19950000,133.0,2.0,2.0,Semi-Furnished,66.5,150000.0,none,passed,,within_fences
 3801693,Bole,Apartment,26500000,144.0,3.0,2.0,Unfurnished,48.0,184027.77777777778,none,passed,,within_fences
 3801816,Yeka,Apartment,26000000,173.0,3.0,3.0,Furnished,57.666666666666664,150289.01734104045,none,passed,,within_fences
-3802043,Yeka,Apartment,3200000,31.0,1.0,1.0,Unfurnished,31.0,103225.80645161291,none,4.8,,not_assessed
 3802399,Bole,Apartment,16500000,141.0,3.0,2.0,Furnished,47.0,117021.27659574468,none,passed,,within_fences
 3802905,Bole,Apartment,37000000,206.0,3.0,3.0,Unfurnished,68.66666666666667,179611.6504854369,none,passed,,within_fences
 3803280,Bole,Apartment,7480000,85.0,3.0,3.0,Furnished,28.333333333333332,88000.0,none,passed,,within_fences
@@ -1931,6 +2014,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3804360,Bole,Apartment,8850800,63.0,1.0,1.0,Furnished,63.0,140488.88888888888,none,passed,,within_fences
 3804867,Bole,Apartment,12700000,138.0,3.0,3.0,Furnished,46.0,92028.98550724638,none,passed,,within_fences
 3807967,Yeka,Apartment,16200000,145.0,3.0,2.0,Furnished,48.333333333333336,111724.13793103448,none,passed,,within_fences
+3808727,Bole,Apartment,39000000,238.0,3.0,3.0,Furnished,79.33333333333333,163865.5462184874,none,passed,,within_fences
 3808773,Bole,Apartment,37000000,199.0,3.0,3.0,Furnished,66.33333333333333,185929.64824120604,none,passed,,within_fences
 3808833,Bole,Apartment,28000000,164.0,3.0,3.0,Furnished,54.666666666666664,170731.70731707316,none,passed,,within_fences
 3809511,Yeka,Apartment,15000000,77.0,2.0,1.0,Unfurnished,38.5,194805.1948051948,none,passed,,price_per_sqm
@@ -1952,6 +2036,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3816326,Bole,Apartment,18000000,118.0,2.0,2.0,Unfurnished,59.0,152542.37288135593,none,passed,,within_fences
 3816751,Bole,Apartment,25000000,147.0,3.0,2.0,Unfurnished,49.0,170068.02721088435,none,passed,,within_fences
 3818377,Bole,Apartment,15750000,150.0,3.0,3.0,Semi-Furnished,50.0,105000.0,none,passed,,within_fences
+3818677,Bole,Apartment,26500000,144.0,3.0,2.0,Furnished,48.0,184027.77777777778,none,passed,,within_fences
 3818763,Bole,Apartment,7581600,81.0,1.0,1.0,Semi-Furnished,81.0,93600.0,none,passed,,within_fences
 3820452,Bole,Apartment,14500000,170.0,3.0,3.0,Furnished,56.666666666666664,85294.11764705883,none,passed,,within_fences
 3820464,Bole,Apartment,16000000,185.0,4.0,3.0,Furnished,46.25,86486.48648648648,none,passed,,within_fences
@@ -2011,18 +2096,21 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3857165,Bole,Apartment,21000000,168.0,3.0,3.0,Furnished,56.0,125000.0,none,passed,,within_fences
 3857472,Bole,Apartment,19000000,151.0,3.0,2.0,Furnished,50.333333333333336,125827.81456953642,none,passed,,within_fences
 3857853,Bole,Apartment,42000000,280.0,3.0,3.0,Unfurnished,93.33333333333333,150000.0,none,passed,,"price_etb, area_sqm"
+3857856,Yeka,Penthouse,59999000,370.0,3.0,5.0,Furnished,123.33333333333333,162159.45945945947,none,passed,,"price_etb, area_sqm"
+3858411,Yeka,Penthouse,84999000,528.0,5.0,4.0,Furnished,105.6,160982.95454545456,none,passed,,"price_etb, area_sqm"
 3859499,Yeka,Apartment,22500000,147.0,3.0,2.0,Unfurnished,49.0,153061.22448979592,none,passed,,within_fences
 3859680,Bole,Apartment,13000000,99.0,1.0,2.0,Semi-Furnished,99.0,131313.1313131313,none,passed,,within_fences
 3859697,Bole,Apartment,20280000,169.0,2.0,2.0,Semi-Furnished,84.5,120000.0,none,passed,,within_fences
 3860285,Bole,Apartment,35000000,200.0,3.0,3.0,Furnished,66.66666666666667,175000.0,none,passed,,within_fences
 3860325,Bole,Apartment,15750000,145.0,2.0,2.0,Semi-Furnished,72.5,108620.68965517242,none,passed,,within_fences
 3860795,Bole,Apartment,18000000,144.0,2.0,2.0,Semi-Furnished,72.0,125000.0,none,passed,,within_fences
+3861126,Bole,Apartment,10500000,125.0,2.0,2.0,Semi-Furnished,62.5,84000.0,none,passed,,within_fences
 3861585,Yeka,Apartment,16000000,134.0,3.0,2.0,Unfurnished,44.666666666666664,119402.98507462686,none,passed,,within_fences
+3861968,Bole,Apartment,26500000,162.0,3.0,2.0,Furnished,54.0,163580.24691358025,none,passed,,within_fences
 3863621,Bole,Apartment,20000000,151.0,3.0,3.0,Unfurnished,50.333333333333336,132450.33112582783,none,passed,,within_fences
 3863732,Yeka,Apartment,13500000,83.0,2.0,2.0,Furnished,41.5,162650.60240963855,none,passed,,within_fences
 3863813,Bole,Apartment,19000000,151.0,2.0,2.0,Furnished,75.5,125827.81456953642,none,passed,,within_fences
 3863885,Bole,Apartment,12500000,103.0,3.0,2.0,Furnished,34.333333333333336,121359.22330097087,none,passed,,within_fences
-3865038,Bole,Apartment,37000099,228.0,2.0,3.0,Furnished,114.0,162281.13596491228,none,passed,,within_fences
 3865477,Bole,Apartment,40515000,219.0,3.0,2.0,Unfurnished,73.0,185000.0,none,passed,,within_fences
 3865758,Bole,Apartment,5600000,144.0,2.0,2.0,Unfurnished,72.0,38888.88888888889,4.5,4.5,,not_assessed
 3866918,Bole,Apartment,28000000,201.0,3.0,3.0,Unfurnished,67.0,139303.48258706467,none,passed,,within_fences
@@ -2115,6 +2203,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3901630,Bole,Apartment,32000000,184.0,3.0,3.0,Unfurnished,61.333333333333336,173913.04347826086,none,passed,,within_fences
 3901926,Bole,Apartment,20000000,151.0,4.0,2.0,Furnished,37.75,132450.33112582783,none,passed,,within_fences
 3902313,Yeka,Apartment,3600000,21.0,3.0,2.0,Furnished,7.0,171428.57142857142,"4.2, 4.4",4.2,,not_assessed
+3903081,Bole,Apartment,40000000,190.0,3.0,2.0,Furnished,63.333333333333336,210526.31578947368,none,passed,,within_fences
 3903985,Bole,Apartment,16000000,168.0,4.0,3.0,Semi-Furnished,42.0,95238.09523809524,none,passed,,within_fences
 3904384,Bole,Apartment,7200000,575.0,3.0,3.0,Semi-Furnished,191.66666666666666,12521.739130434782,"4.4, 4.5",4.4,,not_assessed
 3905004,Bole,Apartment,5187500,166.0,3.0,2.0,Semi-Furnished,55.333333333333336,31250.0,4.5,4.5,,not_assessed
@@ -2123,7 +2212,6 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3905659,Bole,Apartment,150000,60.0,2.0,2.0,Furnished,30.0,2500.0,"4.1, 4.5",4.1,,not_assessed
 3905863,Bole,Apartment,9870000,94.0,1.0,1.0,Unfurnished,94.0,105000.0,none,passed,,within_fences
 3906125,Bole,Apartment,175000,109.0,2.0,2.0,Semi-Furnished,54.5,1605.5045871559632,"4.1, 4.5",4.1,,not_assessed
-3907431,Bole,Apartment,4600000,44.0,1.0,1.0,Semi-Furnished,44.0,104545.45454545454,none,passed,,within_fences
 3908305,Bole,Penthouse,26000000,150.0,5.0,3.0,Furnished,30.0,173333.33333333334,none,4.7,,not_assessed
 3908338,Bole,Apartment,85000000,250.0,10.0,9.0,Furnished,25.0,340000.0,4.3,4.3,,not_assessed
 3908648,Yeka,Apartment,15500000,150.0,3.0,2.0,Furnished,50.0,103333.33333333333,none,passed,,within_fences
@@ -2158,16 +2246,18 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3924455,Bole,Apartment,39999000,180.0,3.0,2.0,Unfurnished,60.0,222216.66666666666,none,passed,,within_fences
 3924489,Bole,Apartment,13373074,107.0,3.0,3.0,Furnished,35.666666666666664,124982.0,none,passed,,within_fences
 3924513,Bole,Duplex,26000000,150.0,3.0,2.0,Furnished,50.0,173333.33333333334,none,4.7,,not_assessed
+3924543,Bole,Apartment,44999000,234.0,3.0,3.0,Furnished,78.0,192303.4188034188,none,passed,,price_etb
 3924647,Bole,Apartment,36815000,199.0,3.0,2.0,Unfurnished,66.33333333333333,185000.0,none,passed,,within_fences
 3925098,Bole,Apartment,34500000,204.0,3.0,3.0,Unfurnished,68.0,169117.64705882352,none,passed,,within_fences
 3925324,Bole,Apartment,19000000,141.0,2.0,2.0,Unfurnished,70.5,134751.7730496454,none,passed,,within_fences
-3925378,Bole,Apartment,41500000,189.0,3.0,3.0,Unfurnished,63.0,219576.71957671957,none,passed,,price_etb
+3925378,Bole,Apartment,41500000,189.0,3.0,3.0,Unfurnished,63.0,219576.71957671957,none,passed,,within_fences
 3925798,Bole,Apartment,28000000,163.0,2.0,2.0,Furnished,81.5,171779.14110429448,none,passed,,within_fences
 3925989,Bole,Apartment,95000000,240.0,8.0,7.0,Furnished,30.0,395833.3333333333,"4.3, 4.5",4.3,,not_assessed
 3926067,Bole,Apartment,28050000,165.0,2.0,3.0,Unfurnished,82.5,170000.0,none,passed,,within_fences
 3926324,Bole,Apartment,17000000,90.0,2.0,1.0,Unfurnished,45.0,188888.88888888888,none,passed,,within_fences
 3927220,Bole,Apartment,19500000,141.0,2.0,2.0,Semi-Furnished,70.5,138297.87234042553,none,passed,,within_fences
 3927608,Bole,Apartment,17500000,150.0,3.0,2.0,Unfurnished,50.0,116666.66666666667,none,passed,,within_fences
+3927778,Yeka,Apartment,58000000,500.0,15.0,15.0,Furnished,33.333333333333336,116000.0,4.3,4.3,,not_assessed
 3928440,Bole,Apartment,15120000,144.0,2.0,2.0,Semi-Furnished,72.0,105000.0,none,passed,,within_fences
 3928595,Bole,Apartment,17800700,125.0,3.0,3.0,Semi-Furnished,41.666666666666664,142405.6,none,passed,,within_fences
 3929150,Bole,Apartment,20445000,141.0,2.0,3.0,Unfurnished,70.5,145000.0,none,passed,,within_fences
@@ -2225,12 +2315,15 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3949329,Bole,Apartment,39999000,235.0,2.0,2.0,Furnished,117.5,170208.51063829788,none,passed,,within_fences
 3950574,Bole,Apartment,7425000,100.0,2.0,2.0,Unfurnished,50.0,74250.0,none,passed,,within_fences
 3950612,Bole,Apartment,7425000,99.0,2.0,2.0,Semi-Furnished,49.5,75000.0,none,passed,,within_fences
+3950663,Bole,Apartment,17500000,115.0,3.0,2.0,Furnished,38.333333333333336,152173.91304347827,none,passed,,within_fences
+3950738,Yeka,Apartment,22500000,230.0,3.0,3.0,Furnished,76.66666666666667,97826.08695652174,none,passed,,within_fences
 3951036,Bole,Apartment,12500000,95.0,2.0,1.0,Unfurnished,47.5,131578.94736842104,none,passed,,within_fences
 3951397,Bole,Apartment,49000000,224.0,3.0,3.0,Unfurnished,74.66666666666667,218750.0,none,passed,,price_etb
 3952574,Bole,Apartment,16000000,116.0,3.0,2.0,Furnished,38.666666666666664,137931.0344827586,none,passed,,within_fences
 3953023,Bole,Apartment,12000000,86.0,2.0,2.0,Unfurnished,43.0,139534.88372093023,none,passed,,within_fences
 3953125,Bole,Apartment,24500009,154.0,3.0,3.0,Semi-Furnished,51.333333333333336,159090.96753246753,none,passed,,within_fences
 3954006,Bole,Apartment,25400000,127.0,2.0,2.0,Furnished,63.5,200000.0,none,passed,,within_fences
+3954173,Yeka,Apartment,8000000,100.0,2.0,2.0,Semi-Furnished,50.0,80000.0,none,passed,,within_fences
 3954660,Bole,Apartment,22200000,216.0,4.0,3.0,Semi-Furnished,54.0,102777.77777777778,none,passed,,within_fences
 3954661,Bole,Apartment,26000000,142.0,2.0,2.0,Furnished,71.0,183098.5915492958,none,passed,,within_fences
 3955052,Bole,Apartment,29000000,235.0,4.0,2.0,Unfurnished,58.75,123404.25531914894,none,passed,,within_fences
@@ -2270,18 +2363,23 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 3971672,Bole,Apartment,119999999,285.0,3.0,3.0,Unfurnished,95.0,421052.6280701754,4.5,4.5,,not_assessed
 3971700,Bole,Apartment,119000000,220.0,3.0,3.0,Unfurnished,73.33333333333333,540909.0909090909,4.5,4.5,,not_assessed
 3972291,Yeka,Apartment,39999999,220.0,3.0,3.0,Unfurnished,73.33333333333333,181818.17727272728,none,passed,,price_etb
+3972336,Yeka,Apartment,39600000,220.0,3.0,3.0,Unfurnished,73.33333333333333,180000.0,none,passed,,price_etb
+3972392,Yeka,Apartment,32400000,180.0,2.0,3.0,Unfurnished,90.0,180000.0,none,passed,,within_fences
 3972547,Bole,Penthouse,120000000,275.0,5.0,4.0,Furnished,55.0,436363.63636363635,4.5,4.5,,not_assessed
 3973043,Bole,Apartment,32000000,205.0,3.0,2.0,Unfurnished,68.33333333333333,156097.56097560975,none,passed,,within_fences
 3973449,Yeka,Apartment,5500000,61.0,1.0,1.0,Semi-Furnished,61.0,90163.9344262295,none,passed,,within_fences
 3973729,Bole,Apartment,17000000,141.0,3.0,2.0,Furnished,47.0,120567.37588652482,none,passed,,within_fences
-3974338,Yeka,Apartment,32400000,180.0,2.0,3.0,Unfurnished,90.0,180000.0,none,passed,,price_etb
+3974338,Yeka,Apartment,32400000,180.0,2.0,3.0,Unfurnished,90.0,180000.0,none,passed,,within_fences
+3974569,Yeka,Apartment,32400000,180.0,2.0,3.0,Furnished,90.0,180000.0,none,passed,,within_fences
 3974594,Yeka,Apartment,4312050,151.0,2.0,2.0,Unfurnished,75.5,28556.62251655629,4.5,4.5,,not_assessed
 3974664,Bole,Apartment,15750000,150.0,3.0,2.0,Semi-Furnished,50.0,105000.0,none,passed,,within_fences
 3975204,Bole,Apartment,29435000,161.0,3.0,3.0,Furnished,53.666666666666664,182826.08695652173,none,passed,,within_fences
 3975452,Bole,Apartment,26000000,140.0,2.0,2.0,Furnished,70.0,185714.2857142857,none,passed,,within_fences
 3975529,Bole,Apartment,18000000,141.0,3.0,2.0,Furnished,47.0,127659.5744680851,none,passed,,within_fences
+3976452,Bole,Apartment,32400000,180.0,2.0,3.0,Semi-Furnished,90.0,180000.0,none,passed,,within_fences
 3977102,Bole,Apartment,41000000,210.0,3.0,3.0,Unfurnished,70.0,195238.09523809524,none,passed,,within_fences
 3977109,Bole,Apartment,37999000,168.0,3.0,3.0,Semi-Furnished,56.0,226184.52380952382,none,passed,,within_fences
+3978706,Bole,Apartment,32399000,180.0,2.0,3.0,Furnished,90.0,179994.44444444444,none,passed,,within_fences
 3978826,Bole,Apartment,27000000,182.0,3.0,3.0,Unfurnished,60.666666666666664,148351.64835164836,none,passed,,within_fences
 3978869,Bole,Apartment,26400000,182.0,3.0,3.0,Furnished,60.666666666666664,145054.94505494504,none,passed,,within_fences
 3979039,Bole,Apartment,22680000,216.0,4.0,3.0,Semi-Furnished,54.0,105000.0,none,passed,,within_fences
@@ -2360,6 +2458,8 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 4010613,Bole,Apartment,16510000,127.0,2.0,2.0,Semi-Furnished,63.5,130000.0,none,passed,,within_fences
 4010794,Bole,Apartment,15750000,150.0,3.0,2.0,Semi-Furnished,50.0,105000.0,none,passed,,within_fences
 4010963,Bole,Apartment,29000000,235.0,4.0,3.0,Furnished,58.75,123404.25531914894,none,passed,,within_fences
+4011389,Yeka,Apartment,40000000,250.0,3.0,3.0,Unfurnished,83.33333333333333,160000.0,none,passed,,price_etb
+4011442,Yeka,Apartment,40000000,220.0,3.0,3.0,Unfurnished,73.33333333333333,181818.18181818182,none,passed,,price_etb
 4011684,Bole,Apartment,45000000,265.0,3.0,3.0,Furnished,88.33333333333333,169811.320754717,none,passed,,"price_etb, area_sqm"
 4011697,Bole,Apartment,39000000,258.0,3.0,3.0,Unfurnished,86.0,151162.7906976744,none,passed,,within_fences
 4011803,Bole,Apartment,9870000,94.0,1.0,1.0,Semi-Furnished,94.0,105000.0,none,passed,,within_fences
@@ -2370,6 +2470,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 4012868,Bole,Apartment,20000000,139.0,2.0,3.0,Unfurnished,69.5,143884.89208633095,none,passed,,within_fences
 4013276,Bole,Apartment,45000000,265.0,3.0,3.0,Unfurnished,88.33333333333333,169811.320754717,none,passed,,"price_etb, area_sqm"
 4013302,Bole,Apartment,44999000,200.0,3.0,3.0,Unfurnished,66.66666666666667,224995.0,none,passed,,price_etb
+4013339,Yeka,Apartment,40000000,220.0,3.0,3.0,Unfurnished,73.33333333333333,181818.18181818182,none,passed,,price_etb
 4013958,Bole,Apartment,17500000,110.0,2.0,2.0,Unfurnished,55.0,159090.9090909091,none,passed,,within_fences
 4014525,Bole,Apartment,15120000,144.0,2.0,2.0,Semi-Furnished,72.0,105000.0,none,passed,,within_fences
 4014546,Bole,Apartment,13000000,100.0,1.0,1.0,Semi-Furnished,100.0,130000.0,none,passed,,within_fences
@@ -2394,8 +2495,10 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 4022541,Bole,Apartment,17000000,176.0,3.0,3.0,Furnished,58.666666666666664,96590.90909090909,none,passed,,within_fences
 4023691,Bole,Apartment,15750000,150.0,3.0,2.0,Semi-Furnished,50.0,105000.0,none,passed,,within_fences
 4023786,Bole,Apartment,11960000,104.0,2.0,2.0,Semi-Furnished,52.0,115000.0,none,passed,,within_fences
+4024985,Yeka,Apartment,26000000,205.0,4.0,3.0,Furnished,51.25,126829.26829268293,none,passed,,within_fences
 4025659,Bole,Apartment,27105000,139.0,2.0,2.0,Furnished,69.5,195000.0,none,passed,,within_fences
 4025694,Bole,Apartment,32370000,166.0,3.0,2.0,Furnished,55.333333333333336,195000.0,none,passed,,within_fences
+4026763,Yeka,Apartment,28300000,275.0,3.0,3.0,Unfurnished,91.66666666666667,102909.09090909091,none,passed,,area_sqm
 4027809,Yeka,Apartment,22000000,200.0,3.0,3.0,Unfurnished,66.66666666666667,110000.0,none,passed,,within_fences
 4031067,Bole,Apartment,20250000,168.0,3.0,3.0,Unfurnished,56.0,120535.71428571429,none,passed,,within_fences
 4031278,Bole,Apartment,75000000,220.0,3.0,4.0,Unfurnished,73.33333333333333,340909.0909090909,none,passed,,"price_etb, price_per_sqm"
@@ -2403,14 +2506,15 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 4031495,Bole,Apartment,17820000,165.0,3.0,2.0,Unfurnished,55.0,108000.0,none,passed,,within_fences
 4031657,Bole,Apartment,14850000,110.0,2.0,2.0,Unfurnished,55.0,135000.0,none,passed,,within_fences
 4031882,Bole,Apartment,18000000,184.0,4.0,3.0,Semi-Furnished,46.0,97826.08695652174,none,passed,,within_fences
+4032188,Bole,Penthouse,75000000,300.0,3.0,3.0,Furnished,100.0,250000.0,none,passed,,"price_etb, area_sqm, price_per_sqm"
 4032401,Bole,Apartment,22680000,214.0,4.0,3.0,Semi-Furnished,53.5,105981.30841121495,none,passed,,within_fences
 4032699,Yeka,Apartment,12530700,153.0,3.0,2.0,Semi-Furnished,51.0,81900.0,none,passed,,within_fences
 4033196,Bole,Apartment,15450000,143.0,2.0,2.0,Semi-Furnished,71.5,108041.95804195805,none,passed,,within_fences
 4033457,Bole,Apartment,14000000,99.0,1.0,1.0,Furnished,99.0,141414.14141414143,none,passed,,within_fences
-4033494,Bole,Apartment,10000000,108.0,2.0,2.0,Unfurnished,54.0,92592.5925925926,none,passed,,within_fences
 4034523,Bole,Apartment,18700000,144.0,2.0,2.0,Unfurnished,72.0,129861.11111111111,none,passed,,within_fences
 4034524,Bole,Apartment,20000000,168.0,3.0,3.0,Unfurnished,56.0,119047.61904761905,none,passed,,within_fences
 4034740,Bole,Apartment,26500000,162.0,3.0,2.0,Unfurnished,54.0,163580.24691358025,none,passed,,within_fences
+4034839,Bole,Apartment,20000000,127.0,3.0,1.0,Furnished,42.333333333333336,157480.3149606299,none,passed,,within_fences
 4035016,Bole,Apartment,15500000,130.0,2.0,1.0,Unfurnished,65.0,119230.76923076923,none,passed,,within_fences
 4035255,Bole,Apartment,21240000,177.0,3.0,3.0,Semi-Furnished,59.0,120000.0,none,passed,,within_fences
 4035499,Bole,Apartment,16000000,120.0,2.0,2.0,Unfurnished,60.0,133333.33333333334,none,passed,,within_fences
@@ -2471,18 +2575,17 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 4063882,Yeka,Apartment,12300000,122.0,3.0,2.0,Semi-Furnished,40.666666666666664,100819.67213114754,none,4.8,,not_assessed
 4063893,Bole,Apartment,6330740,65.0,1.0,2.0,Semi-Furnished,65.0,97396.0,none,passed,,within_fences
 4064187,Bole,Apartment,27000000,157.0,2.0,2.0,Unfurnished,78.5,171974.52229299364,none,passed,,within_fences
+4064580,Bole,Apartment,95000000,325.0,20.0,11.0,Unfurnished,16.25,292307.6923076923,4.3,4.3,,not_assessed
 4064592,Bole,Apartment,13335000,75.0,2.0,2.0,Semi-Furnished,37.5,177800.0,none,passed,,within_fences
 4064706,Bole,Apartment,24000000,135.0,2.0,2.0,Furnished,67.5,177777.77777777778,none,passed,,within_fences
 4064854,Bole,Apartment,25999000,232.0,3.0,3.0,Unfurnished,77.33333333333333,112064.6551724138,none,passed,,within_fences
+4066851,Bole,Apartment,21500000,132.0,2.0,3.0,Unfurnished,66.0,162878.78787878787,none,passed,,within_fences
 4066936,Bole,Apartment,14000000,99.0,2.0,1.0,Unfurnished,49.5,141414.14141414143,none,passed,,within_fences
-4068127,Bole,Apartment,4550000,38.0,1.0,1.0,Furnished,38.0,119736.84210526316,none,4.8,,not_assessed
 4069302,Bole,Apartment,12500000,112.0,2.0,1.0,Furnished,56.0,111607.14285714286,none,passed,,within_fences
 4069325,Bole,Apartment,30000000,235.0,4.0,3.0,Furnished,58.75,127659.5744680851,none,passed,,within_fences
-4069344,Bole,Apartment,8000000,57.0,1.0,1.0,Furnished,57.0,140350.87719298244,none,passed,,within_fences
 4069376,Bole,Apartment,16500000,150.0,3.0,2.0,Semi-Furnished,50.0,110000.0,none,passed,,within_fences
 4069416,Bole,Apartment,3700000,148.0,2.0,2.0,Unfurnished,74.0,25000.0,4.5,4.5,,not_assessed
-4070312,Yeka,Apartment,24000000,130.0,2.0,2.0,Furnished,65.0,184615.38461538462,none,passed,,price_per_sqm
-4070382,Bole,Apartment,3200000,42.0,1.0,1.0,Unfurnished,42.0,76190.47619047618,none,passed,,within_fences
+4070312,Yeka,Apartment,24000000,130.0,2.0,2.0,Furnished,65.0,184615.38461538462,none,passed,,within_fences
 4070921,Bole,Apartment,2100000,183.0,3.0,2.0,Semi-Furnished,61.0,11475.409836065573,4.5,4.5,,not_assessed
 4071996,Bole,Apartment,48000000,287.0,3.0,5.0,Unfurnished,95.66666666666667,167247.3867595819,none,passed,,"price_etb, area_sqm"
 4072658,Yeka,Apartment,23000000,129.0,2.0,2.0,Furnished,64.5,178294.57364341084,none,passed,,within_fences
@@ -2505,6 +2608,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 4078505,Bole,Apartment,27000000,157.0,2.0,2.0,Unfurnished,78.5,171974.52229299364,none,passed,,within_fences
 4079214,Bole,Apartment,34999000,172.0,3.0,2.0,Furnished,57.333333333333336,203482.55813953487,none,passed,,within_fences
 4079538,Bole,Apartment,10000000,89.0,2.0,2.0,Unfurnished,44.5,112359.55056179775,none,passed,,within_fences
+4079728,Bole,Apartment,17900000,106.0,2.0,2.0,Semi-Furnished,53.0,168867.9245283019,none,passed,,within_fences
 4079855,Bole,Apartment,146000,150.0,2.0,2.0,Furnished,75.0,973.3333333333334,"4.1, 4.5",4.1,,not_assessed
 4080410,Bole,Apartment,25000000,151.0,3.0,3.0,Unfurnished,50.333333333333336,165562.91390728476,none,passed,,within_fences
 4081671,Bole,Apartment,24999000,151.0,3.0,3.0,Furnished,50.333333333333336,165556.29139072847,none,passed,,within_fences
@@ -2524,6 +2628,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 4089669,Bole,Apartment,25000000,151.0,3.0,2.0,Furnished,50.333333333333336,165562.91390728476,none,passed,,within_fences
 4090240,Bole,Apartment,9900000,103.0,1.0,1.0,Furnished,103.0,96116.50485436893,none,passed,,within_fences
 4090435,Bole,Apartment,15000000,152.0,3.0,2.0,Furnished,50.666666666666664,98684.21052631579,none,passed,,within_fences
+4090696,Bole,Apartment,8000000,84.0,1.0,1.0,Semi-Furnished,84.0,95238.09523809524,none,passed,,within_fences
 4091081,Bole,Apartment,17300000,109.0,2.0,2.0,Furnished,54.5,158715.59633027524,none,passed,,within_fences
 4091211,Yeka,Apartment,8500000,76.0,2.0,2.0,Furnished,38.0,111842.1052631579,none,passed,,within_fences
 4092133,Bole,Apartment,26855000,131.0,3.0,2.0,Semi-Furnished,43.666666666666664,205000.0,none,passed,,within_fences
@@ -2568,11 +2673,12 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 4106758,Bole,Apartment,14000000,145.0,2.0,2.0,Semi-Furnished,72.5,96551.72413793103,none,passed,,within_fences
 4106889,Bole,Apartment,36815000,199.0,3.0,2.0,Unfurnished,66.33333333333333,185000.0,none,passed,,within_fences
 4112136,Yeka,Apartment,16500000,110.0,3.0,2.0,Semi-Furnished,36.666666666666664,150000.0,none,passed,,within_fences
-4112501,Bole,Apartment,32000000,250.0,3.0,3.0,Unfurnished,83.33333333333333,128000.0,none,passed,,within_fences
+4112520,Bole,Apartment,48753100,212.0,4.0,4.0,Unfurnished,53.0,229967.45283018867,none,passed,,"price_etb, price_per_sqm"
 4112689,Bole,Apartment,13335000,127.0,2.0,2.0,Semi-Furnished,63.5,105000.0,none,passed,,within_fences
 4112929,Bole,Apartment,22480000,216.0,3.0,4.0,Semi-Furnished,72.0,104074.07407407407,none,passed,,within_fences
 4113590,Bole,Apartment,16066260,127.0,2.0,2.0,Unfurnished,63.5,126505.9842519685,none,passed,,within_fences
 4113850,Bole,Apartment,12570000,120.0,3.0,2.0,Furnished,40.0,104750.0,none,passed,,within_fences
+4113907,Bole,Apartment,22655000,197.0,3.0,3.0,Semi-Furnished,65.66666666666667,115000.0,none,passed,,within_fences
 4115197,Bole,Apartment,26000000,165.0,3.0,2.0,Furnished,55.0,157575.75757575757,none,passed,,within_fences
 4116335,Bole,Apartment,16000000,115.0,2.0,2.0,Unfurnished,57.5,139130.4347826087,none,passed,,within_fences
 4116438,Bole,Apartment,20000000,120.0,2.0,2.0,Unfurnished,60.0,166666.66666666666,none,passed,,within_fences
@@ -2591,6 +2697,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 4123592,Bole,Apartment,22000000,105.0,2.0,2.0,Furnished,52.5,209523.80952380953,none,passed,,within_fences
 4123882,Bole,Apartment,280000000,178.0,4.0,3.0,Furnished,44.5,1573033.7078651686,4.5,4.5,,not_assessed
 4124315,Bole,Apartment,32406324,154.0,3.0,3.0,Unfurnished,51.333333333333336,210430.67532467534,none,passed,,within_fences
+4124439,Bole,Apartment,13306704,63.0,1.0,1.0,Furnished,63.0,211217.52380952382,none,passed,,within_fences
 4124560,Bole,Apartment,8760000,73.0,1.0,1.0,Semi-Furnished,73.0,120000.0,none,passed,,within_fences
 4124937,Bole,Apartment,26500000,156.0,2.0,2.0,Furnished,78.0,169871.79487179487,none,passed,,within_fences
 4125664,Bole,Apartment,16830000,153.0,2.0,2.0,Unfurnished,76.5,110000.0,none,passed,,within_fences
@@ -2603,8 +2710,10 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 4130180,Bole,Duplex,74000099,350.0,4.0,4.0,Semi-Furnished,87.5,211428.85428571427,none,passed,,"price_etb, area_sqm"
 4130463,Bole,Apartment,1342327,119.0,2.0,3.0,Semi-Furnished,59.5,11280.058823529413,"4.1, 4.5",4.1,,not_assessed
 4130492,Yeka,Apartment,15000000,120.0,2.0,2.0,Unfurnished,60.0,125000.0,none,passed,,within_fences
+4130953,Bole,Apartment,12000000,80.0,2.0,2.0,Unfurnished,40.0,150000.0,none,passed,,within_fences
 4131310,Bole,Apartment,18000000,142.0,4.0,3.0,Semi-Furnished,35.5,126760.56338028169,none,passed,,within_fences
 4131329,Yeka,Duplex,36000000,338.0,5.0,4.0,Furnished,67.6,106508.87573964497,none,passed,,"price_etb, area_sqm"
+4131446,Bole,Apartment,11999000,80.0,2.0,2.0,Semi-Furnished,40.0,149987.5,none,passed,,within_fences
 4133060,Bole,Apartment,18510000,153.0,3.0,2.0,Semi-Furnished,51.0,120980.39215686274,none,passed,,within_fences
 4133061,Bole,Apartment,18501000,153.0,3.0,2.0,Semi-Furnished,51.0,120921.56862745098,none,passed,,within_fences
 4133067,Bole,Apartment,10600000,75.0,1.0,1.0,Semi-Furnished,75.0,141333.33333333334,none,passed,,within_fences
@@ -2628,9 +2737,11 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 4143792,Yeka,Apartment,8829700,100.0,2.0,2.0,Semi-Furnished,50.0,88297.0,none,passed,,within_fences
 4144553,Bole,Apartment,45000000,260.0,3.0,3.0,Unfurnished,86.66666666666667,173076.92307692306,none,passed,,price_etb
 4144647,Yeka,Apartment,24000000,152.0,2.0,3.0,Unfurnished,76.0,157894.73684210525,none,passed,,within_fences
+4144690,Yeka,Apartment,28000000,240.0,3.0,3.0,Unfurnished,80.0,116666.66666666667,none,passed,,within_fences
 4144829,Bole,Apartment,45000000,260.0,3.0,3.0,Unfurnished,86.66666666666667,173076.92307692306,none,passed,,price_etb
 4146004,Bole,Apartment,18000000,141.0,3.0,2.0,Furnished,47.0,127659.5744680851,none,passed,,within_fences
 4146084,Bole,Apartment,18000000,141.0,3.0,2.0,Furnished,47.0,127659.5744680851,none,passed,,within_fences
+4147535,Yeka,Apartment,45000000,260.0,3.0,3.0,Furnished,86.66666666666667,173076.92307692306,none,passed,,"price_etb, area_sqm"
 4149441,Bole,Apartment,39000000,205.0,4.0,3.0,Furnished,51.25,190243.9024390244,none,passed,,within_fences
 4150567,Bole,Apartment,47000000,260.0,3.0,3.0,Furnished,86.66666666666667,180769.23076923078,none,passed,,price_etb
 4152968,Bole,Apartment,13520000,126.0,3.0,3.0,Furnished,42.0,107301.58730158731,none,passed,,within_fences
@@ -2643,6 +2754,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 4154708,Bole,Apartment,11600000,139.0,3.0,3.0,Semi-Furnished,46.333333333333336,83453.23741007195,none,4.6,6300000.0,not_assessed
 4154865,Yeka,Apartment,19400000,143.0,2.0,2.0,Furnished,71.5,135664.33566433567,none,passed,,within_fences
 4155822,Bole,Duplex,24240000,202.0,4.0,4.0,Semi-Furnished,50.5,120000.0,none,passed,,within_fences
+4156154,Bole,Apartment,8052200,85.0,2.0,2.0,Unfurnished,42.5,94731.76470588235,none,passed,,within_fences
 4156282,Bole,Apartment,23080200,177.0,3.0,3.0,Unfurnished,59.0,130396.61016949153,none,passed,,within_fences
 4156865,Bole,Apartment,150000000,500.0,5.0,4.0,Furnished,100.0,300000.0,none,passed,,"price_etb, area_sqm, price_per_sqm"
 4157113,Yeka,Apartment,20000000,136.0,2.0,2.0,Unfurnished,68.0,147058.82352941178,none,passed,,within_fences
@@ -2713,6 +2825,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 4186911,Bole,Apartment,21000000,190.0,3.0,2.0,Unfurnished,63.333333333333336,110526.31578947368,none,passed,,within_fences
 4186934,Bole,Apartment,27000000,72.0,5.0,3.0,Unfurnished,14.4,375000.0,"4.4, 4.5",4.4,,not_assessed
 4187046,Bole,Apartment,26000000,180.0,3.0,2.0,Unfurnished,60.0,144444.44444444444,none,passed,,within_fences
+4187601,Yeka,Apartment,7300000,50.0,1.0,1.0,Unfurnished,50.0,146000.0,none,passed,,within_fences
 4187931,Bole,Apartment,17342280,107.0,2.0,2.0,Furnished,53.5,162077.3831775701,none,passed,,within_fences
 4189150,Yeka,Apartment,16999999,109.0,3.0,2.0,Furnished,36.333333333333336,155963.29357798165,none,passed,,within_fences
 4189156,Bole,Apartment,44500000,156.0,2.0,2.0,Unfurnished,78.0,285256.41025641025,none,passed,,"price_etb, price_per_sqm"
@@ -2734,6 +2847,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 4192182,Bole,Apartment,15444000,156.0,3.0,2.0,Unfurnished,52.0,99000.0,none,passed,,within_fences
 4192188,Yeka,Apartment,24000000,170.0,3.0,2.0,Unfurnished,56.666666666666664,141176.4705882353,none,passed,,within_fences
 4192441,Bole,Apartment,17305000,107.0,2.0,2.0,Semi-Furnished,53.5,161728.9719626168,none,passed,,within_fences
+4192605,Yeka,Apartment,12000000,80.0,2.0,2.0,Semi-Furnished,40.0,150000.0,none,passed,,within_fences
 4192826,Bole,Apartment,19000000,130.0,2.0,2.0,Unfurnished,65.0,146153.84615384616,none,passed,,within_fences
 4192846,Bole,Apartment,27000000,170.0,3.0,2.0,Unfurnished,56.666666666666664,158823.5294117647,none,passed,,within_fences
 4193192,Bole,Apartment,28800000,240.0,3.0,3.0,Semi-Furnished,80.0,120000.0,none,passed,,within_fences
@@ -2759,6 +2873,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 4198708,Bole,Apartment,16000000,152.0,3.0,2.0,Furnished,50.666666666666664,105263.15789473684,none,passed,,within_fences
 4199062,Bole,Apartment,12500000,96.0,2.0,2.0,Furnished,48.0,130208.33333333333,none,passed,,within_fences
 4199275,Yeka,Apartment,24000000,230.0,3.0,2.0,Unfurnished,76.66666666666667,104347.82608695653,none,passed,,within_fences
+4199601,Bole,Apartment,22655000,197.0,3.0,3.0,Semi-Furnished,65.66666666666667,115000.0,none,passed,,within_fences
 4199871,Bole,Apartment,24840000,216.0,4.0,3.0,Semi-Furnished,54.0,115000.0,none,passed,,within_fences
 4201371,Bole,Apartment,15300000,180.0,3.0,2.0,Furnished,60.0,85000.0,none,passed,,within_fences
 4201630,Yeka,Apartment,28000000,201.0,4.0,3.0,Unfurnished,50.25,139303.48258706467,none,passed,,within_fences
@@ -2766,6 +2881,7 @@ id,region,property_type,price_etb,area_sqm,bedrooms,bathrooms,furnishing,sqm_per
 4202904,Bole,Apartment,55000000,175.0,5.0,6.0,Furnished,35.0,314285.71428571426,none,4.7,,not_assessed
 4203139,Yeka,Apartment,24000000,218.0,3.0,3.0,Semi-Furnished,72.66666666666667,110091.74311926606,none,passed,,within_fences
 4203525,Bole,Apartment,11500000,68.0,2.0,1.0,Unfurnished,34.0,169117.64705882352,none,passed,,within_fences
+4205390,Bole,Apartment,56000000,297.0,3.0,5.0,Unfurnished,99.0,188552.18855218854,none,passed,,"price_etb, area_sqm"
 4205937,Bole,Apartment,17700000,170.0,3.0,2.0,Furnished,56.666666666666664,104117.64705882352,none,passed,,within_fences
 4206245,Yeka,Apartment,15999968,127.0,3.0,3.0,Semi-Furnished,42.333333333333336,125984.0,none,passed,,within_fences
 4207233,Bole,Apartment,7700000,52.0,1.0,1.0,Furnished,52.0,148076.92307692306,none,passed,,within_fences

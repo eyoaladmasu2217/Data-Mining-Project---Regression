@@ -103,6 +103,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 813205,Bole,structured,True,complete,ok,retained
 816854,Bole,structured,True,complete,ok,retained
 824627,Bole,structured,True,complete,ok,retained
+827243,Yeka,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
 830318,Bole,structured,True,complete,ok,retained
 859228,Yeka,structured,True,complete,ok,retained
 869697,Bole,structured,True,complete,ok,retained
@@ -124,6 +125,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 921545,Bole,structured,True,complete,ok,retained
 928812,Bole,structured,True,complete,not_reached,sanity_check
 929263,Bole,structured,True,complete,ok,retained
+947112,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 948960,Yeka,structured,True,complete,not_reached,sanity_check
 951147,Bole,structured,True,complete,ok,retained
 959433,Yeka,structured,True,complete,ok,retained
@@ -132,6 +134,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 967680,Bole,structured,True,complete,not_looked_up,missing_photo
 973499,Bole,structured,True,complete,ok,retained
 975944,Yeka,structured,True,complete,ok,retained
+976179,Yeka,structured,True,complete,not_looked_up,missing_photo
 976237,Bole,structured,True,complete,ok,retained
 987129,Bole,structured,True,complete,ok,retained
 988430,Bole,structured,True,complete,ok,retained
@@ -147,6 +150,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 1035669,Bole,structured,True,complete,not_looked_up,missing_photo
 1036657,Yeka,structured,True,complete,ok,retained
 1039195,Bole,structured,True,complete,ok,retained
+1041982,Yeka,structured,True,complete,not_looked_up,missing_photo
 1046687,Bole,structured,True,complete,not_looked_up,missing_photo
 1052876,Yeka,structured,True,complete,ok,retained
 1053445,Bole,structured,True,complete,ok,retained
@@ -155,6 +159,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 1067068,Bole,structured,True,complete,ok,retained
 1067092,Yeka,structured,True,complete,ok,retained
 1069039,Yeka,structured,True,complete,ok,retained
+1069042,Bole,structured,True,complete,not_looked_up,missing_photo
 1069541,Bole,structured,True,complete,ok,retained
 1069565,Bole,structured,True,complete,not_looked_up,missing_photo
 1069575,Bole,structured,True,complete,ok,retained
@@ -177,9 +182,12 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 1111433,Bole,structured,True,complete,ok,retained
 1113001,Bole,structured,True,complete,ok,retained
 1113034,Bole,structured,True,complete,ok,retained
+1113149,Bole,structured,True,complete,not_looked_up,missing_photo
 1115392,Bole,structured,True,complete,ok,retained
+1116967,Bole,structured,True,complete,not_looked_up,missing_photo
 1117179,Bole,structured,True,complete,not_looked_up,missing_photo
 1121813,Bole,structured,True,complete,ok,retained
+1124931,Bole,structured,True,complete,not_looked_up,missing_photo
 1124962,Bole,structured,True,complete,ok,retained
 1124994,Bole,structured,True,complete,ok,retained
 1125029,Bole,structured,True,complete,ok,retained
@@ -209,6 +217,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 1184943,Bole,structured,False,complete,ok,retained
 1187331,Bole,structured,False,complete,ok,retained
 1187401,Bole,structured,True,complete,ok,retained
+1192023,Yeka,structured,False,complete,not_looked_up,missing_photo
 1194129,Yeka,structured,False,complete,ok,retained
 1195145,Bole,structured,False,complete,ok,retained
 1195369,Bole,structured,False,complete,not_looked_up,missing_photo
@@ -219,6 +228,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 1217706,Bole,structured,False,complete,ok,retained
 1225310,Bole,structured,False,complete,ok,retained
 1225955,Bole,structured,True,complete,not_looked_up,missing_photo
+1227736,Bole,structured,False,complete,not_looked_up,missing_photo
 1227750,Bole,structured,False,complete,ok,retained
 1227764,Bole,structured,False,complete,ok,retained
 1228392,Bole,structured,False,complete,ok,retained
@@ -228,7 +238,6 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 1242714,Bole,structured,False,complete,not_reached,sanity_check
 1245091,Bole,structured,True,complete,ok,retained
 1245993,Yeka,structured,True,complete,ok,retained
-1249511,Bole,structured,True,complete,ok,retained
 1254725,Bole,structured,True,complete,not_looked_up,missing_photo
 1254745,Bole,structured,True,complete,not_reached,repeat
 1254843,Bole,structured,True,complete,ok,retained
@@ -254,6 +263,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 1286082,Bole,structured,False,complete,not_looked_up,missing_photo
 1287649,Bole,structured,True,complete,ok,retained
 1288620,Bole,structured,True,complete,ok,retained
+1289228,Yeka,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 1296379,Bole,structured,False,complete,not_reached,sanity_check
 1296813,Bole,structured,True,complete,ok,retained
 1296881,Bole,structured,False,complete,ok,retained
@@ -265,6 +275,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 1360516,Bole,structured,False,complete,ok,retained
 1363625,Bole,structured,False,complete,ok,retained
 1364075,Bole,structured,False,complete,not_looked_up,missing_photo
+1365713,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 1366405,Bole,structured,False,complete,ok,retained
 1366900,Bole,structured,False,complete,not_looked_up,missing_photo
 1367676,Bole,structured,True,complete,ok,retained
@@ -289,18 +300,26 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 1405245,Bole,structured,True,complete,ok,retained
 1414317,Bole,structured,True,complete,ok,retained
 1424047,Bole,structured,False,complete,ok,retained
+1427791,Bole,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
+1430832,Bole,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
 1432593,Yeka,structured,False,complete,ok,retained
 1432615,Yeka,structured,False,complete,ok,retained
 1434164,Yeka,structured,False,complete,ok,retained
 1436654,Bole,structured,False,complete,ok,retained
+1439643,Bole,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
+1439645,Bole,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
 1447831,Bole,structured,False,complete,not_reached,sanity_check
 1455755,Bole,structured,True,complete,ok,retained
 1468920,Yeka,structured,False,complete,ok,retained
+1469653,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 1469834,Bole,structured,False,complete,ok,retained
 1471748,Yeka,structured,False,complete,ok,retained
 1472017,Bole,structured,True,complete,not_reached,sanity_check
+1486727,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
+1492971,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 1494193,Bole,structured,True,complete,ok,retained
 1515975,Bole,structured,False,complete,ok,retained
+1518134,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 1529240,Yeka,structured,True,complete,not_looked_up,missing_photo
 1543620,Yeka,structured,False,complete,ok,retained
 1545418,Yeka,structured,False,complete,ok,retained
@@ -309,6 +328,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 1564098,Bole,structured,True,complete,not_looked_up,missing_photo
 1574234,Yeka,structured,False,complete,ok,retained
 1575251,Bole,structured,True,complete,ok,retained
+1599543,Bole,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
 1600802,Bole,structured,False,complete,not_reached,sanity_check
 1609453,Bole,structured,True,complete,ok,retained
 1614255,Bole,structured,True,complete,not_looked_up,missing_photo
@@ -316,6 +336,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 1614273,Bole,structured,True,complete,ok,retained
 1614860,Yeka,structured,False,complete,ok,retained
 1623307,Yeka,structured,False,complete,ok,retained
+1623786,Bole,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
 1631653,Bole,structured,True,complete,not_looked_up,missing_photo
 1641562,Yeka,structured,False,complete,not_reached,sanity_check
 1654532,Bole,structured,False,complete,ok,retained
@@ -333,13 +354,17 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 1711321,Bole,structured,True,complete,ok,retained
 1716777,Bole,structured,True,complete,not_reached,sanity_check
 1717708,Bole,structured,False,complete,ok,retained
+1724019,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 1735957,Bole,structured,True,complete,ok,retained
 1767244,Bole,structured,False,complete,ok,retained
+1773871,Yeka,structured,True,complete,not_reached,sanity_check
+1774112,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 1778560,Bole,structured,True,complete,ok,retained
 1786128,Bole,structured,True,complete,ok,retained
 1787141,Bole,structured,True,complete,ok,retained
 1791905,Bole,structured,True,complete,ok,retained
 1792145,Bole,structured,True,complete,ok,retained
+1796839,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 1819421,Bole,structured,True,complete,ok,retained
 1820818,Yeka,structured,True,complete,ok,retained
 1837633,Bole,structured,False,complete,ok,retained
@@ -352,6 +377,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 1925704,Bole,structured,True,complete,ok,retained
 1925715,Bole,structured,True,complete,not_reached,sanity_check
 1927038,Bole,structured,True,complete,ok,retained
+1931277,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 1935887,Yeka,structured,False,complete,ok,retained
 1938207,Bole,structured,False,complete,ok,retained
 1938227,Yeka,structured,True,complete,ok,retained
@@ -370,11 +396,13 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 1951684,Bole,structured,True,complete,ok,retained
 1951768,Bole,structured,True,complete,ok,retained
 1958683,Bole,structured,True,complete,ok,retained
+1958993,Bole,structured,False,complete,not_looked_up,missing_photo
 1959719,Bole,structured,True,complete,ok,retained
 1959944,Yeka,structured,True,complete,ok,retained
 1965455,Bole,structured,False,complete,ok,retained
 1976629,Bole,structured,True,complete,ok,retained
 1979811,Bole,structured,True,complete,not_looked_up,missing_photo
+1984550,Bole,structured,False,complete,not_looked_up,missing_photo
 1985304,Bole,structured,False,complete,ok,retained
 1988479,Yeka,structured,True,complete,not_reached,sanity_check
 1992748,Yeka,structured,False,complete,ok,retained
@@ -403,10 +431,12 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 2053844,Bole,structured,False,complete,ok,retained
 2054233,Bole,structured,False,complete,ok,retained
 2054553,Bole,structured,True,complete,ok,retained
+2055549,Bole,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
 2063673,Bole,structured,True,complete,ok,retained
 2069610,Bole,structured,False,complete,ok,retained
 2072317,Bole,structured,False,complete,ok,retained
 2087374,Bole,structured,True,complete,ok,retained
+2087992,Bole,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
 2088072,Bole,structured,True,complete,ok,retained
 2088913,Bole,structured,False,complete,ok,retained
 2090094,Bole,structured,False,complete,not_reached,sanity_check
@@ -429,7 +459,10 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 2107542,Yeka,structured,False,complete,not_reached,sanity_check
 2109911,Bole,structured,False,complete,ok,retained
 2112009,Bole,structured,False,complete,ok,retained
+2112021,Bole,structured,False,complete,not_looked_up,missing_photo
 2112029,Bole,structured,True,complete,not_reached,sanity_check
+2116653,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
+2116658,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 2118490,Yeka,structured,False,complete,not_reached,sanity_check
 2120947,Bole,structured,True,complete,ok,retained
 2121165,Yeka,structured,False,complete,not_reached,sanity_check
@@ -496,6 +529,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 2233191,Yeka,structured,False,complete,ok,retained
 2233740,Bole,structured,True,complete,not_reached,sanity_check
 2236132,Yeka,structured,True,complete,not_reached,sanity_check
+2240657,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 2240987,Yeka,structured,False,complete,ok,retained
 2242444,Bole,structured,True,complete,ok,retained
 2242456,Bole,structured,True,complete,ok,retained
@@ -505,6 +539,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 2242833,Yeka,structured,False,complete,not_reached,sanity_check
 2246266,Bole,structured,False,complete,ok,retained
 2250234,Bole,structured,True,complete,ok,retained
+2252310,Bole,structured,False,complete,not_looked_up,missing_photo
 2255573,Bole,structured,False,complete,not_reached,sanity_check
 2256020,Bole,structured,True,complete,ok,retained
 2262192,Yeka,structured,False,complete,not_reached,sanity_check
@@ -522,10 +557,11 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 2298975,Bole,structured,False,complete,ok,retained
 2301870,Yeka,structured,False,complete,ok,retained
 2306412,Yeka,structured,False,complete,ok,retained
-2309371,Bole,structured,False,complete,ok,retained
 2309838,Yeka,structured,False,complete,ok,retained
 2313740,Bole,structured,True,complete,ok,retained
+2315422,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 2318934,Yeka,structured,False,complete,ok,retained
+2319055,Yeka,structured,False,complete,not_looked_up,missing_photo
 2319697,Bole,structured,False,complete,ok,retained
 2319866,Bole,structured,False,complete,ok,retained
 2326164,Bole,structured,True,complete,ok,retained
@@ -542,6 +578,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 2338182,Bole,structured,True,complete,ok,retained
 2338481,Bole,structured,True,complete,ok,retained
 2338498,Bole,structured,True,complete,ok,retained
+2338544,Bole,structured,True,complete,not_looked_up,missing_photo
 2349185,Yeka,structured,False,complete,not_reached,sanity_check
 2349564,Yeka,structured,False,complete,ok,retained
 2351419,Bole,structured,False,complete,ok,retained
@@ -550,13 +587,15 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 2361876,Bole,structured,False,complete,ok,retained
 2365308,Bole,structured,False,complete,ok,retained
 2368298,Bole,structured,True,complete,ok,retained
+2368806,Bole,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
+2370127,Bole,structured,False,complete,not_looked_up,missing_photo
 2371561,Yeka,structured,False,complete,ok,retained
 2371806,Bole,structured,False,complete,ok,retained
 2373368,Bole,structured,True,complete,ok,retained
 2375100,Yeka,structured,False,complete,ok,retained
 2380290,Bole,structured,False,complete,ok,retained
-2386407,Bole,structured,True,complete,ok,retained
 2390551,Bole,structured,True,complete,ok,retained
+2390571,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 2391076,Bole,structured,True,complete,ok,retained
 2394109,Yeka,structured,False,complete,ok,retained
 2396779,Bole,structured,False,complete,ok,retained
@@ -600,6 +639,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 2460679,Bole,structured,True,complete,ok,retained
 2461489,Bole,structured,False,complete,ok,retained
 2461675,Bole,structured,True,complete,ok,retained
+2461685,Bole,structured,True,complete,not_looked_up,missing_photo
 2463892,Yeka,structured,False,complete,ok,retained
 2464850,Bole,structured,False,complete,ok,retained
 2471655,Yeka,structured,True,complete,not_looked_up,missing_photo
@@ -612,13 +652,17 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 2480453,Bole,structured,True,complete,not_looked_up,missing_photo
 2481315,Bole,structured,False,complete,ok,retained
 2482962,Bole,structured,True,complete,ok,retained
+2488955,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 2489639,Bole,structured,True,complete,not_reached,sanity_check
+2490927,Bole,structured,False,complete,not_looked_up,missing_photo
 2493261,Bole,structured,True,complete,not_looked_up,missing_photo
+2494633,Bole,structured,True,complete,not_looked_up,missing_photo
 2501584,Bole,structured,True,complete,ok,retained
 2505277,Bole,structured,False,complete,ok,retained
 2507872,Yeka,structured,True,complete,ok,retained
 2509221,Bole,structured,True,complete,ok,retained
 2509310,Bole,structured,True,complete,not_reached,sanity_check
+2511664,Bole,structured,True,complete,not_looked_up,missing_photo
 2512541,Bole,structured,True,complete,not_reached,sanity_check
 2513305,Yeka,structured,True,complete,not_reached,sanity_check
 2513540,Bole,structured,True,complete,ok,retained
@@ -629,6 +673,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 2516754,Yeka,structured,True,complete,ok,retained
 2516785,Bole,structured,True,complete,ok,retained
 2517810,Bole,structured,False,complete,ok,retained
+2517945,Bole,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
 2520009,Bole,structured,True,complete,ok,retained
 2520113,Bole,structured,False,complete,not_reached,sanity_check
 2521402,Bole,structured,True,complete,not_reached,sanity_check
@@ -642,6 +687,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 2532210,Yeka,structured,False,complete,ok,retained
 2532532,Bole,structured,True,complete,not_looked_up,missing_photo
 2532980,Bole,structured,True,complete,not_reached,sanity_check
+2537599,Bole,structured,True,complete,not_looked_up,missing_photo
 2540276,Bole,structured,True,complete,not_reached,sanity_check
 2551213,Bole,structured,True,complete,ok,retained
 2558359,Bole,structured,False,complete,ok,retained
@@ -660,6 +706,10 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 2589448,Bole,structured,True,complete,not_reached,sanity_check
 2592372,Yeka,structured,True,complete,ok,retained
 2597304,Yeka,structured,True,complete,ok,retained
+2598119,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
+2598343,Yeka,structured,True,complete,not_looked_up,missing_photo
+2599521,Bole,structured,True,complete,not_looked_up,missing_photo
+2599646,Bole,structured,False,complete,not_looked_up,missing_photo
 2599924,Bole,structured,False,complete,not_looked_up,missing_photo
 2599965,Bole,structured,False,complete,ok,retained
 2599981,Bole,structured,False,complete,ok,retained
@@ -679,28 +729,35 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 2612673,Yeka,structured,False,complete,ok,retained
 2613607,Bole,structured,True,complete,ok,retained
 2615188,Yeka,structured,True,complete,ok,retained
+2621018,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 2621050,Bole,structured,True,complete,ok,retained
 2627193,Bole,structured,True,complete,ok,retained
 2628054,Bole,structured,False,complete,ok,retained
 2628496,Bole,structured,True,complete,ok,retained
 2629385,Yeka,structured,True,complete,ok,retained
 2630485,Yeka,structured,True,complete,ok,retained
+2631405,Bole,structured,True,complete,not_looked_up,missing_photo
+2631420,Bole,structured,True,complete,not_looked_up,missing_photo
 2631429,Bole,structured,True,complete,ok,retained
+2636275,Bole,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
 2636888,Bole,structured,True,complete,ok,retained
 2638390,Bole,structured,False,complete,ok,retained
 2638549,Bole,structured,True,complete,ok,retained
+2641077,Bole,structured,True,complete,not_looked_up,missing_photo
 2643016,Bole,structured,False,complete,ok,retained
 2645045,Bole,structured,True,complete,ok,retained
 2648049,Bole,structured,True,complete,ok,retained
 2648339,Bole,structured,True,complete,ok,retained
 2661231,Bole,structured,True,complete,ok,retained
 2663751,Bole,structured,True,complete,ok,retained
+2670446,Bole,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
 2674466,Bole,structured,True,complete,not_looked_up,missing_photo
 2677562,Bole,structured,False,complete,not_looked_up,missing_photo
 2678660,Bole,structured,False,complete,ok,retained
 2680679,Bole,structured,True,complete,ok,retained
 2681575,Yeka,structured,True,complete,ok,retained
 2684704,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
+2685096,Bole,structured,True,complete,not_looked_up,missing_photo
 2691567,Bole,structured,False,complete,ok,retained
 2694186,Yeka,structured,False,complete,ok,retained
 2694769,Bole,structured,True,complete,not_looked_up,missing_photo
@@ -710,6 +767,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 2702488,Bole,structured,True,complete,ok,retained
 2704576,Bole,structured,False,complete,ok,retained
 2705269,Bole,structured,False,complete,ok,retained
+2705302,Bole,structured,False,complete,not_looked_up,missing_photo
 2708844,Bole,structured,True,complete,ok,retained
 2709864,Bole,structured,True,complete,ok,retained
 2713590,Yeka,structured,False,complete,not_looked_up,missing_photo
@@ -723,6 +781,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 2727949,Bole,structured,True,complete,ok,retained
 2728234,Yeka,structured,False,complete,not_looked_up,missing_photo
 2728284,Yeka,structured,False,complete,ok,retained
+2729028,Bole,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
 2732266,Yeka,structured,False,complete,not_looked_up,missing_photo
 2735008,Bole,structured,False,complete,not_reached,sanity_check
 2738190,Yeka,structured,True,complete,ok,retained
@@ -744,6 +803,8 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 2777336,Bole,structured,True,complete,ok,retained
 2777462,Yeka,structured,True,complete,ok,retained
 2777528,Bole,structured,False,complete,ok,retained
+2782864,Bole,structured,True,complete,not_looked_up,missing_photo
+2782897,Bole,structured,True,complete,not_looked_up,missing_photo
 2787521,Bole,structured,True,complete,ok,retained
 2787858,Bole,structured,False,complete,not_reached,sanity_check
 2787936,Bole,structured,False,complete,not_reached,sanity_check
@@ -751,10 +812,12 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 2787981,Bole,structured,False,complete,not_reached,sanity_check
 2788009,Bole,structured,False,complete,not_reached,sanity_check
 2792687,Bole,structured,True,complete,ok,retained
+2794332,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 2794871,Yeka,structured,False,complete,ok,retained
 2801495,Bole,structured,True,complete,ok,retained
 2808734,Bole,structured,False,complete,not_reached,sanity_check
 2810870,Bole,structured,True,complete,not_found_in_page,missing_photo
+2811705,Bole,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
 2812333,Bole,structured,True,complete,ok,retained
 2812534,Bole,structured,True,complete,ok,retained
 2813310,Bole,structured,True,complete,ok,retained
@@ -766,23 +829,28 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 2835161,Bole,structured,True,complete,ok,retained
 2838133,Bole,structured,True,complete,not_found_in_page,missing_photo
 2838268,Bole,structured,False,complete,not_looked_up,missing_photo
+2839996,Bole,structured,False,complete,not_looked_up,missing_photo
 2840673,Bole,structured,False,complete,not_reached,sanity_check
 2840693,Bole,structured,False,complete,not_reached,sanity_check
 2840749,Bole,structured,False,complete,not_reached,sanity_check
 2840759,Bole,structured,False,complete,not_reached,sanity_check
 2840766,Bole,structured,False,complete,not_reached,sanity_check
+2841112,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 2842462,Bole,structured,True,complete,not_looked_up,missing_photo
 2843197,Bole,structured,False,complete,ok,retained
 2844529,Bole,structured,True,complete,not_found_in_page,missing_photo
 2844543,Bole,structured,True,complete,not_found_in_page,missing_photo
 2846654,Bole,structured,True,complete,ok,retained
+2847433,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 2852353,Bole,structured,False,complete,ok,retained
 2853324,Bole,structured,True,complete,ok,retained
 2853329,Bole,structured,False,complete,ok,retained
+2859672,Bole,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
 2861422,Bole,structured,False,complete,not_reached,sanity_check
 2864254,Bole,structured,False,complete,not_reached,sanity_check
 2866311,Bole,structured,True,complete,ok,retained
 2870370,Bole,structured,True,complete,ok,retained
+2870375,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 2871065,Bole,structured,False,complete,not_looked_up,missing_photo
 2872250,Bole,structured,False,complete,ok,retained
 2874768,Bole,structured,True,complete,ok,retained
@@ -804,7 +872,9 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 2886826,Bole,structured,True,complete,ok,retained
 2888985,Bole,structured,True,complete,ok,retained
 2890738,Bole,structured,True,complete,not_reached,sanity_check
+2890746,Bole,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
 2890946,Bole,structured,True,complete,not_looked_up,missing_photo
+2891104,Bole,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
 2892856,Bole,structured,True,complete,ok,retained
 2892865,Bole,structured,True,complete,ok,retained
 2895049,Bole,structured,False,complete,ok,retained
@@ -816,6 +886,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 2898771,Bole,structured,True,complete,ok,retained
 2898799,Bole,structured,False,complete,not_reached,repeat
 2900260,Bole,structured,False,complete,ok,retained
+2900535,Bole,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
 2900966,Bole,structured,False,complete,ok,retained
 2902174,Bole,structured,True,complete,ok,retained
 2902712,Bole,structured,False,complete,not_looked_up,missing_photo
@@ -827,14 +898,18 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 2918424,Bole,structured,False,complete,ok,retained
 2919293,Bole,structured,False,complete,ok,retained
 2919396,Bole,structured,True,complete,not_looked_up,missing_photo
+2919556,Bole,structured,False,complete,not_looked_up,missing_photo
 2920399,Bole,structured,False,complete,ok,retained
 2922064,Yeka,structured,True,complete,ok,retained
 2922220,Bole,structured,False,complete,not_looked_up,missing_photo
 2922236,Yeka,structured,False,complete,ok,retained
 2922506,Bole,structured,False,complete,ok,retained
+2922715,Bole,structured,True,complete,not_looked_up,missing_photo
 2924785,Bole,structured,False,complete,ok,retained
 2926194,Bole,structured,False,complete,not_reached,sanity_check
+2927447,Bole,structured,False,complete,not_looked_up,missing_photo
 2934576,Bole,structured,False,complete,not_looked_up,missing_photo
+2936038,Bole,structured,True,complete,not_looked_up,missing_photo
 2936227,Bole,structured,False,complete,ok,retained
 2937084,Yeka,structured,True,complete,not_looked_up,missing_photo
 2940052,Bole,structured,True,complete,ok,retained
@@ -851,10 +926,11 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 2945212,Yeka,structured,True,complete,ok,retained
 2945738,Bole,structured,False,complete,ok,retained
 2946062,Bole,structured,False,complete,ok,retained
+2947744,Bole,structured,False,complete,not_looked_up,missing_photo
 2948025,Bole,structured,True,complete,ok,retained
-2948868,Bole,structured,True,complete,not_looked_up,missing_photo
-2948883,Bole,structured,True,complete,not_reached,repeat
+2948883,Bole,structured,True,complete,not_found_in_page,missing_photo
 2950644,Bole,structured,False,complete,not_looked_up,missing_photo
+2955908,Bole,structured,True,complete,not_reached,sanity_check
 2958822,Bole,structured,False,complete,not_looked_up,missing_photo
 2959971,Bole,structured,True,complete,ok,retained
 2961338,Bole,structured,True,complete,ok,retained
@@ -864,10 +940,13 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 2964941,Bole,structured,False,complete,not_looked_up,missing_photo
 2966525,Bole,structured,True,complete,ok,retained
 2967399,Bole,structured,True,complete,ok,retained
+2967863,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 2968440,Bole,structured,True,complete,not_reached,sanity_check
 2969613,Bole,structured,True,complete,ok,retained
+2972247,Bole,structured,True,complete,not_looked_up,missing_photo
 2973183,Bole,structured,False,complete,ok,retained
 2973895,Bole,structured,False,complete,ok,retained
+2974561,Bole,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
 2977232,Bole,structured,True,complete,ok,retained
 2978728,Bole,structured,True,complete,ok,retained
 2979251,Bole,structured,False,complete,ok,retained
@@ -884,6 +963,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 2986683,Bole,structured,False,complete,ok,retained
 2988863,Bole,structured,False,complete,not_reached,repeat
 2991594,Bole,structured,False,complete,ok,retained
+2991793,Bole,structured,False,complete,not_looked_up,missing_photo
 2991811,Bole,structured,False,complete,not_looked_up,missing_photo
 2991822,Yeka,structured,False,complete,ok,retained
 2992350,Bole,structured,False,complete,ok,retained
@@ -913,6 +993,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3012234,Bole,structured,True,complete,ok,retained
 3012315,Yeka,structured,True,complete,ok,retained
 3012359,Bole,structured,False,complete,not_looked_up,missing_photo
+3012517,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 3012549,Bole,structured,False,complete,ok,retained
 3014520,Bole,structured,True,complete,ok,retained
 3015397,Bole,structured,False,complete,ok,retained
@@ -921,7 +1002,9 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3020198,Bole,structured,True,complete,not_looked_up,missing_photo
 3023525,Bole,structured,True,complete,ok,retained
 3024193,Bole,structured,False,complete,ok,retained
+3025515,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 3027330,Bole,structured,False,complete,ok,retained
+3027490,Yeka,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 3027496,Yeka,structured,True,complete,ok,retained
 3031026,Yeka,structured,True,complete,ok,retained
 3032902,Bole,structured,False,complete,not_looked_up,missing_photo
@@ -979,6 +1062,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3095964,Bole,structured,False,complete,ok,retained
 3096976,Bole,structured,True,complete,ok,retained
 3097415,Yeka,structured,False,complete,ok,retained
+3098740,Bole,structured,False,complete,not_looked_up,missing_photo
 3099092,Bole,structured,False,complete,not_looked_up,missing_photo
 3100196,Bole,structured,False,complete,not_looked_up,missing_photo
 3101988,Yeka,structured,True,complete,ok,retained
@@ -986,6 +1070,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3104857,Bole,structured,False,complete,ok,retained
 3104883,Bole,structured,False,complete,ok,retained
 3106397,Bole,structured,True,complete,ok,retained
+3109967,Bole,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
 3111391,Bole,structured,True,complete,ok,retained
 3111779,Bole,structured,False,complete,ok,retained
 3112121,Yeka,structured,False,complete,ok,retained
@@ -1012,6 +1097,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3140502,Bole,structured,True,complete,not_found_in_page,missing_photo
 3141038,Bole,structured,True,complete,not_reached,sanity_check
 3141710,Bole,structured,False,complete,ok,retained
+3143421,Bole,structured,False,complete,not_looked_up,missing_photo
 3144073,Yeka,structured,False,complete,ok,retained
 3145002,Bole,structured,True,complete,ok,retained
 3147654,Bole,structured,True,complete,not_looked_up,missing_photo
@@ -1022,6 +1108,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3159606,Bole,structured,True,complete,not_looked_up,missing_photo
 3159627,Bole,structured,True,complete,not_looked_up,missing_photo
 3159639,Bole,structured,True,complete,ok,retained
+3160592,Bole,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
 3163980,Bole,structured,False,complete,ok,retained
 3164007,Bole,structured,False,complete,ok,retained
 3164229,Yeka,structured,False,complete,ok,retained
@@ -1050,6 +1137,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3193070,Yeka,structured,False,complete,ok,retained
 3193471,Bole,structured,False,complete,ok,retained
 3193826,Bole,structured,True,complete,ok,retained
+3195375,Bole,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
 3196390,Yeka,structured,True,complete,ok,retained
 3197131,Bole,structured,True,complete,ok,retained
 3197147,Bole,structured,True,complete,ok,retained
@@ -1060,6 +1148,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3202392,Bole,structured,False,complete,ok,retained
 3202394,Bole,structured,True,complete,ok,retained
 3203747,Bole,structured,False,complete,ok,retained
+3204330,Bole,structured,False,complete,not_looked_up,missing_photo
 3205968,Yeka,structured,False,complete,not_looked_up,missing_photo
 3208458,Bole,structured,True,complete,ok,retained
 3209794,Bole,structured,False,complete,ok,retained
@@ -1069,9 +1158,12 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3215424,Bole,structured,False,complete,ok,retained
 3217320,Bole,structured,True,complete,ok,retained
 3218441,Bole,structured,True,complete,ok,retained
+3222206,Bole,structured,False,complete,not_looked_up,missing_photo
 3222407,Bole,structured,False,complete,ok,retained
+3222726,Yeka,structured,False,complete,not_looked_up,missing_photo
 3224011,Bole,structured,False,complete,ok,retained
 3224554,Bole,structured,False,complete,ok,retained
+3229635,Yeka,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 3231661,Bole,structured,False,complete,ok,retained
 3232793,Bole,structured,False,complete,ok,retained
 3234921,Yeka,structured,False,complete,not_reached,sanity_check
@@ -1089,6 +1181,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3250839,Bole,structured,True,complete,ok,retained
 3251994,Bole,structured,True,complete,ok,retained
 3252667,Yeka,structured,True,complete,not_looked_up,missing_photo
+3253615,Bole,structured,True,complete,not_looked_up,missing_photo
 3256489,Yeka,structured,True,complete,not_looked_up,missing_photo
 3257290,Yeka,structured,False,complete,ok,retained
 3258853,Yeka,structured,False,complete,ok,retained
@@ -1101,8 +1194,10 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3272216,Bole,structured,False,complete,ok,retained
 3272478,Bole,structured,True,complete,ok,retained
 3272644,Yeka,structured,False,complete,ok,retained
+3275367,Bole,structured,False,complete,not_looked_up,missing_photo
 3276178,Bole,structured,True,complete,ok,retained
 3276809,Bole,structured,True,complete,ok,retained
+3277287,Bole,structured,True,complete,not_looked_up,missing_photo
 3279689,Bole,structured,True,complete,not_reached,sanity_check
 3279756,Bole,structured,False,complete,ok,retained
 3281176,Bole,structured,False,complete,ok,retained
@@ -1112,6 +1207,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3283678,Yeka,structured,True,complete,ok,retained
 3283934,Bole,structured,False,complete,ok,retained
 3285758,Bole,structured,True,complete,ok,retained
+3285907,Bole,structured,False,complete,not_looked_up,missing_photo
 3285922,Bole,structured,False,complete,ok,retained
 3286066,Bole,structured,True,complete,ok,retained
 3286421,Bole,structured,True,complete,ok,retained
@@ -1148,6 +1244,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3320572,Bole,structured,False,complete,ok,retained
 3323248,Bole,structured,False,complete,not_looked_up,missing_photo
 3325587,Yeka,structured,False,complete,ok,retained
+3326006,Yeka,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 3326339,Bole,structured,True,complete,ok,retained
 3329387,Yeka,structured,False,complete,ok,retained
 3331162,Yeka,structured,False,complete,ok,retained
@@ -1163,6 +1260,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3337654,Bole,structured,True,complete,ok,retained
 3337930,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 3338274,Bole,structured,False,complete,not_looked_up,missing_photo
+3338631,Yeka,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
 3338714,Bole,structured,False,complete,ok,retained
 3338758,Bole,structured,False,complete,ok,retained
 3343712,Bole,structured,True,complete,ok,retained
@@ -1173,11 +1271,14 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3352180,Bole,structured,False,complete,ok,retained
 3353461,Yeka,structured,True,complete,ok,retained
 3356847,Yeka,structured,True,complete,ok,retained
+3357734,Bole,structured,True,complete,not_looked_up,missing_photo
+3357750,Bole,structured,True,complete,not_reached,repeat
 3360204,Bole,structured,False,complete,not_reached,sanity_check
 3361139,Bole,structured,False,complete,ok,retained
 3362343,Bole,structured,False,complete,not_looked_up,missing_photo
 3362822,Bole,structured,True,complete,ok,retained
 3363883,Bole,structured,False,complete,ok,retained
+3364031,Bole,structured,False,complete,not_looked_up,missing_photo
 3364197,Bole,structured,False,complete,not_looked_up,missing_photo
 3365952,Bole,structured,False,complete,not_looked_up,missing_photo
 3366080,Yeka,structured,False,complete,not_found_in_page,missing_photo
@@ -1186,13 +1287,19 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3369258,Bole,structured,False,complete,not_reached,sanity_check
 3369272,Bole,structured,True,complete,ok,retained
 3370441,Bole,structured,False,complete,ok,retained
+3370625,Bole,structured,False,complete,not_looked_up,missing_photo
+3370693,Bole,structured,True,complete,not_looked_up,missing_photo
 3373197,Bole,structured,True,complete,ok,retained
 3373214,Bole,structured,True,complete,ok,retained
 3373593,Yeka,structured,False,complete,ok,retained
 3376030,Bole,structured,False,complete,ok,retained
+3376048,Bole,structured,False,complete,not_looked_up,missing_photo
 3378049,Bole,structured,False,complete,ok,retained
+3380241,Bole,structured,False,complete,not_reached,sanity_check
 3381054,Yeka,structured,True,complete,not_looked_up,missing_photo
+3381494,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 3381684,Bole,structured,True,complete,ok,retained
+3381852,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 3382123,Yeka,structured,True,complete,ok,retained
 3382611,Bole,structured,True,complete,not_looked_up,missing_photo
 3382925,Bole,structured,True,complete,ok,retained
@@ -1222,12 +1329,14 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3392587,Bole,structured,True,complete,ok,retained
 3392962,Bole,structured,True,complete,not_reached,sanity_check
 3392982,Bole,structured,True,complete,ok,retained
+3393040,Bole,structured,False,complete,not_looked_up,missing_photo
 3393940,Yeka,structured,False,complete,ok,retained
 3397447,Yeka,structured,False,complete,ok,retained
 3397509,Bole,structured,False,complete,not_looked_up,missing_photo
 3397544,Bole,structured,True,complete,ok,retained
 3397620,Bole,structured,True,complete,ok,retained
 3397645,Bole,structured,False,complete,not_looked_up,missing_photo
+3397762,Yeka,structured,True,complete,not_looked_up,missing_photo
 3399555,Bole,structured,True,complete,not_looked_up,missing_photo
 3399591,Bole,structured,False,complete,ok,retained
 3399679,Bole,structured,False,complete,not_looked_up,missing_photo
@@ -1249,11 +1358,15 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3416623,Bole,structured,True,complete,ok,retained
 3417077,Yeka,structured,False,complete,ok,retained
 3418418,Bole,structured,False,complete,ok,retained
+3418970,Yeka,structured,False,complete,not_looked_up,missing_photo
 3421468,Bole,structured,True,complete,not_looked_up,missing_photo
 3421789,Bole,structured,True,complete,not_looked_up,missing_photo
 3421955,Bole,structured,True,complete,ok,retained
+3422611,Bole,structured,False,complete,not_looked_up,missing_photo
 3424168,Yeka,structured,True,complete,not_found_in_page,missing_photo
 3424382,Bole,structured,True,complete,ok,retained
+3425198,Bole,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
+3425228,Bole,structured,False,complete,not_looked_up,missing_photo
 3425489,Bole,structured,True,complete,ok,retained
 3428558,Bole,structured,True,complete,ok,retained
 3428563,Bole,structured,True,complete,ok,retained
@@ -1268,6 +1381,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3442118,Bole,structured,False,complete,ok,retained
 3443341,Bole,structured,True,complete,not_looked_up,missing_photo
 3443398,Yeka,structured,True,complete,ok,retained
+3443595,Yeka,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 3444220,Bole,structured,False,complete,ok,retained
 3444676,Bole,structured,False,complete,ok,retained
 3445083,Bole,structured,False,complete,ok,retained
@@ -1294,12 +1408,14 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3462264,Bole,structured,True,complete,ok,retained
 3462752,Yeka,structured,False,complete,ok,retained
 3463589,Bole,structured,True,complete,ok,retained
+3464900,Yeka,structured,True,complete,not_looked_up,missing_photo
 3466230,Yeka,structured,True,complete,not_reached,sanity_check
 3466683,Yeka,structured,False,complete,not_looked_up,missing_photo
 3468845,Bole,structured,False,complete,not_found_in_page,missing_photo
 3469406,Yeka,structured,False,complete,ok,retained
 3469415,Yeka,structured,False,complete,ok,retained
 3469428,Yeka,structured,False,complete,ok,retained
+3471357,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 3472606,Yeka,structured,False,complete,ok,retained
 3472765,Bole,structured,False,complete,ok,retained
 3474663,Bole,structured,False,complete,ok,retained
@@ -1313,6 +1429,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3478409,Bole,structured,False,complete,ok,retained
 3479401,Bole,structured,False,complete,ok,retained
 3479413,Bole,structured,False,complete,ok,retained
+3480721,Bole,structured,True,complete,not_looked_up,missing_photo
 3482594,Bole,structured,True,complete,ok,retained
 3482775,Bole,structured,True,complete,ok,retained
 3482943,Yeka,structured,True,complete,ok,retained
@@ -1336,16 +1453,21 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3499475,Bole,structured,False,complete,ok,retained
 3502311,Bole,structured,True,complete,not_reached,sanity_check
 3503229,Bole,structured,True,complete,ok,retained
+3503259,Bole,structured,True,complete,not_looked_up,missing_photo
 3503269,Bole,structured,True,complete,ok,retained
+3503430,Bole,listing_text,True,bedrooms + bathrooms + furnishing,not_reached,missing_core
 3503987,Bole,structured,False,complete,ok,retained
 3505210,Bole,structured,False,complete,ok,retained
 3505710,Bole,structured,False,complete,ok,retained
 3506028,Bole,structured,True,complete,ok,retained
 3506225,Yeka,structured,False,complete,ok,retained
 3506711,Bole,structured,True,complete,ok,retained
+3507490,Bole,structured,False,complete,not_looked_up,missing_photo
 3508183,Bole,structured,True,complete,not_looked_up,missing_photo
+3510791,Bole,structured,True,complete,not_looked_up,missing_photo
 3511611,Bole,structured,True,complete,ok,retained
 3512608,Bole,structured,True,complete,ok,retained
+3514411,Yeka,structured,False,complete,not_looked_up,missing_photo
 3514448,Yeka,structured,False,complete,ok,retained
 3516017,Bole,structured,False,complete,not_found_in_page,missing_photo
 3516959,Yeka,structured,False,complete,ok,retained
@@ -1353,6 +1475,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3517070,Bole,structured,False,complete,ok,retained
 3518893,Bole,structured,False,complete,ok,retained
 3518974,Bole,structured,False,complete,ok,retained
+3519788,Bole,structured,False,complete,not_reached,sanity_check
 3519966,Bole,structured,False,complete,not_looked_up,missing_photo
 3520472,Bole,structured,False,complete,ok,retained
 3521610,Bole,structured,True,complete,not_looked_up,missing_photo
@@ -1361,11 +1484,13 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3522761,Yeka,structured,False,complete,not_found_in_page,missing_photo
 3524515,Bole,structured,False,complete,ok,retained
 3525132,Bole,structured,False,complete,ok,retained
+3526286,Bole,structured,False,complete,not_looked_up,missing_photo
 3526904,Bole,structured,True,complete,ok,retained
 3527112,Yeka,structured,False,complete,ok,retained
 3528115,Yeka,structured,True,complete,ok,retained
 3528339,Bole,structured,True,complete,ok,retained
 3528878,Bole,structured,False,complete,ok,retained
+3528892,Bole,structured,False,complete,not_looked_up,missing_photo
 3530006,Yeka,structured,False,complete,not_found_in_page,missing_photo
 3530123,Bole,structured,True,complete,ok,retained
 3530384,Yeka,structured,False,complete,not_reached,repeat
@@ -1392,11 +1517,13 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3544850,Bole,structured,False,complete,ok,retained
 3545967,Bole,structured,False,complete,ok,retained
 3546609,Bole,structured,True,complete,ok,retained
+3546613,Yeka,structured,False,complete,not_looked_up,missing_photo
 3546831,Yeka,structured,True,complete,ok,retained
 3547269,Yeka,structured,True,complete,ok,retained
 3553524,Yeka,structured,False,complete,ok,retained
 3553618,Bole,structured,True,complete,ok,retained
 3554257,Bole,structured,False,complete,ok,retained
+3554446,Yeka,structured,False,complete,not_looked_up,missing_photo
 3554730,Bole,structured,True,complete,ok,retained
 3555841,Bole,structured,True,complete,ok,retained
 3557380,Bole,structured,False,complete,ok,retained
@@ -1404,6 +1531,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3558758,Yeka,structured,False,complete,ok,retained
 3559693,Bole,structured,True,complete,not_reached,sanity_check
 3560738,Yeka,structured,False,complete,ok,retained
+3560774,Bole,structured,False,complete,not_looked_up,missing_photo
 3563816,Yeka,structured,False,complete,not_reached,sanity_check
 3565695,Bole,structured,False,complete,not_reached,sanity_check
 3566104,Bole,structured,True,complete,not_reached,sanity_check
@@ -1422,6 +1550,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3581322,Bole,structured,False,complete,not_looked_up,missing_photo
 3582463,Bole,structured,False,complete,ok,retained
 3582722,Bole,structured,True,complete,ok,retained
+3583003,Yeka,structured,True,complete,not_looked_up,missing_photo
 3583641,Yeka,structured,False,complete,ok,retained
 3585310,Bole,structured,False,complete,not_looked_up,missing_photo
 3592807,Bole,structured,False,complete,ok,retained
@@ -1443,12 +1572,14 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3601535,Yeka,structured,True,complete,ok,retained
 3601564,Yeka,structured,True,complete,ok,retained
 3601598,Yeka,structured,True,complete,ok,retained
+3602185,Yeka,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 3602843,Bole,structured,False,complete,ok,retained
 3602855,Bole,structured,False,complete,not_looked_up,missing_photo
 3603056,Bole,structured,True,complete,not_reached,sanity_check
 3603232,Bole,structured,True,complete,not_reached,sanity_check
 3603626,Bole,structured,False,complete,not_found_in_page,missing_photo
 3603637,Bole,structured,False,complete,not_looked_up,missing_photo
+3604245,Yeka,structured,False,complete,not_looked_up,missing_photo
 3604543,Bole,structured,False,complete,ok,retained
 3605038,Bole,structured,False,complete,ok,retained
 3605449,Bole,structured,False,complete,ok,retained
@@ -1469,6 +1600,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3610709,Bole,structured,True,complete,not_reached,sanity_check
 3612140,Yeka,structured,False,complete,not_found_in_page,missing_photo
 3612373,Yeka,structured,True,complete,ok,retained
+3613553,Bole,structured,False,complete,not_looked_up,missing_photo
 3615087,Bole,structured,False,complete,not_found_in_page,missing_photo
 3615338,Bole,structured,True,complete,ok,retained
 3615685,Bole,structured,False,complete,ok,retained
@@ -1484,6 +1616,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3618651,Yeka,structured,False,complete,ok,retained
 3618728,Bole,structured,False,complete,ok,retained
 3619009,Bole,structured,False,complete,not_looked_up,missing_photo
+3619051,Bole,structured,True,complete,not_looked_up,missing_photo
 3619081,Bole,structured,False,complete,ok,retained
 3619106,Bole,structured,False,complete,not_looked_up,missing_photo
 3619112,Yeka,structured,False,complete,ok,retained
@@ -1524,6 +1657,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3631727,Bole,structured,False,complete,ok,retained
 3632177,Bole,structured,False,complete,ok,retained
 3632193,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
+3632438,Yeka,structured,True,complete,not_looked_up,missing_photo
 3632550,Bole,structured,False,complete,ok,retained
 3633940,Bole,structured,False,complete,not_looked_up,missing_photo
 3634336,Bole,structured,False,complete,not_looked_up,missing_photo
@@ -1558,6 +1692,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3646189,Bole,structured,False,complete,ok,retained
 3646531,Yeka,structured,False,complete,not_looked_up,missing_photo
 3647216,Bole,structured,False,complete,not_reached,sanity_check
+3647739,Bole,structured,False,complete,not_looked_up,missing_photo
 3647983,Bole,structured,False,complete,not_looked_up,missing_photo
 3648112,Bole,structured,False,complete,ok,retained
 3648634,Bole,structured,True,complete,ok,retained
@@ -1586,6 +1721,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3653999,Bole,structured,True,complete,not_reached,sanity_check
 3654145,Bole,structured,False,complete,ok,retained
 3654351,Bole,structured,True,complete,ok,retained
+3654575,Bole,structured,False,complete,not_looked_up,missing_photo
 3654632,Bole,structured,False,complete,ok,retained
 3654779,Bole,structured,True,complete,ok,retained
 3655297,Bole,structured,False,complete,ok,retained
@@ -1654,8 +1790,10 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3676776,Bole,structured,True,complete,not_looked_up,missing_photo
 3676858,Bole,structured,True,complete,ok,retained
 3677003,Bole,structured,False,complete,ok,retained
+3677320,Yeka,structured,False,complete,not_looked_up,missing_photo
 3677700,Bole,structured,True,complete,ok,retained
 3677825,Bole,structured,False,complete,ok,retained
+3678445,Bole,structured,False,complete,not_looked_up,missing_photo
 3679099,Bole,structured,True,complete,ok,retained
 3679842,Bole,structured,True,complete,ok,retained
 3679847,Yeka,structured,False,complete,ok,retained
@@ -1679,6 +1817,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3687617,Bole,structured,True,complete,ok,retained
 3688233,Bole,structured,True,complete,ok,retained
 3688644,Bole,structured,True,complete,not_reached,repeat
+3688701,Bole,structured,False,complete,not_reached,sanity_check
 3689181,Yeka,structured,True,complete,ok,retained
 3689397,Bole,structured,True,complete,ok,retained
 3690067,Bole,structured,False,complete,not_looked_up,missing_photo
@@ -1758,6 +1897,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3719690,Yeka,structured,False,complete,ok,retained
 3720013,Bole,structured,False,complete,not_looked_up,missing_photo
 3720879,Bole,structured,False,complete,ok,retained
+3720994,Bole,structured,False,complete,not_looked_up,missing_photo
 3721200,Bole,structured,True,complete,ok,retained
 3721250,Bole,structured,True,complete,ok,retained
 3721286,Bole,structured,True,complete,ok,retained
@@ -1806,7 +1946,6 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3739964,Yeka,structured,False,complete,ok,retained
 3739972,Yeka,structured,False,complete,not_reached,sanity_check
 3740003,Bole,structured,False,complete,ok,retained
-3740026,Yeka,structured,True,complete,ok,retained
 3740930,Bole,structured,False,complete,ok,retained
 3741629,Bole,structured,True,complete,ok,retained
 3741804,Bole,structured,True,complete,ok,retained
@@ -1823,6 +1962,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3747180,Yeka,structured,False,complete,ok,retained
 3747220,Yeka,structured,False,complete,ok,retained
 3747278,Yeka,structured,False,complete,ok,retained
+3747690,Bole,structured,False,complete,not_looked_up,missing_photo
 3748017,Bole,structured,False,complete,not_looked_up,missing_photo
 3748364,Bole,structured,False,complete,ok,retained
 3748389,Yeka,structured,False,complete,ok,retained
@@ -1840,6 +1980,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3756646,Bole,structured,True,complete,not_looked_up,missing_photo
 3756716,Bole,structured,False,complete,ok,retained
 3756735,Yeka,structured,True,complete,ok,retained
+3756838,Yeka,structured,False,complete,not_looked_up,missing_photo
 3757081,Bole,structured,False,complete,ok,retained
 3758437,Bole,structured,False,complete,ok,retained
 3759257,Yeka,structured,False,complete,ok,retained
@@ -1872,11 +2013,13 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3769933,Yeka,structured,False,complete,ok,retained
 3770033,Bole,structured,False,complete,ok,retained
 3770856,Bole,structured,True,complete,ok,retained
+3772127,Bole,structured,False,complete,not_looked_up,missing_photo
 3773327,Bole,structured,True,complete,not_looked_up,missing_photo
 3773549,Bole,structured,True,complete,not_reached,sanity_check
 3774114,Bole,structured,True,complete,ok,retained
 3774120,Bole,structured,True,complete,ok,retained
 3774487,Bole,structured,False,complete,ok,retained
+3774566,Yeka,structured,True,complete,not_looked_up,missing_photo
 3775006,Yeka,structured,False,complete,not_reached,sanity_check
 3778000,Bole,structured,False,complete,not_looked_up,missing_photo
 3778024,Bole,structured,False,complete,ok,retained
@@ -1884,6 +2027,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3779088,Yeka,structured,False,complete,ok,retained
 3779115,Bole,structured,True,complete,ok,retained
 3779156,Bole,structured,False,complete,ok,retained
+3779182,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 3779227,Bole,structured,False,complete,ok,retained
 3779638,Bole,structured,False,complete,ok,retained
 3781805,Bole,structured,True,complete,ok,retained
@@ -1924,6 +2068,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3798476,Yeka,structured,False,complete,ok,retained
 3798925,Bole,structured,False,complete,ok,retained
 3798930,Bole,structured,True,complete,ok,retained
+3798952,Bole,structured,False,complete,not_looked_up,missing_photo
 3799571,Bole,structured,True,complete,ok,retained
 3800099,Bole,structured,False,complete,ok,retained
 3800208,Bole,structured,True,complete,ok,retained
@@ -1933,7 +2078,6 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3800680,Bole,structured,False,complete,ok,retained
 3801693,Bole,structured,True,complete,ok,retained
 3801816,Yeka,structured,False,complete,ok,retained
-3802043,Yeka,structured,False,complete,not_reached,sanity_check
 3802399,Bole,structured,False,complete,ok,retained
 3802905,Bole,structured,True,complete,ok,retained
 3803280,Bole,structured,True,complete,ok,retained
@@ -1941,6 +2085,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3804360,Bole,structured,False,complete,ok,retained
 3804867,Bole,structured,False,complete,ok,retained
 3807967,Yeka,structured,False,complete,ok,retained
+3808727,Bole,structured,False,complete,not_looked_up,missing_photo
 3808773,Bole,structured,False,complete,ok,retained
 3808833,Bole,structured,False,complete,ok,retained
 3809511,Yeka,structured,False,complete,ok,retained
@@ -1963,6 +2108,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3816326,Bole,structured,True,complete,ok,retained
 3816751,Bole,structured,True,complete,not_looked_up,missing_photo
 3818377,Bole,structured,False,complete,not_looked_up,missing_photo
+3818677,Bole,structured,False,complete,ok,retained
 3818763,Bole,structured,False,complete,ok,retained
 3820452,Bole,structured,True,complete,ok,retained
 3820464,Bole,structured,True,complete,ok,retained
@@ -2023,18 +2169,21 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3857165,Bole,structured,True,complete,ok,retained
 3857472,Bole,structured,True,complete,not_looked_up,missing_photo
 3857853,Bole,structured,True,complete,ok,retained
+3857856,Yeka,structured,False,complete,not_looked_up,missing_photo
+3858411,Yeka,structured,False,complete,not_looked_up,missing_photo
 3859499,Yeka,structured,True,complete,not_looked_up,missing_photo
 3859680,Bole,structured,False,complete,ok,retained
 3859697,Bole,structured,False,complete,ok,retained
 3860285,Bole,structured,False,complete,ok,retained
 3860325,Bole,structured,False,complete,not_looked_up,missing_photo
 3860795,Bole,structured,True,complete,ok,retained
+3861126,Bole,structured,False,complete,not_looked_up,missing_photo
 3861585,Yeka,structured,True,complete,ok,retained
+3861968,Bole,structured,False,complete,not_looked_up,missing_photo
 3863621,Bole,structured,True,complete,not_looked_up,missing_photo
 3863732,Yeka,structured,False,complete,ok,retained
 3863813,Bole,structured,False,complete,ok,retained
 3863885,Bole,structured,False,complete,ok,retained
-3865038,Bole,structured,False,complete,ok,retained
 3865477,Bole,structured,True,complete,ok,retained
 3865758,Bole,structured,False,complete,not_reached,sanity_check
 3866918,Bole,structured,True,complete,ok,retained
@@ -2129,6 +2278,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3901630,Bole,structured,False,complete,ok,retained
 3901926,Bole,structured,False,complete,not_looked_up,missing_photo
 3902313,Yeka,structured,False,complete,not_reached,sanity_check
+3903081,Bole,structured,False,complete,not_looked_up,missing_photo
 3903985,Bole,structured,True,complete,ok,retained
 3904384,Bole,structured,False,complete,not_reached,sanity_check
 3905004,Bole,structured,False,complete,not_reached,sanity_check
@@ -2138,7 +2288,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3905863,Bole,structured,False,complete,not_looked_up,missing_photo
 3906125,Bole,structured,False,complete,not_reached,sanity_check
 3906824,Yeka,missing,True,area_sqm,not_reached,missing_core
-3907431,Bole,structured,True,complete,ok,retained
+3907910,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 3908305,Bole,structured,True,complete,not_reached,sanity_check
 3908338,Bole,structured,False,complete,not_reached,sanity_check
 3908648,Yeka,structured,True,complete,ok,retained
@@ -2175,6 +2325,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3924455,Bole,structured,False,complete,not_looked_up,missing_photo
 3924489,Bole,structured,False,complete,ok,retained
 3924513,Bole,structured,True,complete,not_reached,sanity_check
+3924543,Bole,structured,False,complete,not_looked_up,missing_photo
 3924647,Bole,structured,False,complete,not_looked_up,missing_photo
 3925098,Bole,structured,True,complete,ok,retained
 3925324,Bole,structured,False,complete,ok,retained
@@ -2185,6 +2336,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3926324,Bole,structured,True,complete,ok,retained
 3927220,Bole,structured,False,complete,ok,retained
 3927608,Bole,structured,True,complete,ok,retained
+3927778,Yeka,structured,False,complete,not_reached,sanity_check
 3928440,Bole,structured,False,complete,not_looked_up,missing_photo
 3928595,Bole,structured,False,complete,ok,retained
 3929150,Bole,structured,False,complete,ok,retained
@@ -2242,12 +2394,15 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3949329,Bole,structured,False,complete,ok,retained
 3950574,Bole,structured,False,complete,ok,retained
 3950612,Bole,structured,False,complete,ok,retained
+3950663,Bole,structured,False,complete,not_looked_up,missing_photo
+3950738,Yeka,structured,False,complete,not_looked_up,missing_photo
 3951036,Bole,structured,False,complete,ok,retained
 3951397,Bole,structured,False,complete,ok,retained
 3952574,Bole,structured,False,complete,ok,retained
 3953023,Bole,structured,True,complete,ok,retained
 3953125,Bole,structured,False,complete,ok,retained
 3954006,Bole,structured,False,complete,ok,retained
+3954173,Yeka,structured,False,complete,not_looked_up,missing_photo
 3954660,Bole,structured,False,complete,ok,retained
 3954661,Bole,structured,True,complete,ok,retained
 3955052,Bole,structured,False,complete,not_looked_up,missing_photo
@@ -2265,6 +2420,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3960851,Bole,structured,False,complete,ok,retained
 3960863,Bole,structured,False,complete,ok,retained
 3961325,Bole,structured,False,complete,not_looked_up,missing_photo
+3962441,Bole,missing,True,area_sqm,not_reached,missing_core
 3962779,Bole,structured,False,complete,ok,retained
 3962893,Bole,structured,False,complete,ok,retained
 3963213,Bole,structured,True,complete,ok,retained
@@ -2288,18 +2444,23 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 3971672,Bole,structured,False,complete,not_reached,sanity_check
 3971700,Bole,structured,False,complete,not_reached,sanity_check
 3972291,Yeka,structured,False,complete,ok,retained
+3972336,Yeka,structured,False,complete,not_looked_up,missing_photo
+3972392,Yeka,structured,False,complete,not_looked_up,missing_photo
 3972547,Bole,structured,False,complete,not_reached,sanity_check
 3973043,Bole,structured,False,complete,ok,retained
 3973449,Yeka,structured,False,complete,ok,retained
 3973729,Bole,structured,False,complete,ok,retained
 3974338,Yeka,structured,True,complete,ok,retained
+3974569,Yeka,structured,False,complete,not_looked_up,missing_photo
 3974594,Yeka,structured,False,complete,not_reached,sanity_check
 3974664,Bole,structured,False,complete,ok,retained
 3975204,Bole,structured,False,complete,ok,retained
 3975452,Bole,structured,False,complete,ok,retained
 3975529,Bole,structured,False,complete,not_looked_up,missing_photo
+3976452,Bole,structured,False,complete,not_looked_up,missing_photo
 3977102,Bole,structured,False,complete,ok,retained
 3977109,Bole,structured,False,complete,not_looked_up,missing_photo
+3978706,Bole,structured,False,complete,not_looked_up,missing_photo
 3978826,Bole,structured,False,complete,ok,retained
 3978869,Bole,structured,False,complete,ok,retained
 3979039,Bole,structured,False,complete,not_looked_up,missing_photo
@@ -2379,6 +2540,8 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 4010613,Bole,structured,False,complete,not_looked_up,missing_photo
 4010794,Bole,structured,False,complete,not_looked_up,missing_photo
 4010963,Bole,structured,False,complete,ok,retained
+4011389,Yeka,structured,True,complete,not_looked_up,missing_photo
+4011442,Yeka,listing_text,True,complete,not_looked_up,missing_photo
 4011518,Yeka,missing,False,area_sqm,not_reached,missing_core
 4011684,Bole,listing_text,False,complete,not_looked_up,missing_photo
 4011697,Bole,structured,False,complete,ok,retained
@@ -2391,6 +2554,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 4012868,Bole,structured,True,complete,ok,retained
 4013276,Bole,structured,False,complete,ok,retained
 4013302,Bole,structured,False,complete,ok,retained
+4013339,Yeka,structured,False,complete,not_reached,repeat
 4013958,Bole,structured,False,complete,ok,retained
 4014525,Bole,structured,False,complete,not_looked_up,missing_photo
 4014546,Bole,structured,False,complete,ok,retained
@@ -2415,8 +2579,10 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 4022541,Bole,structured,False,complete,ok,retained
 4023691,Bole,structured,False,complete,not_looked_up,missing_photo
 4023786,Bole,structured,False,complete,ok,retained
+4024985,Yeka,structured,False,complete,not_looked_up,missing_photo
 4025659,Bole,structured,False,complete,ok,retained
 4025694,Bole,structured,False,complete,ok,retained
+4026763,Yeka,structured,False,complete,not_looked_up,missing_photo
 4027809,Yeka,structured,False,complete,ok,retained
 4031067,Bole,structured,False,complete,ok,retained
 4031278,Bole,structured,False,complete,not_looked_up,missing_photo
@@ -2424,14 +2590,16 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 4031495,Bole,structured,False,complete,not_looked_up,missing_photo
 4031657,Bole,structured,False,complete,ok,retained
 4031882,Bole,structured,False,complete,ok,retained
+4031904,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
+4032188,Bole,structured,False,complete,not_looked_up,missing_photo
 4032401,Bole,structured,False,complete,ok,retained
 4032699,Yeka,structured,False,complete,ok,retained
 4033196,Bole,structured,False,complete,ok,retained
 4033457,Bole,structured,False,complete,ok,retained
-4033494,Bole,structured,False,complete,ok,retained
 4034523,Bole,structured,False,complete,ok,retained
 4034524,Bole,structured,False,complete,ok,retained
 4034740,Bole,structured,True,complete,not_looked_up,missing_photo
+4034839,Bole,structured,True,complete,not_looked_up,missing_photo
 4035016,Bole,structured,False,complete,ok,retained
 4035255,Bole,structured,False,complete,ok,retained
 4035499,Bole,structured,False,complete,ok,retained
@@ -2492,18 +2660,17 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 4063882,Yeka,structured,False,complete,not_reached,sanity_check
 4063893,Bole,structured,False,complete,ok,retained
 4064187,Bole,structured,False,complete,ok,retained
+4064580,Bole,structured,True,complete,not_reached,sanity_check
 4064592,Bole,structured,False,complete,ok,retained
 4064706,Bole,structured,True,complete,ok,retained
 4064854,Bole,structured,False,complete,ok,retained
+4066851,Bole,structured,True,complete,not_looked_up,missing_photo
 4066936,Bole,structured,True,complete,not_looked_up,missing_photo
-4068127,Bole,structured,True,complete,not_reached,sanity_check
 4069302,Bole,structured,True,complete,ok,retained
 4069325,Bole,structured,False,complete,ok,retained
-4069344,Bole,structured,False,complete,ok,retained
 4069376,Bole,structured,False,complete,not_looked_up,missing_photo
 4069416,Bole,listing_text,False,complete,not_reached,sanity_check
 4070312,Yeka,structured,False,complete,ok,retained
-4070382,Bole,structured,True,complete,ok,retained
 4070921,Bole,structured,False,complete,not_reached,sanity_check
 4071996,Bole,structured,False,complete,not_looked_up,missing_photo
 4072658,Yeka,structured,False,complete,ok,retained
@@ -2526,6 +2693,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 4078505,Bole,structured,True,complete,not_looked_up,missing_photo
 4079214,Bole,structured,False,complete,ok,retained
 4079538,Bole,structured,True,complete,ok,retained
+4079728,Bole,structured,False,complete,not_looked_up,missing_photo
 4079855,Bole,structured,True,complete,not_reached,sanity_check
 4080410,Bole,structured,False,complete,ok,retained
 4081153,Bole,missing,False,area_sqm,not_reached,missing_core
@@ -2547,6 +2715,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 4089669,Bole,structured,False,complete,not_looked_up,missing_photo
 4090240,Bole,structured,False,complete,ok,retained
 4090435,Bole,structured,False,complete,ok,retained
+4090696,Bole,structured,True,complete,not_looked_up,missing_photo
 4091081,Bole,structured,False,complete,ok,retained
 4091211,Yeka,structured,False,complete,ok,retained
 4092133,Bole,structured,False,complete,ok,retained
@@ -2592,11 +2761,12 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 4106889,Bole,structured,True,complete,not_looked_up,missing_photo
 4110965,Bole,missing,True,area_sqm,not_reached,missing_core
 4112136,Yeka,structured,False,complete,ok,retained
-4112501,Bole,structured,False,complete,ok,retained
+4112520,Bole,structured,False,complete,not_looked_up,missing_photo
 4112689,Bole,structured,False,complete,ok,retained
 4112929,Bole,structured,False,complete,ok,retained
 4113590,Bole,structured,True,complete,ok,retained
 4113850,Bole,structured,False,complete,ok,retained
+4113907,Bole,structured,False,complete,not_looked_up,missing_photo
 4115197,Bole,structured,False,complete,not_looked_up,missing_photo
 4116335,Bole,structured,False,complete,ok,retained
 4116438,Bole,structured,False,complete,ok,retained
@@ -2615,6 +2785,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 4123592,Bole,structured,False,complete,ok,retained
 4123882,Bole,structured,False,complete,not_reached,sanity_check
 4124315,Bole,structured,False,complete,removed,missing_photo
+4124439,Bole,structured,False,complete,not_looked_up,missing_photo
 4124560,Bole,structured,False,complete,ok,retained
 4124937,Bole,structured,False,complete,ok,retained
 4125664,Bole,structured,False,complete,not_looked_up,missing_photo
@@ -2628,8 +2799,10 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 4130180,Bole,structured,False,complete,ok,retained
 4130463,Bole,structured,False,complete,not_reached,sanity_check
 4130492,Yeka,structured,False,complete,ok,retained
+4130953,Bole,structured,False,complete,not_looked_up,missing_photo
 4131310,Bole,structured,True,complete,ok,retained
 4131329,Yeka,structured,False,complete,ok,retained
+4131446,Bole,structured,False,complete,not_looked_up,missing_photo
 4133060,Bole,structured,True,complete,ok,retained
 4133061,Bole,structured,True,complete,ok,retained
 4133067,Bole,structured,True,complete,not_looked_up,missing_photo
@@ -2654,9 +2827,11 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 4143792,Yeka,structured,False,complete,ok,retained
 4144553,Bole,structured,False,complete,ok,retained
 4144647,Yeka,structured,False,complete,ok,retained
+4144690,Yeka,structured,False,complete,not_looked_up,missing_photo
 4144829,Bole,structured,False,complete,not_looked_up,missing_photo
 4146004,Bole,structured,False,complete,not_looked_up,missing_photo
 4146084,Bole,structured,False,complete,not_reached,repeat
+4147535,Yeka,structured,False,complete,not_looked_up,missing_photo
 4149441,Bole,structured,True,complete,ok,retained
 4150567,Bole,structured,False,complete,ok,retained
 4152968,Bole,structured,False,complete,ok,retained
@@ -2669,6 +2844,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 4154708,Bole,structured,True,complete,not_reached,sanity_check
 4154865,Yeka,structured,False,complete,ok,retained
 4155822,Bole,structured,False,complete,ok,retained
+4156154,Bole,structured,False,complete,not_looked_up,missing_photo
 4156282,Bole,structured,True,complete,ok,retained
 4156865,Bole,structured,False,complete,ok,retained
 4157113,Yeka,structured,False,complete,ok,retained
@@ -2740,6 +2916,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 4186911,Bole,structured,False,complete,ok,retained
 4186934,Bole,structured,False,complete,not_reached,sanity_check
 4187046,Bole,structured,False,complete,ok,retained
+4187601,Yeka,structured,False,complete,not_looked_up,missing_photo
 4187931,Bole,structured,True,complete,ok,retained
 4188186,Bole,missing,True,area_sqm,not_reached,missing_core
 4189150,Yeka,structured,False,complete,ok,retained
@@ -2762,6 +2939,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 4192182,Bole,structured,False,complete,ok,retained
 4192188,Yeka,structured,False,complete,ok,retained
 4192441,Bole,structured,True,complete,ok,retained
+4192605,Yeka,structured,False,complete,not_looked_up,missing_photo
 4192826,Bole,structured,False,complete,not_looked_up,missing_photo
 4192846,Bole,structured,False,complete,ok,retained
 4193192,Bole,structured,False,complete,ok,retained
@@ -2778,6 +2956,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 4195940,Bole,structured,True,complete,not_looked_up,missing_photo
 4195968,Bole,structured,True,complete,not_reached,sanity_check
 4195995,Bole,missing,False,area_sqm,not_reached,missing_core
+4196543,Bole,missing,True,area_sqm + bedrooms + bathrooms + furnishing,not_reached,missing_core
 4196797,Bole,structured,False,complete,ok,retained
 4196814,Bole,structured,False,complete,ok,retained
 4196843,Bole,structured,True,complete,not_looked_up,missing_photo
@@ -2788,6 +2967,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 4198708,Bole,structured,False,complete,not_looked_up,missing_photo
 4199062,Bole,structured,False,complete,ok,retained
 4199275,Yeka,structured,False,complete,ok,retained
+4199601,Bole,structured,False,complete,not_looked_up,missing_photo
 4199871,Bole,structured,False,complete,ok,retained
 4201371,Bole,structured,False,complete,ok,retained
 4201630,Yeka,structured,False,complete,ok,retained
@@ -2796,6 +2976,7 @@ id,region,area_source,lister_missing,missing_core_fields,photo_status,outcome
 4202904,Bole,structured,False,complete,not_reached,sanity_check
 4203139,Yeka,structured,False,complete,ok,retained
 4203525,Bole,structured,False,complete,ok,retained
+4205390,Bole,structured,False,complete,not_looked_up,missing_photo
 4205937,Bole,structured,False,complete,ok,retained
 4206245,Yeka,structured,False,complete,ok,retained
 4207233,Bole,structured,False,complete,ok,retained

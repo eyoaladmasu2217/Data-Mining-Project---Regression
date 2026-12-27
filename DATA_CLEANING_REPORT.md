@@ -6,10 +6,13 @@ This document explains **how the raw Jiji scrape became the model-ready dataset*
 | | |
 |---|---|
 | **Input** | `jiji_ethiopia_all_24k.csv`: 22,968 raw listings from all of Ethiopia |
-| **Output** | `model_ready_bole_yeka.csv`: **2,011** apartment ads (**Bole 1,611**, **Yeka 400**), 19 columns |
-| **Missing values** | [Audit of all 2,804 in-scope ads](results/missing_data_audit.csv) |
-| **Outlier checks** | [Reasons for exclusion and review flags for 2,773 ads](results/outlier_audit.csv) |
-| **Duplicate decisions** | [Audit of all 2,498 ads entering Step 5](results/duplicate_audit.csv) |
+| **Output** | `model_ready_bole_yeka.csv`: **2,002** apartment ads (**Bole 1,603**, **Yeka 399**), 19 columns |
+| **Scope decisions** | [9,454 ads in the two sale categories](results/scope_audit.csv) |
+| **Text indicators** | [Wording in 2,594 ads before photo matching](results/text_features.csv) |
+| **Row counts** | [Complete cleaning funnel by sub-city](results/cleaning_funnel.csv) |
+| **Missing values** | [Audit of all 2,985 in-scope ads](results/missing_data_audit.csv) |
+| **Outlier checks** | [Reasons for exclusion and review flags for 2,889 ads](results/outlier_audit.csv) |
+| **Duplicate decisions** | [Audit of all 2,609 ads entering Step 5](results/duplicate_audit.csv) |
 | **Where the cleaning runs** | `01_data_cleaning_preprocessing.ipynb` (one notebook, raw data → final CSV) |
 | **Helper script** | `backfill_photos.py`: collects real photo counts from Jiji into `photo_counts_cache.csv` |
 
@@ -21,7 +24,7 @@ This document explains **how the raw Jiji scrape became the model-ready dataset*
 3. [Iteration 1: the first cleaning script](#3-iteration-1-the-first-cleaning-script)
 4. [Iteration 2: listing photo counts](#4-iteration-2-listing-photo-counts)
 5. [Iteration 3: the cleaning notebook](#5-iteration-3-the-cleaning-notebook)
-6. [Iteration 4: auditing the output and fixing what it found](#6-iteration-4-auditing-the-output-and-fixing-what-it-found) (includes Iterations 5–9, privacy and the duplicate audit)
+6. [Iteration 4: auditing the output and fixing what it found](#6-iteration-4-auditing-the-output-and-fixing-what-it-found) (includes Iterations 5–10, privacy and the duplicate audit)
 7. [The final pipeline, step by step](#7-the-final-pipeline-step-by-step)
 8. [How cleaning reduces leakage risk](#8-how-cleaning-reduces-leakage-risk)
 9. [The final dataset](#9-the-final-dataset)
@@ -71,7 +74,9 @@ The raw data covers all of Ethiopia: Bole has 12,499 rows and Yeka 4,006, but th
 
 ## 3. Iteration 1: the first cleaning script
 
-**File:** `cleaned_and_audited.py` → `jiji_bole_clean.csv`, `jiji_yeka_clean.csv`, `jiji_bole_yeka_clean.csv`
+> Sections 3–6 trace earlier decisions. Counts describe the data at each iteration. [Section 7](#7-the-final-pipeline-step-by-step) documents the current rules and counts.
+
+**Historical version in Git.** The first version of `cleaned_and_audited.py` produced `jiji_bole_clean.csv`, `jiji_yeka_clean.csv`, `jiji_bole_yeka_clean.csv`
 **Result:** Bole 1,494 rows, Yeka 411 rows
 
 ### What it did
@@ -266,281 +271,186 @@ The earlier rule would have removed 480 ads on the strength of a shared region, 
 
 The earlier three rules together removed 523 ads. The revised rule removes 14. Of the 509 additional ads that reach the photo check, 430 lack a cached lookup. The revised export keeps all 1,932 previously included IDs and adds 79 (71 in Bole and 8 in Yeka). The 19 columns stay the same.
 
+### 6.10 Iteration 10. Check the offer, the wording and the exported files
+
+Ad 2494633 lists a store among the rooms. Ad 4066851 gives directions using Getu Commercial. Either can describe an apartment for sale. In contrast, an explicit offer such as “office space for sale” identifies the property being sold. We now keep a separate business-wording flag so that a reviewer can inspect these decisions.
+
+Compared with the preceding 2,011-row export, seven studio ads and three rental or mixed offers leave the sample. The revised heading rule recovers one sale ad (3818677). That leaves **2,002 rows**. The main file keeps its 19 columns. The three older regional and combined files now come from the same table, and the command-line script runs Notebook 01.
+
 ## 7. The final pipeline, step by step
 
-All steps are in `01_data_cleaning_preprocessing.ipynb`. Row counts are from the final run.
+### Steps 0–1. Load and standardise
 
-### Step 0: Load and standardise
-Load `jiji_ethiopia_all_24k.csv` and check for repeated rows and missing or repeated listing IDs. Treat blank fields and common placeholders as missing even when their case or spacing varies. Match the entire field so ordinary descriptions containing one of these words stay intact. Preserve zeros for the range checks.
+The December file contains 22,968 distinct listing IDs. Check required columns, mask contact numbers, standardise missing markers and check the ID keys before any join. Keep the source text intact after redaction and normalise a copy for matching. This lets us trace a decision back to the seller's words.
 
-The initial missingness table describes all 22,968 ads. A blank rental period is expected for many sale ads. A missing advertiser type becomes `Unknown`. We check for missing measurements again after selecting the two sub-cities and the relevant property types.
+### Step 2. Scope filters
 
-### Step 2: Scope filters
-| Step | Rule | Why | Rows after | Bole | Yeka |
-|---|---|---|---|---|---|
-| 0 | Raw scrape | — | 22,968 | 12,499 | 4,006 |
-| 2.1 | Region is Bole or Yeka | Advisor: two separate regressions instead of encoding many regions; the two highest-volume sub-cities | 16,505 | 12,499 | 4,006 |
-| 2.2 | Category is *Houses & Apartments for Sale* or *New Builds* | Purchases only; rentals are priced per month | 9,454 | 7,143 | 2,311 |
-| 2.3 | No rental wording in the text (incl. "sale/rent") | Rentals mis-posted in the sale category | 9,421 | 7,119 | 2,302 |
-| 2.4 | No commercial wording | Offices and shops are not homes | 9,170 | 6,925 | 2,245 |
-| 2.5 | Title type is Apartment / Penthouse / Duplex | Compare like with like (Section 6.1) | 2,804 | 2,254 | 550 |
+Bole and Yeka account for 16,505 ads. The sale and new-build categories contain 9,454 of these. The [scope audit](results/scope_audit.csv) gives each one its first applicable decision.
 
-### Step 3: Core fields
-| Field | How it is extracted |
-|---|---|
-| `price_etb` | Numeric asking price |
-| `area_sqm` | `Property size`; if empty, a number followed by sqm / m2 / m² / ካሬ in the text |
-| `bedrooms`, `bathrooms` | First number in the field |
-| `furnishing` | Furnished / Semi-Furnished / Unfurnished |
+| Screen | Excluded | Remaining | Why |
+|---|---:|---:|---|
+| Rental or mixed offer | 28 | 9,426 | A sale price and a monthly rent are hard to separate when both are offered. |
+| Explicit commercial offer | 7 | 9,419 | A nearby shop or a storage room alone is insufficient evidence. |
+| Other or unclear unit type | 6,424 | 2,995 | Read apartment, penthouse or duplex from the heading, before the location. |
+| Studio heading | 10 | 2,985 | Area per bedroom requires at least one separate bedroom. |
 
-The structured field supplies 2,764 floor areas. Of the 40 remaining ads, 11 have a measurement with an explicit unit in their own text. This leaves 29 without a usable area. When a description contains several layouts, the first area mentioned may still be ambiguous.
+### Step 3. Core fields
 
-**How many ads are incomplete?** The 68 missing cells occur across 31 distinct ads. We count each ad once using the combination of missing fields.
+We take the structured price, floor area, room counts and furnishing category. We accept whole room counts, including a label such as “3 bedrooms”. Negative, fractional or ambiguous counts cannot supply a valid measurement.
 
-| Missing fields after area recovery | Bole | Yeka | Total |
+Of 106 ads without a structured area, 38 include a measurement with a unit such as m², sqm or ካሬ in the text. We use that figure from the same ad. The first match can be ambiguous when a seller describes several layouts. The [missing-data audit](results/missing_data_audit.csv) records where each area came from.
+
+| Missing together | Bole | Yeka | Total |
 |---|---:|---:|---:|
-| Area alone | 14 | 4 | 18 |
-| Bedrooms, bathrooms and furnishing | 2 | 0 | 2 |
-| Area, bedrooms, bathrooms and furnishing | 7 | 4 | 11 |
-| **Excluded for missing core fields** | **23** | **8** | **31** |
+| Area only | 15 | 4 | 19 |
+| Bedrooms, bathrooms and furnishing | 26 | 2 | 28 |
+| All four fields | 39 | 10 | 49 |
+| **Distinct incomplete ads** | **80** | **16** | **96** |
 
-This excludes 1.1% of the 2,804 candidate ads. The remaining **2,773** go to the sanity checks. We avoid filling in a typical size or room count because the comparison depends on each apartment's actual layout.
+The 299 missing cells belong to 96 ads. Excluding each ad once leaves **2,889**. A missing advertiser type is handled separately because it can be represented by the category `Unknown`.
 
-### Step 4: Sanity rules (fixed thresholds)
+### Step 4. Sanity rules
 
-The limits refer to the total asking price and floor area of **one residential unit**. They define the sample for this study. Sellers can advertise genuine properties beyond these limits. A failed check therefore records a reason to exclude the ad from this comparison without claiming the seller made an error.
+We want the price of one residential unit. The limits below define the range studied. A genuine property can fall outside that range. The first five checks flag 184 distinct ads, including 98 that fail multiple checks. The table counts only the first reason each ad leaves the sample.
 
-**How to read the counts.** We check the first five rules on all 2,773 complete ads. A total of 177 fail at least one numeric check and 96 fail more than one. The table counts each listing once, at its first exclusion. For example, ad 3475898 describes a 20-bedroom building with 2,000 m² for 3 billion ETB. It leaves under Rule 4.1 even though it also exceeds the size and room limits.
+| Rule | First exclusions | Rows after |
+|---|---:|---:|
+| 4.1 Asking price of 1.5–500 million ETB | 34 | 2,855 |
+| 4.2 Floor area of 25–600 m² | 33 | 2,822 |
+| 4.3 1–6 bedrooms, at least one bathroom and at most two more bathrooms than bedrooms | 61 | 2,761 |
+| 4.4 15–150 m² per bedroom | 6 | 2,755 |
+| 4.5 40,000–350,000 ETB per m² | 50 | 2,705 |
+| 4.6 Price differs by over 20% from a recognised total in the description | 2 | 2,703 |
+| 4.7 Likely private house or villa | 44 | 2,659 |
+| 4.8 Likely condominium | 50 | **2,609** |
 
-| Rule | What it screens for | First exclusions | Rows after |
-|---|---|---|---|
-| 4.1 Price 1.5M–500M ETB | Potential deposits, prices per unit of area or whole-building prices | 34 | 2,739 |
-| 4.2 Area 25–600 m² | Small or very large measurements, including possible plot sizes | 32 | 2,707 |
-| 4.3 1–6 bedrooms, ≥ 1 bathroom, bathrooms ≤ bedrooms + 2 | Whole buildings, swapped or mistyped fields | 58 | 2,649 |
-| 4.4 15–150 m² per bedroom | "3 bedrooms in 31 m²", "1 bedroom in 600 m²" | 6 | 2,643 |
-| 4.5 40,000–350,000 ETB per m² | Price or area typos that pass the individual checks | 47 | 2,596 |
-| 4.6 Exclude a gap over 20% of a recognised total in the description | Price field holding a down payment or another unit's price | 2 | 2,594 |
-| 4.7 Text describes a villa (villa / vila / vilaa / ቪላ) or low-rise private house (G+0 to G+3) and never uses an apartment word | Houses posted under the Apartment / Duplex / Penthouse type | 44 | 2,550 |
-| 4.8 Text describes a government condominium (40/60, 20/80), not just as a price comparison or landmark | Condominium units posted under the Apartment type | 52 | **2,498** |
+**Why compare price with area?** Ad 3369258 lists 150 m² for 1,575,000 ETB. The text gives 105,000 ETB per m² and mentions a 10% down payment. The entered price equals that deposit. We keep the original value in the [outlier audit](results/outlier_audit.csv) and exclude the ad under Rule 4.5. A replacement price would be speculative.
 
-**Examples from the price checks.** Ad 3369258 lists 1,575,000 ETB for 150 m². Its description mentions 105,000 ETB per m² and a 10% down payment. The listed amount equals that deposit exactly. Ad 4123882 lists 280 million ETB while the text mentions 28 million ETB and a different area. Rule 4.5 excludes both. We preserve the original values in the [outlier audit](results/outlier_audit.csv) because these descriptions do not establish a verified replacement price.
-
-Rule 4.6 recognises a stated total in just three of the 2,596 remaining descriptions. Two show a discrepancy greater than 20% of the stated total. A listing exactly at the 20% boundary passes. No recognised total means we cannot apply this check.
+Only three descriptions provide a recognised total at Rule 4.6. Two exceed the discrepancy limit. For the last two checks we examine the description and the location portion of the title. We disregard recognised landmark phrases and condominium price comparisons. A low-rise code alone can be ambiguous, so the rule checks for floor and apartment wording.
 
 #### Sensitivity of the unit-price limits
 
-The same 2,643 rows enter each comparison. The alternatives move both ends of the chosen range by 10%. Counts refer to Rule 4.5 alone, before the description, duplicate and photo checks.
+All three ranges start from the same 2,755 ads. The alternative limits vary the endpoints by 10%. We keep the original limits.
 
-| Range in ETB per m² | Below | Above | Kept | Difference from chosen range |
+| Range in ETB per m² | Below | Above | Kept | Difference |
 |---|---:|---:|---:|---:|
-| Wider · 36,000–385,000 | 22 | 14 | 2,607 | +11 |
-| Chosen · 40,000–350,000 | 28 | 19 | 2,596 | 0 |
-| Narrower · 44,000–315,000 | 30 | 29 | 2,584 | −12 |
-
-These comparisons show how the sample depends on a judgement about plausible limits. They leave the original screening thresholds in place.
+| Wider · 36,000–385,000 | 23 | 15 | 2,717 | +12 |
+| Chosen · 40,000–350,000 | 30 | 20 | 2,705 | 0 |
+| Narrower · 44,000–315,000 | 32 | 30 | 2,693 | −12 |
 
 #### Review of unusual values after the fixed checks
 
-For each sub-city, calculate the interquartile range (IQR) as the 75th percentile minus the 25th percentile. The review limits extend 1.5 IQR below the 25th percentile and above the 75th percentile. We apply this separately to total price, area and price per m² among the 2,498 ads that passed all eight rules. Flags can overlap.
+Within each region, the review limits extend 1.5 interquartile ranges below the first quartile and above the third. A listing can stand out on more than one measure.
 
 | Region | Ads checked | Price | Area | Price per m² | Distinct ads flagged |
 |---|---:|---:|---:|---:|---:|
-| Bole | 2,037 | 89 | 60 | 50 | 133 |
-| Yeka | 461 | 16 | 11 | 8 | 25 |
+| Bole | 2,115 | 100 | 69 | 52 | 145 |
+| Yeka | 494 | 24 | 17 | 8 | 33 |
 
-All **158** flagged ads proceed to Step 5. After the separate duplicate and photo checks, 139 appear in the final file. For instance, Bole penthouse 4052441 asks 150 million ETB for 500 m². Its implied 300,000 ETB per m² passes the study limits. Yeka ad 3546831 asks 85 million ETB for 528 m². Its total and area stand out, but the implied 160,985 ETB per m² is within the regional review limits.
+All 178 flagged ads continue to Step 5. Of these, 135 reach the final export. For example, a Bole penthouse (4052441) lists 500 m² for 150 million ETB. At 300,000 ETB per m² it passes the fixed checks despite the high total.
 
-**Tracing a listing.** Join the audit to the missing-data file by `id`. The `numeric_failures` column lists every failed numeric rule. The `first_exclusion` column accounts for the 275 ads labelled `sanity_check` in the missing-data file. A blank `stated_total_etb` indicates that an ad did not reach Rule 4.6 or that the rule could not extract a total. The `iqr_review` column lists the flagged measurements, `within_fences` for an unflagged ad or `not_assessed` for an earlier exclusion. The bounds, flags and price per m² stay outside the model inputs.
+The audit lists all numeric failures in `numeric_failures`, the first applicable exclusion in `first_exclusion` and unusual measurements in `iqr_review`. A blank `stated_total_etb` means that the ad left before Rule 4.6 or that no total was recognised.
 
-### Step 5: Duplicates
+### Step 5. Duplicates
+
+The four-field rule would discard 505 ads across 309 groups sharing region, floor area, bedroom count and price. In 92 groups the bathrooms differ, in 163 the furnishing differs and in 195 at least one differs. This makes **63.1%** of groups internally inconsistent on at least one of these two characteristics.
+
+1. **Remove high-confidence copies.** Require agreement on region, property type, area, bedrooms, bathrooms, furnishing, price and the entire normalised description. Descriptions shorter than 40 characters supply too little evidence. Prefer an ad with an observed gallery count, then the lowest ID. Reversing the rows checks that the result is stable.
+2. **Keep uncertain matches for review.** Compare descriptions of at least 40 characters within groups with the same region, property type, area and room counts. A SequenceMatcher score of at least 0.90 links ads even when prices differ. Connected matches form one review group.
 
 | Decision | Bole | Yeka | Total |
 |---|---:|---:|---:|
-| Keep | 1,918 | 449 | 2,367 |
-| Keep for review | 107 | 10 | 117 |
-| Remove a high-confidence repeat | 12 | 2 | 14 |
-| **Kept after both checks** | **2,025** | **459** | **2,484** |
+| Keep | 1,988 | 479 | 2,467 |
+| Keep for review in 58 groups | 115 | 12 | 127 |
+| Remove a high-confidence repeat | 12 | 3 | 15 |
+| **Remaining** | **2,103** | **491** | **2,594** |
 
-1. **Compare all fields.** Require agreement on region, unit type, area, bedrooms, bathrooms, furnishing, price and the entire normalised description. Standardise Unicode and case, remove phone masking labels and collapse punctuation and whitespace. Descriptions shorter than 40 characters provide insufficient evidence for automatic removal.
-2. **Choose one copy.** Prefer an ad with an observed gallery count. Break ties by the smallest listing ID. A reversed-order check verifies that row order does not affect the choice.
-3. **Keep uncertain matches.** Compare full descriptions of at least 40 characters within groups sharing region, property type, area and room counts. A SequenceMatcher score of 0.90 or above links two ads for review, even if the price differs. Connected matches share a group. This flags 117 ads in 53 groups without removing them.
+The [duplicate audit](results/duplicate_audit.csv) gives each ad a decision, representative ID, four-field match indicator and group ID. The two 73 m² listings in Section 6.9 both remain. Of the final 2,002 ads, 68 share a group with at least one other retained ad.
 
-The [audit](results/duplicate_audit.csv) records each decision, the representative ID, the four-field match flag and a review group ID. Join to the final file by listing ID. Only Step 5 determines the duplicate decision. Step 7 separately checks whether the chosen ad has a usable photo count.
+### Step 6. Feature engineering
 
-### Step 6: Feature engineering
-| Feature | Type | Built from | Serves |
-|---|---|---|---|
-| `area_sqm`, `bedrooms`, `bathrooms` | Numeric | Structured fields | RQ1 |
-| `is_furnished` | 0/1 | Furnishing = Furnished | RQ1, RQ2 |
-| `is_semi_furnished` | 0/1 | Furnishing = Semi-Furnished | RQ1, RQ2 |
-| *(baseline)* | — | Furnishing = Unfurnished | Both dummies are compared with this |
-| `lister_type` | Category | `Listing by`, missing → "Unknown" | Control for RQ3 |
-| `mentions_amenity` | 0/1 | Text mentions a generator / lift / elevator, English or Amharic spellings (5.4% before photo matching) | Control |
-| `has_title_deed` | 0/1 | Text mentions ካርታ or a digital map / title / document (13.0% before photo matching) | Control (legal documentation) |
-| `mentions_offplan` | 0/1 | Text mentions construction progress, a down payment or a payment plan, and not "100% finished" (6.9% before photo matching) | Control (off-plan units are cheaper per m²: ~107k vs ~129k ETB) |
-| `is_penthouse_duplex` | 0/1 | Property type is Penthouse or Duplex (2.0% before photo matching) | Control (premium unit types) |
+Furnished and semi-furnished homes each have an indicator, with unfurnished as the reference. We keep the original property type and add a penthouse-or-duplex indicator. Advertisers are agents, developers, owners or unknown. Among the retained listings, 881 have an unknown advertiser type.
+
+| Text indicator | What the seller mentions | Before the photo check | Final |
+|---|---|---:|---:|
+| `mentions_amenity` | Generator, lift or elevator | 135 | 116 |
+| `has_title_deed` | Deed, map or related document terms, including ካርታ | 320 | 238 |
+| `mentions_offplan` | Payment or construction wording without explicit completion wording | 153 | 112 |
+
+The [text audit](results/text_features.csv) separates 116 mentions of payment terms and 49 of construction. Nine ads mention both, leaving 156 distinct ads. Three also mention completion, so the combined indicator is set for 153. A finished home may still have a payment plan. These flags record wording, and cannot verify ownership, construction stage or working amenities.
 
 ### Step 7: Photo counts
 
-The one-to-one left join preserves all 2,484 ads. A missing count is unknown. Assigning zero would invent a measurement.
+Match the saved gallery data by unique listing ID. Verify that the join preserves all 2,594 IDs. We exclude missing counts without substituting zero, a typical count or another ad's gallery size.
 
-| Photo lookup | Bole | Yeka | Total |
+| Stage | Bole | Yeka | Total |
 |---|---:|---:|---:|
-| No lookup in the cache | 388 | 42 | 430 |
-| Count unavailable on the page | 25 | 16 | 41 |
-| Removed page | 1 | 1 | 2 |
-| **Observed count** | **1,611** | **400** | **2,011** |
+| After duplicate checks | 2,103 | 491 | 2,594 |
+| No lookup in the saved file | 473 | 75 | 548 |
+| Lookup without a usable count | 27 | 17 | 44 |
+| **Observed count** | **1,603** | **399** | **2,002** |
 
-**Does photo coverage differ across the groups from Step 5?** We use the earlier four-field match flag to check whether the observed ads represent the full set of eligible ads. This flag indicates a shared region, area, bedroom count and price. It cannot establish a shared apartment identity.
+Of the 44 lookups without counts, 42 have status `not_found_in_page` and two have status `removed`. Coverage is 76.2% in Bole and 81.3% in Yeka. The observed counts range from 5 to 21. Exactly 642 ads (32.1%) have five photos.
 
-| Match in Step 5.1 | Eligible | Observed | No lookup | Lookup without a count | Coverage |
+| Four-field match in Step 5 | Eligible | Observed | No lookup | Lookup without count | Coverage |
 |---|---:|---:|---:|---:|---:|
-| Shared specifications and price | 760 | 327 | 430 | 3 | 43.0% |
-| No match | 1,724 | 1,684 | 0 | 40 | 97.7% |
+| Shared specifications and price | 799 | 338 | 458 | 3 | 42.3% |
+| No match | 1,795 | 1,664 | 90 | 41 | 92.7% |
 
-All 430 missing lookups fall in the first group. This pattern is consistent with earlier duplicate filtering. An ad with a common size and asking price is less likely to appear in the final sample. We cannot infer the missing gallery sizes from the count on a similar listing, and we cannot determine the direction of any resulting bias in RQ3.
-
-The retained ads have 5–21 photos. Exactly 643 (32.0%) have five photos.
+The difference matters for RQ3. Ads with common specifications and prices are underrepresented. Of 128 candidates with business-related wording, 113 reached the photo check and none had a usable count. We cannot infer how including the missing ads would change the photo association.
 
 ### How to read the missing-data audit
 
-The [audit file](results/missing_data_audit.csv) contains one row for each of the 2,804 ads that passed the scope filters. Use `id` to look up a listing. The file excludes descriptions, contact details and URLs.
+Look up `id` in the [audit](results/missing_data_audit.csv). The fields `area_source`, `missing_core_fields` and `lister_missing` describe measurement availability. In `photo_status`, `not_reached` means an earlier step excluded the ad, while `not_looked_up` means an eligible ad has no cache entry. Each listing has only one `outcome`.
 
-| Field | Meaning |
-|---|---|
-| `area_source` | Structured field, measurement in listing text or missing |
-| `missing_core_fields` | All missing required fields on this ad, or `complete` |
-| `lister_missing` | Whether the advertiser type was unavailable. Among retained rows, 886 carry the label `Unknown` |
-| `photo_status` | `not_reached` means an earlier step excluded the ad. `not_looked_up` means the ad reached Step 7 and had no cache entry. Other values come from the lookup file |
-| `outcome` | First exclusion step or `retained` |
+**Reconciliation.** From 2,985 candidates, subtract 96 incomplete ads, 280 exclusions in Step 4, 15 repeat copies and 592 ads without usable gallery counts. The 2,002 retained IDs match the final file.
 
-The counts reconcile to 2,804 ads. Missing measurements excluded 31 ads, sanity checks excluded 275, duplicate checks removed 14 and 473 lacked a usable photo count. The remaining 2,011 listing IDs match the final CSV exactly.
+### Step 8. Target transformation
 
-### Step 8: Target transformation
-`log_price = ln(price_etb)`:
-1. **Coefficients become percentages:** a coefficient *b* means *(e^b − 1) × 100 %* change in price.
-2. **Less skew:** a few 100M+ ETB listings no longer pull the regression line.
-3. **More even errors** across cheap and expensive apartments (an OLS assumption).
+We keep the original asking price in birr and calculate `log_price` as its natural logarithm. This supports comparisons in percentage terms. Both columns describe the outcome.
 
-### Step 9: Multicollinearity check (VIF)
-| Feature | Bole | Yeka |
-|---|---|---|
-| area_sqm | 2.82 | 2.58 |
-| bedrooms | 2.10 | 2.54 |
-| bathrooms | 2.41 | 2.33 |
-| is_furnished | 1.32 | 1.44 |
-| is_semi_furnished | 1.35 | 1.42 |
-| photo_count | 1.07 | 1.16 |
-| mentions_amenity | 1.05 | 1.02 |
-| has_title_deed | 1.07 | 1.07 |
-| mentions_offplan | 1.09 | 1.10 |
-| is_penthouse_duplex | 1.30 | 1.21 |
+### Step 9. Multicollinearity check
 
-All values are **below 5**, so the overlap between predictors is acceptable and all features stay. Because area and rooms are correlated, the bedroom coefficient in RQ1 must be read as *"an extra bedroom in the same floor area"*.
+Notebook 01 reports variance inflation factors separately by sub-city, using log area and three advertiser indicators with Agent as the reference. The largest values are 2.67 for log area in Bole and 3.03 for bedrooms in Yeka. This descriptive check leaves the feature set unchanged.
 
-### Step 10: Leakage guard and save
-The notebook **asserts** (stops with an error otherwise) that:
-- no price-derived column (`price_etb`, `log_price`, `price_per_sqm`) is listed as a model feature;
-- no model column has missing values;
-- listing IDs are unique and no high-confidence repeat remains under the complete Step 5 rule,
-- removal decisions and unavailable photo counts reconcile with the final row count.
+### Step 10. Validate and save
 
-Then it saves `model_ready_bole_yeka.csv`.
-
-### The full funnel
-```
-22,968  raw listings (all Ethiopia)
-16,505  Bole & Yeka only
- 9,454  sale categories only
- 9,421  no rental wording
- 9,170  residential only
- 2,804  apartments only (title-based property type)
- 2,773  core fields present
- 2,594  after sanity rules 4.1–4.6 (incl. price-consistency check)
- 2,550  after removing 44 houses posted as apartments (rule 4.7)
- 2,498  after removing 52 condominiums posted as apartments (rule 4.8)
- 2,484  after removing 14 high-confidence repeats
- 2,011  with an observed photo count    →  Bole 1,611 · Yeka 400
-```
-
----
+Check unique IDs, required columns, missing and non-finite values, category labels, integer counts, price and area limits, the log transformation, indicator consistency and phone-number masking. Read back each written file and compare it with the corresponding rows of the validated table. The [complete funnel](results/cleaning_funnel.csv) records the counts after every screen.
 
 ## 8. How cleaning reduces leakage risk
 
-**Data leakage** means information about the answer (price) reaches the model's inputs or its test set. The model then looks accurate on paper but fails on new listings. The following checks and handoffs address that risk.
-
-| Risk | Safeguard |
-|---|---|
-| A feature computed from price (e.g. price per m²) | Price-derived columns are never features; the notebook asserts this |
-| The same apartment in both training and test sets | Remove high-confidence repeats and flag related ads. The audit supplies group IDs for downstream splitting. Cleaning alone cannot guarantee group separation. |
-| Statistics learned from all rows (median, percentiles) shaping the data | Missing rows dropped rather than imputed; fixed thresholds instead of percentiles |
-| Scaling or encoding fitted on all data | Any learned scaling or encoding belongs in the training folds |
-
----
+- **Price information.** The price screens define the population studied. The price, its logarithm, price per m², audit flags, ID, title and URL must stay outside the predictors.
+- **Repeated ads.** Join the [duplicate audit](results/duplicate_audit.csv) by `id` and keep each `group_id` together in downstream training, validation and test splits. Physical identity remains uncertain. Cleaning alone cannot enforce those splits.
+- **Learned preprocessing.** The regional quartiles and VIF values describe the sample. They do not determine exclusions or feature selection. Fit any learned scaling, imputation and feature selection inside training folds. Reserve test data for final evaluation.
 
 ## 9. The final dataset
 
-**File:** `model_ready_bole_yeka.csv` (2,011 rows × 19 columns). A full data dictionary is in Section 10.2 of the notebook.
+Use [model_ready_bole_yeka.csv](model_ready_bole_yeka.csv) for downstream work. It contains **2,002 rows × 19 columns**. Section 10.2 of Notebook 01 describes each column. The combined `jiji_bole_yeka_clean.csv` is identical. The Bole and Yeka files contain the corresponding subsets with the same column order.
 
-| Column | Description |
-|---|---|
-| `id`, `url`, `title` | Listing identifiers |
-| `region` | Bole or Yeka (used to fit separate models) |
-| `property_type` | Apartment, Penthouse or Duplex |
-| `price_etb` | Asking price (ETB) |
-| `log_price` | ln(price): **the regression target** |
-| `area_sqm`, `bedrooms`, `bathrooms` | Size and layout |
-| `furnishing`, `is_furnished`, `is_semi_furnished` | Furnishing (text + two dummies) |
-| `photo_count` | Real number of photos (5–21) |
-| `lister_type` | Agent / Developer / Owner / Unknown |
-| `mentions_amenity`, `has_title_deed`, `mentions_offplan` | Text-derived flags |
-| `is_penthouse_duplex` | 1 = penthouse or duplex unit |
-
-### Bole vs. Yeka at a glance
-| | Bole | Yeka |
-|---|---|---|
-| Listings | 1,611 | 400 |
-| Apartment / Duplex / Penthouse | 1,574 / 19 / 18 | 390 / 6 / 4 |
-| Median price | 18.0M ETB | 15.0M ETB |
-| Price range | 3.2M – 150M ETB | 2.7M – 85M ETB |
-| Median floor area | 145 m² | 126 m² |
-| Median price per m² | 130,303 ETB | 117,334 ETB |
-| Furnished / Semi / Unfurnished | 32.3% / 31.3% / 36.4% | 45.5% / 22.0% / 32.5% |
-| Mentions off-plan / payment plan | 6.3% | 7.0% |
+| Measurement | Bole | Yeka |
+|---|---:|---:|
+| Listings | 1,603 | 399 |
+| Apartments / duplexes / penthouses | 1,566 / 19 / 18 | 389 / 6 / 4 |
+| Asking price range, million ETB | 3.35–150 | 2.7–85 |
+| Median asking price, million ETB | 18 | 15 |
+| Median area, m² | 145 | 126 |
 | Median photos | 7 | 7 |
 
-### Sample sizes and review groups
-
-Bole contributes about four times as many listings as Yeka. Retaining all eligible Bole listings preserves information. The Yeka sample includes 10 penthouses or duplexes, 54 owner listings and 9 units with five or six bedrooms. Comparisons involving these small groups require care.
-
-Among the 2,011 final ads, 68 still share a review group with another retained ad. Listing IDs are unique, but a count of distinct physical apartments cannot be established from the advertisements.
-
----
-
 ## 10. Limitations
-1. **Asking prices, not sale prices.** Jiji does not publish transaction prices.
-2. **Single snapshot (December 2026).** No time dimension, so no trends or forecasting.
-3. **Property type comes from Jiji's generated title**, which relies on the seller choosing the right type.
-4. **Text-derived flags** (`mentions_amenity`, `has_title_deed`, `mentions_offplan`) only record what sellers chose to write; a missing mention is not proof of absence.
-5. **Photo coverage.** The sample excludes 473 ads without a count. Coverage is 79.6% in Bole and 87.1% in Yeka. The 430 missing lookup entries all involve ads with a four-field match. Generalising to all eligible ads requires caution.
 
-6. **Condominiums excluded** as a separate market; the findings apply to private apartments, penthouses and duplexes only.
-7. **Price-field reliability:** only listings that state a total in their description can be cross-checked (rule 4.6); a down payment entered as the price without any such statement would not be caught. Off-plan pricing is handled as a feature, not removed.
-8. **Duplicate detection is rule-based.** Two separate units can share all recorded fields and an advertising template. A genuine repeat may have a rewritten description.
-9. **Review groups are approximate.** The 40-character minimum and 90% similarity threshold are screening choices. The data lack a verified building and unit identifier.
-
-10. **The house and condominium filters (rules 4.7, 4.8) rely on the description.** A house whose seller chose the Apartment type and wrote nothing about the building would stay in the data.
-11. **Privacy:** sellers' phone numbers have been removed from all current files (Section 6.8). Old commits in the Git history still contain the unredacted raw file until the team decides to rewrite the history. The descriptions still contain other free text such as project and company names, which are public business information.
-12. **Unequal sample sizes:** Yeka (400) has about a quarter of Bole's listings (1,611), so its estimates are less precise.
-13. **Screening limits.** Since the price and unit-price bounds exclude observations at the extremes, results apply to the screened range. The regional IQR review does not exclude or cap values.
-14. **Findings apply to Bole and Yeka only** and should not be extrapolated to other sub-cities.
-
----
+- The snapshot covers asking prices on one site in December 2026. It cannot establish transaction prices, trends or causal effects. Findings apply to the selected Bole and Yeka listings within the stated price and size limits.
+- Titles, descriptions and structured fields can contradict each other. Unusual spelling, references to nearby properties, unfinished units and ambiguous deposits can escape the checks. The text indicators capture only what the seller writes.
+- Two units can share a template and specifications. A repeated unit can also be advertised with new wording. The duplicate thresholds are practical screening choices.
+- Photo coverage differs substantially by group. The smaller Yeka sample also limits comparisons for uncommon layouts and advertiser types.
+- The current exports are checked for phone numbers. Older Git history may still contain unredacted material as described in Section 6.8.
 
 ## 11. How to reproduce
-1. Make sure `jiji_ethiopia_all_24k.csv` and `photo_counts_cache.csv` are in the project folder. If you re-scrape, the scrapers redact phone numbers automatically; for any other new file run `python redact_contacts.py <file>` before committing it.
-2. Open and run all cells of `01_data_cleaning_preprocessing.ipynb`.
-3. Confirm that the [missing-data audit](results/missing_data_audit.csv) has 2,804 distinct listing IDs. The [outlier audit](results/outlier_audit.csv) should have 2,773 listing IDs, with 275 first exclusions and 2,498 passes. Confirm that the [duplicate audit](results/duplicate_audit.csv) has 2,498 rows, including 14 removals. The final file `model_ready_bole_yeka.csv` should contain 2,011 rows and 19 columns.
-4. Use the supplied photo cache for this snapshot. Section 7 lists missing lookups in a local, ignored `photo_candidates.csv`. Fetching new counts would change the sample and the reported totals.
 
-**Superseded files (kept for the record of Iteration 1):** `cleaned_and_audited.py`, `jiji_bole_clean.csv`, `jiji_yeka_clean.csv`, `jiji_bole_yeka_clean.csv`.
+Run all cells in [Notebook 01](01_data_cleaning_preprocessing.ipynb) from the project root, or use the following commands with the saved `jiji_ethiopia_all_24k.csv` and `photo_counts_cache.csv`.
+
+```powershell
+uv run --locked python cleaned_and_audited.py
+uv run --locked python -m unittest -v test_cleaning
+```
+
+The script executes the same notebook cells in memory. The cleaning rules use deterministic choices and require no random split. The tests check rule examples, the audit trail, duplicate decisions, recorded gallery counts, indicator values and agreement across exports. Snapshot counts refer to the supplied inputs. The ignored `photo_candidates.csv` lists 548 missing lookups for optional future collection. Refreshing the cache would change the sample.

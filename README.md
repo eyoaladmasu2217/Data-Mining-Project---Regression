@@ -2,7 +2,9 @@
 
 **A data mining and regression project on Jiji Ethiopia apartment listings (December 2026 snapshot)**
 
-The project scrapes about 23,000 property listings from [Jiji Ethiopia](https://jiji.com.et), cleans them down to 1,932 apartments for sale in two sub-cities (**Bole** and **Yeka**), and fits a log-price regression model for each sub-city. The model answers three research questions about what an apartment's features are worth. It then becomes a **fair-price engine** for a real-estate marketplace: it suggests a price, flags listings that look over- or under-priced, and runs in an interactive web app.
+The project scrapes about 23,000 property listings from [Jiji Ethiopia](https://jiji.com.et), cleans them down to 2,002 apartment listings for sale in two sub-cities (**Bole** and **Yeka**), and fits a log-price regression model for each sub-city. The model answers three research questions about what an apartment's features are worth. It then becomes a **fair-price engine** for a real-estate marketplace: it suggests a price, flags listings that look over- or under-priced, and runs in an interactive web app.
+
+> **Which dataset do the results describe?** [Notebook 01](01_data_cleaning_preprocessing.ipynb) now exports **2,002 ads**. The saved analysis, model results and app outputs below describe the earlier **1,932-ad** dataset. See the [cleaning report](DATA_CLEANING_REPORT.md#7-the-final-pipeline-step-by-step) for the updated selection rules and counts.
 
 ---
 
@@ -38,7 +40,7 @@ This project does three things:
 
 The model is **explanatory first**: every coefficient has a plain meaning ("+1 bathroom at the same floor area is worth about +8%"), so it can explain a suggested price, not just output a number.
 
-**Scope.** Apartments, penthouses and duplexes for sale in Bole (1,540 listings) and Yeka (392 listings). Condominiums, houses, villas, rentals and commercial property are excluded. Prices are **asking prices**, not sale prices.
+**Scope.** Apartments, penthouses and duplexes for sale in Bole (1,603 listings) and Yeka (399 listings). Studios, condominiums, houses, villas, rentals and commercial property are excluded. Prices are **asking prices**, not sale prices.
 
 ---
 
@@ -84,7 +86,7 @@ flowchart LR
     A["Jiji Ethiopia<br/>listing API"] -->|scrape_all_jiji_properties.py<br/>scrape_remaining.py| B["jiji_ethiopia_all_24k.csv<br/>22,968 raw listings"]
     B --> C["01 Data cleaning<br/>& preprocessing"]
     P["backfill_photos.py<br/>photo_counts_cache.csv"] --> C
-    C --> D["model_ready_bole_yeka.csv<br/>1,932 apartments"]
+    C --> D["model_ready_bole_yeka.csv<br/>2,002 listings"]
     D --> E["02 Exploratory<br/>data analysis"]
     D --> F["03 Regression<br/>modelling"]
     E -.decisions.-> F
@@ -111,9 +113,12 @@ Each step reads only files from the step before it, so the pipeline can be re-ru
 │
 ├── jiji_ethiopia_all_24k.csv              Raw scrape (phone numbers removed)
 ├── photo_counts_cache.csv                 Real photo count per listing (from backfill_photos.py)
-├── model_ready_bole_yeka.csv              Final clean data: 1,932 rows x 19 columns
+├── model_ready_bole_yeka.csv              Final clean data, 2,002 rows x 19 columns
 │
 ├── results/
+│   ├── cleaning_funnel.csv                Counts after each cleaning step
+│   ├── scope_audit.csv, missing_data_audit.csv, outlier_audit.csv
+│   ├── duplicate_audit.csv, text_features.csv
 │   ├── regression_coefficients.csv        Every coefficient as a % effect, with 95% CI and p-value
 │   ├── model_performance.csv              R², RMSE, MAE, median % error (80/20 split and 5-fold CV)
 │   ├── region_coefficient_tests.csv       RQ2: z-test per feature, Bole vs. Yeka
@@ -132,9 +137,10 @@ Each step reads only files from the step before it, so the pipeline can be re-ru
 ├── backfill_photos.py                     Looks up each listing's real photo count
 ├── redact_contacts.py                     Removes phone numbers from any scraped file
 │
-├── cleaned_and_audited.py                 Superseded first cleaning script (kept for the record)
-├── jiji_bole_clean.csv, jiji_yeka_clean.csv, jiji_bole_yeka_clean.csv   Its superseded output
-├── before_vs_after_boxplots.png           Its before/after chart
+├── cleaned_and_audited.py                 Shared cleaning rules and command to run Notebook 01
+├── test_cleaning.py                       Cleaning rules and snapshot tests
+├── jiji_bole_clean.csv, jiji_yeka_clean.csv, jiji_bole_yeka_clean.csv   Regional subsets and combined copy
+├── before_vs_after_boxplots.png           Historical chart from the first cleaning script
 │
 ├── pyproject.toml, uv.lock, .python-version   Python environment (uv)
 └── src/data_mining_project_regression/    Package stub created by uv
@@ -201,6 +207,13 @@ uv run --with jupyterlab jupyter lab
 
 This opens a browser tab. Open each notebook in order and use *Run > Run All Cells*.
 
+To rebuild and check only the cleaning outputs without rewriting the notebook, run these commands from the project root.
+
+```powershell
+uv run --locked python cleaned_and_audited.py
+uv run --locked python -m unittest -v test_cleaning
+```
+
 ### Option B: run the whole pipeline from the command line
 
 Each command executes a notebook top to bottom and saves its outputs (tables and charts) back into the file:
@@ -216,7 +229,7 @@ uv run jupyter nbconvert --to notebook --execute --inplace 04_platform_applicati
 
 | Notebook | Reads | Writes |
 |---|---|---|
-| 01 Cleaning | `jiji_ethiopia_all_24k.csv`, `photo_counts_cache.csv` | `model_ready_bole_yeka.csv` (and `photo_candidates.csv` if photo counts are missing) |
+| 01 Cleaning | `jiji_ethiopia_all_24k.csv`, `photo_counts_cache.csv` | `model_ready_bole_yeka.csv`, three matching copies or subsets, six cleaning CSVs in `results/` and a local `photo_candidates.csv` |
 | 02 EDA | `model_ready_bole_yeka.csv` | charts and tables inside the notebook only |
 | 03 Modelling | `model_ready_bole_yeka.csv` | `results/regression_coefficients.csv`, `model_performance.csv`, `region_coefficient_tests.csv`, `chow_test.csv` |
 | 04 Platform | `model_ready_bole_yeka.csv` | `results/pricing_model.json`, `results/listing_price_flags.csv` |
@@ -318,7 +331,7 @@ GitHub renders notebooks with their saved outputs. Click any `0X_*.ipynb` file i
 
 | Notebook | Section | What you should see |
 |---|---|---|
-| **01 Cleaning** | Funnel and before/after tables | Rows dropping from 22,968 to 1,932, with the reason for each drop |
+| **01 Cleaning** | Funnel and before/after tables | Rows dropping from 22,968 to 2,002, with the reason for each drop |
 | | Before/after box plots | Extreme prices and sizes gone after the sanity rules |
 | **02 EDA** | 3. Price or log(price)? | Price is strongly right-skewed; log(price) looks roughly bell-shaped, which is why the model uses log(price) |
 | | 5. Size and price | A curved price-vs-area cloud that becomes a straight line on log-log axes |
@@ -344,7 +357,7 @@ Start the app and click each **example button**. Every one is a real listing, an
 
 | Check | Where | Expected |
 |---|---|---|
-| Clean data size | open `model_ready_bole_yeka.csv` | 1,932 rows: 1,540 Bole, 392 Yeka |
+| Clean data size | open `model_ready_bole_yeka.csv` | 2,002 rows, with 1,603 in Bole and 399 in Yeka |
 | Area effect | `results/regression_coefficients.csv` | "Floor area (+10%)" ≈ +10% in both regions |
 | Model accuracy | `results/model_performance.csv` | R² about 0.70–0.75 |
 | RQ2 | `results/chow_test.csv` | "slopes" p-value ≈ 0.64 (not significant) |
@@ -356,29 +369,22 @@ Start the app and click each **example button**. Every one is a real listing, an
 
 ## 9. Method in more detail
 
-### Data cleaning (notebook 01, full story in `DATA_CLEANING_REPORT.md`)
+### Data cleaning (notebook 01)
 
-```
-22,968  raw listings (all Ethiopia)
-16,505  Bole & Yeka only
- 9,454  sale categories only
- 9,421  no rental wording
- 9,170  residential only
- 2,804  apartments only (title-based property type)
- 2,773  core fields present
- 2,594  after sanity rules (incl. price-consistency check)
- 2,550  after removing houses posted as apartments
- 2,498  after removing condominiums posted as apartments
- 1,975  after removing 523 duplicate re-posts
- 1,932  with a recoverable photo count  ->  Bole 1,540 · Yeka 392
-```
+The [cleaning report](DATA_CLEANING_REPORT.md) explains each rule. The [funnel](results/cleaning_funnel.csv) gives the counts for each sub-city.
 
-Key decisions:
-- **Drop, don't impute** missing core fields, so no statistic from the whole data set leaks into the rows.
-- **Fixed thresholds**, not percentiles, for sanity rules (for example, price per m² or rooms per m² outside a plausible range).
-- **Duplicates removed before any train/test split**: exact copies, re-posts with a changed price, and near-identical re-posts.
-- **Real photo counts**: the listing pages were read again because the search results only show one thumbnail.
-- **No price-derived features** (such as price per m²) as model inputs; the notebook asserts this.
+| Step | Listings remaining |
+|---|---:|
+| Raw snapshot | 22,968 |
+| Bole and Yeka | 16,505 |
+| Sale and new-build categories | 9,454 |
+| Apartment, penthouse or duplex sale after offer and studio checks | 2,985 |
+| Required measurements present | 2,889 |
+| Price, size, rooms and property checks passed | 2,609 |
+| High-confidence repeats removed | 2,594 |
+| Observed gallery count | **2,002** |
+
+Matching price and layout alone can describe several units. We remove 15 high-confidence copies and flag uncertain matches for review. The [duplicate audit](results/duplicate_audit.csv) provides group IDs for downstream splitting. Of 592 eligible ads without a usable gallery count, 548 lack a lookup and 44 have a lookup without a count. The [missing-data audit](results/missing_data_audit.csv) records each outcome.
 
 ### Exploratory analysis (notebook 02)
 
@@ -408,7 +414,7 @@ Refits the final models, builds the fair-price calculator, scores every listing 
 
 ## 10. Data dictionary
 
-`model_ready_bole_yeka.csv` (1,932 rows × 19 columns):
+`model_ready_bole_yeka.csv` (2,002 rows × 19 columns):
 
 | Column | Description |
 |---|---|
@@ -422,8 +428,8 @@ Refits the final models, builds the fair-price calculator, scores every listing 
 | `photo_count` | Real number of photos on the listing |
 | `lister_type` | Agent / Developer / Owner / Unknown |
 | `mentions_amenity` | 1 if a generator or lift is mentioned |
-| `has_title_deed` | 1 if a title deed (ካርታ) is mentioned |
-| `mentions_offplan` | 1 if sold before completion or with a payment plan |
+| `has_title_deed` | 1 for deed or map wording such as ካርታ, without verifying ownership |
+| `mentions_offplan` | 1 for payment or construction wording without explicit completion wording |
 | `is_penthouse_duplex` | 1 if the unit is a penthouse or duplex |
 
 The raw file `jiji_ethiopia_all_24k.csv` keeps every column the Jiji API returned, with phone numbers replaced by `[phone removed]`.
@@ -436,7 +442,7 @@ The raw file `jiji_ethiopia_all_24k.csv` keeps every column the Jiji API returne
 2. **One snapshot (December 2026).** No time dimension, so no trends or forecasts.
 3. **Missing price drivers:** exact location, floor, view, building age and condition are not in the listings, which caps R² at about 0.7.
 4. **Text-derived flags** only record what sellers chose to write; a missing mention is not proof of absence.
-5. **Yeka is smaller** (392 vs. 1,540 listings), so its confidence intervals are about twice as wide. "Not significant in Yeka" means "not detectable with this sample", not "no effect".
+5. **Yeka is smaller** with 399 listings compared with 1,603 in Bole. Rare categories in Yeka have fewer observations for comparisons.
 6. **Associations, not causes.** For example, adding photos to a listing will not necessarily raise its price.
 7. **Bole and Yeka only**, and private apartments only (no condominiums). Do not apply the model to other sub-cities or property types.
 8. **The same flat listed by different agents** with different descriptions cannot always be detected.
@@ -462,7 +468,7 @@ See `DATA_CLEANING_REPORT.md` Section 10 for the full list.
 | Python 3.14 not available | `uv python install 3.14`, or with pip use Python 3.12 or newer (untested but should work) |
 | Notebook can't find a CSV | Run Jupyter from the project root; the notebooks use paths relative to it |
 | Wrong kernel in VS Code | "Select Kernel" → Python Environments → `.venv` |
-| Notebook 01 says some listings have no photo count | Run `uv run python backfill_photos.py photo_candidates.csv`, then re-run notebook 01 |
+| Notebook 01 says some listings have no photo count | Use the saved cache to reproduce the snapshot. Check `results/missing_data_audit.csv` for missing lookups and unavailable counts. |
 | The app shows old numbers | Re-run notebook 04, then stop and restart `npm run dev` |
 | `npm run dev` fails | Check `node --version` is 18 or newer, then run `npm install` inside `app/` |
 | Port 5173 in use | Vite picks the next free port and prints it; open that address |
