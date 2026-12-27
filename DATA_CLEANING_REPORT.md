@@ -8,6 +8,7 @@ This document explains **how the raw Jiji scrape became the model-ready dataset*
 | **Input** | `jiji_ethiopia_all_24k.csv`: 22,968 raw listings from all of Ethiopia |
 | **Output** | `model_ready_bole_yeka.csv`: **2,011** apartment ads (**Bole 1,611**, **Yeka 400**), 19 columns |
 | **Missing values** | [Audit of all 2,804 in-scope ads](results/missing_data_audit.csv) |
+| **Outlier checks** | [Reasons for exclusion and review flags for 2,773 ads](results/outlier_audit.csv) |
 | **Duplicate decisions** | [Audit of all 2,498 ads entering Step 5](results/duplicate_audit.csv) |
 | **Where the cleaning runs** | `01_data_cleaning_preprocessing.ipynb` (one notebook, raw data → final CSV) |
 | **Helper script** | `backfill_photos.py`: collects real photo counts from Jiji into `photo_counts_cache.csv` |
@@ -306,18 +307,50 @@ The structured field supplies 2,764 floor areas. Of the 40 remaining ads, 11 hav
 This excludes 1.1% of the 2,804 candidate ads. The remaining **2,773** go to the sanity checks. We avoid filling in a typical size or room count because the comparison depends on each apartment's actual layout.
 
 ### Step 4: Sanity rules (fixed thresholds)
-| Rule | Catches | Removed | Rows after |
+
+The limits refer to the total asking price and floor area of **one residential unit**. They define the sample for this study. Sellers can advertise genuine properties beyond these limits. A failed check therefore records a reason to exclude the ad from this comparison without claiming the seller made an error.
+
+**How to read the counts.** We check the first five rules on all 2,773 complete ads. A total of 177 fail at least one numeric check and 96 fail more than one. The table counts each listing once, at its first exclusion. For example, ad 3475898 describes a 20-bedroom building with 2,000 m² for 3 billion ETB. It leaves under Rule 4.1 even though it also exceeds the size and room limits.
+
+| Rule | What it screens for | First exclusions | Rows after |
 |---|---|---|---|
-| 4.1 Price 1.5M–500M ETB | Placeholders (1, 12 ETB), rentals that slipped through, extra zeros | 34 | 2,739 |
-| 4.2 Area 25–600 m² | "1 m²", plot sizes typed as floor area | 32 | 2,707 |
+| 4.1 Price 1.5M–500M ETB | Potential deposits, prices per unit of area or whole-building prices | 34 | 2,739 |
+| 4.2 Area 25–600 m² | Small or very large measurements, including possible plot sizes | 32 | 2,707 |
 | 4.3 1–6 bedrooms, ≥ 1 bathroom, bathrooms ≤ bedrooms + 2 | Whole buildings, swapped or mistyped fields | 58 | 2,649 |
 | 4.4 15–150 m² per bedroom | "3 bedrooms in 31 m²", "1 bedroom in 600 m²" | 6 | 2,643 |
 | 4.5 40,000–350,000 ETB per m² | Price or area typos that pass the individual checks | 47 | 2,596 |
-| 4.6 A total price stated in the description agrees with the price field (within 20%) | Price field holding a down payment or another unit's price | 2 | 2,594 |
+| 4.6 Exclude a gap over 20% of a recognised total in the description | Price field holding a down payment or another unit's price | 2 | 2,594 |
 | 4.7 Text describes a villa (villa / vila / vilaa / ቪላ) or low-rise private house (G+0 to G+3) and never uses an apartment word | Houses posted under the Apartment / Duplex / Penthouse type | 44 | 2,550 |
 | 4.8 Text describes a government condominium (40/60, 20/80), not just as a price comparison or landmark | Condominium units posted under the Apartment type | 52 | **2,498** |
 
-Price per m² is used **only** to spot impossible rows. It is never a model input, because it is calculated from the target.
+**Examples from the price checks.** Ad 3369258 lists 1,575,000 ETB for 150 m². Its description mentions 105,000 ETB per m² and a 10% down payment. The listed amount equals that deposit exactly. Ad 4123882 lists 280 million ETB while the text mentions 28 million ETB and a different area. Rule 4.5 excludes both. We preserve the original values in the [outlier audit](results/outlier_audit.csv) because these descriptions do not establish a verified replacement price.
+
+Rule 4.6 recognises a stated total in just three of the 2,596 remaining descriptions. Two show a discrepancy greater than 20% of the stated total. A listing exactly at the 20% boundary passes. No recognised total means we cannot apply this check.
+
+#### Sensitivity of the unit-price limits
+
+The same 2,643 rows enter each comparison. The alternatives move both ends of the chosen range by 10%. Counts refer to Rule 4.5 alone, before the description, duplicate and photo checks.
+
+| Range in ETB per m² | Below | Above | Kept | Difference from chosen range |
+|---|---:|---:|---:|---:|
+| Wider · 36,000–385,000 | 22 | 14 | 2,607 | +11 |
+| Chosen · 40,000–350,000 | 28 | 19 | 2,596 | 0 |
+| Narrower · 44,000–315,000 | 30 | 29 | 2,584 | −12 |
+
+These comparisons show how the sample depends on a judgement about plausible limits. They leave the original screening thresholds in place.
+
+#### Review of unusual values after the fixed checks
+
+For each sub-city, calculate the interquartile range (IQR) as the 75th percentile minus the 25th percentile. The review limits extend 1.5 IQR below the 25th percentile and above the 75th percentile. We apply this separately to total price, area and price per m² among the 2,498 ads that passed all eight rules. Flags can overlap.
+
+| Region | Ads checked | Price | Area | Price per m² | Distinct ads flagged |
+|---|---:|---:|---:|---:|---:|
+| Bole | 2,037 | 89 | 60 | 50 | 133 |
+| Yeka | 461 | 16 | 11 | 8 | 25 |
+
+All **158** flagged ads proceed to Step 5. After the separate duplicate and photo checks, 139 appear in the final file. For instance, Bole penthouse 4052441 asks 150 million ETB for 500 m². Its implied 300,000 ETB per m² passes the study limits. Yeka ad 3546831 asks 85 million ETB for 528 m². Its total and area stand out, but the implied 160,985 ETB per m² is within the regional review limits.
+
+**Tracing a listing.** Join the audit to the missing-data file by `id`. The `numeric_failures` column lists every failed numeric rule. The `first_exclusion` column accounts for the 275 ads labelled `sanity_check` in the missing-data file. A blank `stated_total_etb` indicates that an ad did not reach Rule 4.6 or that the rule could not extract a total. The `iqr_review` column lists the flagged measurements, `within_fences` for an unflagged ad or `not_assessed` for an earlier exclusion. The bounds, flags and price per m² stay outside the model inputs.
 
 ### Step 5: Duplicates
 
@@ -499,14 +532,15 @@ Among the 2,011 final ads, 68 still share a review group with another retained a
 10. **The house and condominium filters (rules 4.7, 4.8) rely on the description.** A house whose seller chose the Apartment type and wrote nothing about the building would stay in the data.
 11. **Privacy:** sellers' phone numbers have been removed from all current files (Section 6.8). Old commits in the Git history still contain the unredacted raw file until the team decides to rewrite the history. The descriptions still contain other free text such as project and company names, which are public business information.
 12. **Unequal sample sizes:** Yeka (400) has about a quarter of Bole's listings (1,611), so its estimates are less precise.
-13. **Findings apply to Bole and Yeka only** and should not be extrapolated to other sub-cities.
+13. **Screening limits.** Since the price and unit-price bounds exclude observations at the extremes, results apply to the screened range. The regional IQR review does not exclude or cap values.
+14. **Findings apply to Bole and Yeka only** and should not be extrapolated to other sub-cities.
 
 ---
 
 ## 11. How to reproduce
 1. Make sure `jiji_ethiopia_all_24k.csv` and `photo_counts_cache.csv` are in the project folder. If you re-scrape, the scrapers redact phone numbers automatically; for any other new file run `python redact_contacts.py <file>` before committing it.
 2. Open and run all cells of `01_data_cleaning_preprocessing.ipynb`.
-3. Confirm that the [missing-data audit](results/missing_data_audit.csv) has 2,804 distinct listing IDs. Confirm that the [duplicate audit](results/duplicate_audit.csv) has 2,498 rows, including 14 removals. The final file `model_ready_bole_yeka.csv` should contain 2,011 rows and 19 columns.
+3. Confirm that the [missing-data audit](results/missing_data_audit.csv) has 2,804 distinct listing IDs. The [outlier audit](results/outlier_audit.csv) should have 2,773 listing IDs, with 275 first exclusions and 2,498 passes. Confirm that the [duplicate audit](results/duplicate_audit.csv) has 2,498 rows, including 14 removals. The final file `model_ready_bole_yeka.csv` should contain 2,011 rows and 19 columns.
 4. Use the supplied photo cache for this snapshot. Section 7 lists missing lookups in a local, ignored `photo_candidates.csv`. Fetching new counts would change the sample and the reported totals.
 
 **Superseded files (kept for the record of Iteration 1):** `cleaned_and_audited.py`, `jiji_bole_clean.csv`, `jiji_yeka_clean.csv`, `jiji_bole_yeka_clean.csv`.
