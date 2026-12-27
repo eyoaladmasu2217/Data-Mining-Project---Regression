@@ -72,6 +72,28 @@ class StudyTests(unittest.TestCase):
         for fold,(tr,te) in enumerate(ev.folds(d)):
             self.assertEqual(set(f.loc[f.fold==fold,"id"]),set(d.iloc[te].id))
 
+    def test_development_isolation(self):
+        dev, train, test = ev.development_split(self.d)
+        saved = pd.read_csv(OUT/"partitions.csv").set_index("id").development_fold
+        self.assertEqual(set(saved[saved == -1].index), set(self.d.iloc[test].id))
+        for i, (tr, val) in enumerate(ev.folds(dev)):
+            self.assertEqual(set(saved[saved == i].index), set(dev.iloc[val].id))
+            self.assertTrue(set(dev.group_id).isdisjoint(self.d.iloc[test].group_id))
+        with self.assertRaises(ValueError):
+            ev.evaluate(self.d, full=False, split=[(train, train[:1])])
+
+    def test_holdout_prices_cannot_change_fit(self):
+        _, train, test = ev.development_split(self.d)
+        changed = self.d.copy()
+        changed.loc[test, "log_price"] += np.log(3)
+        changed.loc[test, "price_etb"] *= 3
+        args = dict(full=False, split=[(train, test)])
+        original, coefficients = ev.evaluate(self.d, **args)
+        altered, new_coefficients = ev.evaluate(changed, **args)
+        pd.testing.assert_frame_equal(coefficients, new_coefficients)
+        np.testing.assert_allclose(original.train_mae_etb, altered.train_mae_etb)
+        self.assertTrue((altered.mae_etb > original.mae_etb).all())
+
     def test_model(self):
         m = json.loads((OUT/"pricing_model.json").read_text())
         x = ev.design(self.d)

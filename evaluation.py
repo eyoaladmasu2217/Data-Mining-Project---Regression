@@ -59,6 +59,14 @@ def metrics(y, p):
                 **{f"within_{k}": np.mean(pct <= k/100) for k in (10,20,30)})
 
 
+def comparison_models():
+    return {
+        "Ridge": make_pipeline(StandardScaler(), Ridge(alpha=10)),
+        "Random forest": RandomForestRegressor(n_estimators=100, min_samples_leaf=5, random_state=SEED),
+        "Gradient boosting": GradientBoostingRegressor(max_depth=2, random_state=SEED),
+    }
+
+
 def evaluate(d, full=True, grouped=True, split=None, no_photo=False):
     frame = design(d)
     if no_photo:
@@ -72,6 +80,9 @@ def evaluate(d, full=True, grouped=True, split=None, no_photo=False):
                          "Curvature":np.c_[x,x[:,[0,1,2,5]]**2,x[:,0]*x[:,3]]})
     rows, stability = [], []
     for fold, (tr, te) in enumerate(split if split is not None else folds(d, grouped)):
+        if np.intersect1d(tr, te).size or (grouped and
+                not set(d.group_id.iloc[tr]).isdisjoint(d.group_id.iloc[te])):
+            raise ValueError("Training and scoring partitions overlap")
         estimates = {}
         for name, a in variants.items():
             beta = fit(a[tr], y[tr])
@@ -80,17 +91,19 @@ def evaluate(d, full=True, grouped=True, split=None, no_photo=False):
                 stability.append(dict(fold=fold, **dict(zip(frame.columns,beta[1:]))))
         if full:
             estimates["Regional median"] = np.array([np.median(y[tr][x[tr,-1]==r]) for r in (0,1)])[x[:,-1].astype(int)]
-            for name, model in [
-                ("Ridge",make_pipeline(StandardScaler(),Ridge(alpha=10))),
-                ("Random forest",RandomForestRegressor(n_estimators=100,min_samples_leaf=5,random_state=SEED)),
-                ("Gradient boosting",GradientBoostingRegressor(max_depth=2,random_state=SEED))]:
+            for name, model in comparison_models().items():
                 estimates[name] = model.fit(x[tr],y[tr]).predict(x)
         for region in REGIONS:
             a = tr[d.region.iloc[tr].eq(region).to_numpy()]
             b = te[d.region.iloc[te].eq(region).to_numpy()]
             for name, p in estimates.items():
+                training = metrics(y[a],p[a])
+                validation = metrics(y[b],p[b])
                 rows.append(dict(region=region,model=name,fold=fold,n=len(b),
-                                 train_log_r2=r2_score(y[a],p[a]),**metrics(y[b],p[b])))
+                                 train_log_r2=training["log_r2"], **validation,
+                                 train_mae_etb=training["mae_etb"], train_rmse_etb=training["rmse_etb"],
+                                 log_r2_gap=training["log_r2"]-validation["log_r2"],
+                                 mae_gap_etb=validation["mae_etb"]-training["mae_etb"]))
     return pd.DataFrame(rows), pd.DataFrame(stability)
 
 
@@ -119,11 +132,32 @@ def sensitivity(pool):
     return result
 
 
-def benchmark(d):
+def development_split(d):
     train, test = next(folds(d))
     dev = d.iloc[train].reset_index(drop=True)
-    scores, _ = evaluate(dev)
+    return dev, train, test
+
+
+def benchmark(d):
+    dev, train, test = development_split(d)
+    splits = list(folds(dev))
+    scores, _ = evaluate(dev, split=splits)
     scores.to_csv(OUT/"development_folds.csv",index=False)
+    scores.groupby(["region","model"]).mean(numeric_only=True).drop(
+        columns=["fold","n"]).to_csv(OUT/"development_comparison.csv")
+    assignments = np.full(len(d), -1)
+    for i, (_, val) in enumerate(splits):
+        assignments[train[val]] = i
+    pd.DataFrame(dict(id=d.id, development_fold=assignments)).to_csv(OUT/"partitions.csv", index=False)
+    protocol = dict(seed=SEED, splitter="StratifiedGroupKFold", folds=len(splits),
+        shuffle=True, strata="region", group="group_id", holdout_code=-1,
+        development_rows=len(dev), holdout_rows=len(test), fixed_model=METHOD,
+        target="log_price", columns=list(design(dev)), solver="numpy.linalg.lstsq with intercept, rcond=None",
+        preprocessing="cleaned_and_audited.py and design(), Ridge scaler fitted within each training fold",
+        rules=RULES, sklearn=sklearn.__version__,
+        comparison_parameters={k:m.get_params() for k,m in comparison_models().items()})
+    (OUT/"validation_protocol.json").write_text(json.dumps(protocol, indent=2, default=str), encoding="utf8")
+    # Only the fixed specification is scored here. Later rotating CV is descriptive.
     holdout, _ = evaluate(d,full=False,split=[(train,test)])
     holdout.to_csv(OUT/"holdout.csv",index=False)
     cv, stability = evaluate(d)

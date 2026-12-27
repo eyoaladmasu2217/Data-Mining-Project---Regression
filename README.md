@@ -67,9 +67,19 @@ The [eight primary tests](results/hypotheses.csv) use Holm adjustment at 5% acro
 4. **Check predictions.** Similar descriptions stay together throughout five-fold validation. Each ad receives an estimate from a model fitted without its group. Training data also determine the comparison range for each region and fitted price tier.
 5. **Demonstrate the equation.** Refit on all linked ads for interactive use. Exponentiating the predicted log price gives a geometric estimate in ETB. The individual listing audit keeps the earlier held-out predictions.
 
-### How accurate are the estimates?
+### Validation and overfitting
 
-| Region | Ads | Median area | Median asking price | Mean test log R² | Mean absolute error |
+The [Version 2 validation guide](VALIDATION.md) explains how we prevent leakage during fitting, split the sample, measure errors, check for overfitting and reproduce the results. It includes the holdout scores and a comparison of pooled regression with random forest.
+
+Use the [development comparison](results/development_comparison.csv) for model decisions. Five grouped folds rotate through 1,603 development listings. The [partition file](results/partitions.csv) records folds 0 through 4 and reserves -1 for the 401 internal holdout listings. The [protocol](results/validation_protocol.json) records seed 42, preprocessing, predictors and estimator settings. Ridge learns its scaling on each training fold.
+
+Compare training and validation log R², MAE and RMSE in [each fold](results/development_folds.csv). A positive log R² gap means the training score is higher. A positive MAE gap means predictions miss by more birr on validation rows. Check whether a gap persists across folds before concluding that a model overfits.
+
+Only the fixed pooled regression receives a [holdout score](results/holdout.csv). The full-sample comparisons below, including the random-row diagnostic, reuse those listings for descriptive analysis. Keep them out of model selection. Earlier exploration covered this snapshot, so an independent assessment of future performance requires new listings.
+
+### How accurate are the estimates across the full December sample?
+
+| Region | Ads | Median area | Median asking price | Mean validation log R² | Mean absolute error |
 |---|---:|---:|---:|---:|---:|
 | Bole | 1,605 | 145 m² | 18M ETB | 0.712 | 4.22M ETB |
 | Yeka | 399 | 126 m² | 15M ETB | 0.757 | 2.79M ETB |

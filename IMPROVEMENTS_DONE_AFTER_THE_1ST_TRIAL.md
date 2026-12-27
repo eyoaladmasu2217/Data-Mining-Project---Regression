@@ -221,6 +221,8 @@ The pooled five-fold photo coefficient stays positive, ranging from approximatel
 
 ## 7. Prediction evaluation
 
+The [validation guide](VALIDATION.md) documents the five evaluation practices, the two new isolation tests and the saved fold assignments. Use [development scores](results/development_comparison.csv) for model decisions. Sections 7.2 and 7.3 describe the later rotation across all 2,004 ads.
+
 ### 7.1 How folds are made
 
 Random train-test splitting can place related advertisements on both sides of an evaluation. [Roberts and colleagues on structured cross-validation](https://hero.epa.gov/reference/5064786/) discuss why dependence matters for validation. Here, similar description groups provide a feasible blocking variable. They do not supply geographic or seller identities.
@@ -398,7 +400,7 @@ All analysis extracts now omit free text and listing URLs. The remaining identif
 | Initial interface | Complete React render with the study period, correct population and finite estimate | [Render test](app/render.test.js) |
 | Static bundle | Production Vite compilation and model sync | npm run build |
 
-The verification run passed seven Python tests and four JavaScript tests. The React render test uses server-side rendering. It does not measure real users' comprehension, mobile usability or the effectiveness of the labels in a negotiation. Live scraping was deliberately excluded. Input fingerprints are for provenance and repeatability. They do not independently certify the truth of the source.
+The updated verification run passed nine Python tests and four JavaScript tests. Two new Python tests check the saved development split and verify that changing the holdout prices leaves the fitted slopes and training MAE unchanged. The React render test uses server-side rendering. It does not measure real users' comprehension, mobile usability or the effectiveness of the labels in a negotiation. Live scraping was deliberately excluded. Input fingerprints are for provenance and repeatability. They do not independently certify the truth of the source.
 
 ## 12. What remains outside the evidence
 

@@ -16,7 +16,7 @@
     "jiji_ethiopia_all_24k.csv": "1098218eee9dbc05d1613305d3c6e6c5f31911978e98aba070ee5354a2f952f8",
     "photo_counts_cache.csv": "6491613a08e995ee66c4cb809c0596906ae1791f31c0a0e11e7a9a70241d95a3",
     "cleaned_and_audited.py": "1fe1c521d3e541a618a237025ede889379ff94d04bc2cb6203c897f503440d29",
-    "evaluation.py": "8826fb14c14f3d405bbfb5d7a9ec34791dd46754e5d0e74750f44d70376c797f",
+    "evaluation.py": "9f4fd48971bf149d32759290f39e6c4af7e39e08dcae7453df81c9b52834b381",
     "uv.lock": "a06b9faddb45aeebd6111becc8fdc773cd93bf653a934eb393b2bc6113c2853c"
   },
   "rules": {
