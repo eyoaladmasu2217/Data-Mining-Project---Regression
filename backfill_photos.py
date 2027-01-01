@@ -6,14 +6,14 @@ almost every row), and the /api_web/v1/advert/<id> endpoint returns 404.
 Each listing's HTML page embeds Nuxt state (<script id="__NUXT_DATA__">) that
 contains the advert object with `count_images`; that is what we read here.
 
-Input : a CSV with `id` and `url` columns (default: photo_candidates.csv, which
+Input : a CSV with `id` and `url` columns (default: data/photo_candidates.csv, which
         01_data_cleaning_preprocessing.ipynb writes for listings not looked up yet)
-Output: photo_counts_cache.csv -> id, photo_count, status   (appended, resumable)
+Output: data/photo_counts_cache.csv -> id, photo_count, status   (appended, resumable)
         status = ok | removed (404/410, ad taken down) | not_found_in_page | http_<code> | failed
 The cleaning notebook merges the cache into the dataset.
 
 Usage:
-  python backfill_photos.py                          # uses photo_candidates.csv
+  python backfill_photos.py                          # uses data/photo_candidates.csv
   python backfill_photos.py some_listings.csv
   python backfill_photos.py some_listings.csv --test 5   # print 5 lookups, save nothing
 """
@@ -27,7 +27,7 @@ import time
 import pandas as pd
 import requests
 
-CACHE_FILE = "photo_counts_cache.csv"
+CACHE_FILE = "data/photo_counts_cache.csv"
 NUXT_RE = re.compile(r'<script[^>]*id="__NUXT_DATA__"[^>]*>(.*?)</script>', re.S)
 
 HEADERS = {
@@ -89,7 +89,7 @@ def lookup(session, ad_id: int, url: str):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    input_file = args[0] if args and not args[0].isdigit() else "photo_candidates.csv"
+    input_file = args[0] if args and not args[0].isdigit() else "data/photo_candidates.csv"
     test_n = int(sys.argv[sys.argv.index("--test") + 1]) if "--test" in sys.argv else None
 
     listings = pd.read_csv(input_file)

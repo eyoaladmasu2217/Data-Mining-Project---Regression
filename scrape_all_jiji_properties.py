@@ -7,7 +7,7 @@ import pandas as pd
 from redact_contacts import redact_frame  # never save sellers' phone numbers
 
 API_URL = "https://jiji.com.et" + "/api_web/v1/listing"
-OUT_FILE = "jiji_ethiopia_all_24k.csv"
+OUT_FILE = "data/jiji_ethiopia_all_24k.csv"
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",

@@ -10,3 +10,7 @@ photo_candidates.csv
 
 # Local backup of the unredacted scrape (contains phone numbers): never commit
 private/
+
+.venv/
+.env
+.env.*

@@ -5,8 +5,8 @@ Why: sellers often write their phone number in the listing description (and a
 few in the title). The analysis never needs them, and they must not be published
 in the repository. Run this on any newly scraped file before committing it:
 
-    python redact_contacts.py jiji_ethiopia_all_24k.csv            # redact in place
-    python redact_contacts.py jiji_ethiopia_all_24k.csv --check    # only count, change nothing
+    python redact_contacts.py data/jiji_ethiopia_all_24k.csv            # redact in place
+    python redact_contacts.py data/jiji_ethiopia_all_24k.csv --check    # only count, change nothing
 
 01_data_cleaning_preprocessing.ipynb also calls mask_contacts() right after loading
 the raw data, so no derived file can contain a phone number even if this step is

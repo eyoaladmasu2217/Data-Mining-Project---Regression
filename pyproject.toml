@@ -1,10 +1,7 @@
 [project]
 name = "data-mining-project-regression"
 version = "0.1.0"
-description = "Add your description here"
-authors = [
-    { name = "eyoaladmasu2217", email = "eyoaladmasu@gmail.com" }
-]
+description = "Apartment asking prices in Bole and Yeka"
 requires-python = ">=3.14"
 dependencies = [
     "ipykernel>=7.4.0",

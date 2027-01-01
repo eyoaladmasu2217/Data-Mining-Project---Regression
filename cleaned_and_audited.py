@@ -173,21 +173,16 @@ def validate_clean(data):
 
 
 def export_clean(data, directory="."):
-    """Derive both regional files and both combined files from the same validated rows."""
+    """Write and verify the single modelling table."""
     validate_clean(data)
     if set(data.region) != {"Bole", "Yeka"}:
         raise ValueError("Both sub-cities must be represented")
-    for name, subset in {
-        "model_ready_bole_yeka.csv": data,
-        "jiji_bole_yeka_clean.csv": data,
-        "jiji_bole_clean.csv": data[data.region.eq("Bole")],
-        "jiji_yeka_clean.csv": data[data.region.eq("Yeka")]
-    }.items():
-        path = Path(directory) / name
-        subset.to_csv(path, index=False, encoding="utf-8-sig")
-        pd.testing.assert_frame_equal(pd.read_csv(path), subset.reset_index(drop=True),
-                                      check_dtype=False, rtol=0, atol=1e-10)
-        print(f"{name}   {len(subset):,} rows × {len(subset.columns)} columns")
+    path = Path(directory) / "data/model_ready_bole_yeka.csv"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data.to_csv(path, index=False, encoding="utf-8-sig")
+    pd.testing.assert_frame_equal(pd.read_csv(path), data.reset_index(drop=True),
+                                  check_dtype=False, rtol=0, atol=1e-10)
+    print(f"{path}   {len(data):,} rows")
 
 
 def main():
@@ -204,7 +199,7 @@ def main():
     client.km = client.create_kernel_manager()
     client.km.kernel_spec.argv[0] = sys.executable
     client.execute(cwd=str(root))
-    print("Notebook 01 completed. See model_ready_bole_yeka.csv and results/cleaning_funnel.csv.")
+    print("Notebook 01 completed. See data/model_ready_bole_yeka.csv and results/cleaning_funnel.csv.")
 
 
 if __name__ == "__main__":
