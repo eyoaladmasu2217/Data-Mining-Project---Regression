@@ -1,0 +1,9 @@
+region,candidate,grouped_rmse,shared_groups,affected_test_rows
+Bole,Median baseline,0.48083405928335654,12,14
+Bole,Area-only linear,0.27702118645772317,12,14
+Bole,Multiple linear,0.25509878397436825,12,14
+Bole,Shallow regression tree,0.27929446760236704,12,14
+Yeka,Median baseline,0.44695736275323467,0,0
+Yeka,Area-only linear,0.2441470096603652,0,0
+Yeka,Multiple linear,0.2298248725122693,0,0
+Yeka,Shallow regression tree,0.28015293860926455,0,0
