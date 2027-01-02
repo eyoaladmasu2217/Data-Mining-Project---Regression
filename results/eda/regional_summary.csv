@@ -1,0 +1,3 @@
+region,listings,median_price_etb,median_area_sqm,median_etb_per_sqm,median_photos,price_skew,log_price_skew
+Bole,1603,18000000.0,145.0,130396.6102,7.0,3.2478,0.2316
+Yeka,399,15000000.0,126.0,117021.2766,7.0,3.1373,-0.0475
